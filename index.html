@@ -66,7 +66,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </header>
 <nav class="sec"><div class="scroll" id="nav">
- <a href="#ban-do">Bản đồ</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
+ <a href="#ban-do">Bản đồ</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
 </div></nav>
 
 <style>
@@ -128,10 +128,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
   <p>Từ Nguyên Anh trở lên, sau khi kẹp: chưa viên mãn nhân ×0,8, từ Hậu kỳ nhân ×0,5. Xung kích mất <b>năm xung kích</b> của cảnh giới đích (bảng Tổng quan).</p>
  </div>
  <div class="prose">
-  <h3>Số gieo cố định, đổi chỗ đổi kết quả</h3>
-  <p>Game gieo thành công bằng một chuỗi số riêng cho từng cảnh giới và tầng, lưu trong save. Tải lại save vẫn ra đúng số đó: lần đầu thất bại thì tải lại vẫn thất bại, trừ khi tỉ lệ đổi đủ để vượt qua số gieo.</p>
-  <p>Nơi có sự kiện "bị quấy khi bế quan" sẽ dùng số đầu tiên để xét có bị quấy hay không, rồi mới dùng số kế tiếp để xét thành công. Vì vậy cùng một save, đổi chỗ đột phá có thể đổi hẳn kết quả, kể cả khi tỉ lệ thấp hơn.</p>
-  <p><b>Phẩm đột phá</b> (Hạ, Trung, Thượng, Hoàn Mỹ) gieo theo seed kiếp, cảnh giới và <b>tháng</b> lúc xét kết quả. Phẩm gốc = 1 + bậc đột phá của linh căn + bậc của đan đột phá; rồi 20% lên một bậc, 20% xuống một bậc, 60% giữ nguyên. Đổi chỗ tốn thời gian đi đường nên sang tháng khác, ra phẩm khác. Đạo tâm không đổi phẩm.</p>
+  <h3>Số gieo và phẩm đột phá</h3>
+  <p>Đột phá dùng số gieo cố định lưu trong save: tải lại không đổi được kết quả. Cách game gieo, phẩm đột phá và các cách đổi tỉ lệ có ở mục <a href="#dot-pha">Đột phá · số gieo</a>.</p>
   <h3>Thất bại</h3>
   <p>Mất 20% tu vi và thêm một vết "đạo cơ chấn tổn" (mỗi vết trừ tỉ lệ lần sau). Số gieo thấp hơn: tụt tiểu cảnh hoặc tán tu vi, bị thương, một đoạn kinh mạch bị tắc. Rất thấp (từ Kết Đan): tẩu hỏa, căn cốt −5, căn cơ tổn hại. Từ Nguyên Anh, hoặc khi đang bị thương, có thể chết. Thời gian hồi: 1–3 lần năm xung kích.</p>
  </div>
@@ -145,7 +143,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  <div class="prose">
   <h3>Tâm ma (từ Nguyên Anh)</h3>
-  <p>Lên Nguyên Anh và Hóa Thần phải đánh trận tâm ma trước khi quay tỉ lệ (trừ đường tà tu). Thắng thì +5% tỉ lệ. Có người hộ pháp: +5% tỉ lệ và tâm ma yếu đi 10 điểm. Lên Hóa Thần còn cần cờ <b>ngộ đạo</b> từ sự kiện.</p>
+  <p>Lên Nguyên Anh và Hóa Thần phải đánh trận tâm ma trước khi quay tỉ lệ (trừ đường tà tu). Thắng thì +5% tỉ lệ. Có người hộ pháp: +5% tỉ lệ và tâm ma yếu đi 10 điểm. Lên Hóa Thần còn cần <b>ngộ đạo</b> (sự kiện, hoặc tự ngộ khi ngồi tu luyện ở Nguyên Anh Đại viên mãn).</p>
   <h3>Mượn linh mạch</h3>
   <p>Từ Kết Đan, ở tông môn của mình, kinh đô hoặc thành có Vạn Bảo Thương Hội (Thịnh Quốc) có thể trả linh thạch mượn linh mạch: coi như linh khí Dồi dào. Tông môn giảm giá theo cấp bậc của ngươi.</p>
   <h3>Điểm luân hồi</h3>
@@ -153,6 +151,69 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  </div>
 </div></section>
+
+<section class="band" id="dot-pha"><div class="wrap">
+ <h2>Đột phá và số gieo</h2>
+ <p class="sm mu">Theo mã game bản 06/12 (0.3.2), chỉ cơ chế của game gốc. Mọi cách đổi tỉ lệ dưới đây đều làm bằng chính game, không cần tool hay mod.</p>
+ <div class="cols">
+ <div class="prose">
+  <h3>Một lần xung kích diễn ra thế nào</h3>
+  <ol>
+   <li><b>Điều kiện:</b> Luyện Khí phải viên mãn; từ Trúc Cơ phải ít nhất <b>Hậu kỳ</b>; lên Hóa Thần cần <b>ngộ đạo</b>; Vô linh căn lên Luyện Khí cần có công pháp.</li>
+   <li><b>Trả giá trước:</b> đan phụ trợ (tối đa 2 loại, mỗi loại 1 viên), thọ nguyên thiêu đốt, linh thạch mượn linh mạch, trận bàn — mất ngay, kể cả khi thất bại.</li>
+   <li><b>Tốn năm xung kích</b> của cảnh giới đích (bảng Tổng quan). Thọ hết giữa chừng thì chết.</li>
+   <li><b>Bị quấy:</b> nếu nơi đó có sự kiện quấy khi bế quan, game gieo xem có bị quấy không (−15%).</li>
+   <li><b>Trận tâm ma</b> (lên Nguyên Anh trở lên, trừ tà tu): bắt buộc. Thắng: tâm ma giảm một nửa rồi mới tính tỉ lệ, thêm +5%. Thua: thất bại chắc chắn, tâm ma +5. Bỏ chạy: thất bại nhẹ nhất, tâm ma +2.</li>
+   <li><b>Gieo thành công:</b> lấy một số từ 0 đến 1; <b>số nhỏ hơn tỉ lệ thì thành công</b>.</li>
+   <li><b>Thành công:</b> gieo phẩm đột phá (khung bên phải). <b>Thất bại:</b> gieo thêm một số nữa để xét nặng nhẹ.</li>
+  </ol>
+  <h3>Số gieo lấy từ đâu</h3>
+  <p>Mỗi kiếp có một <b>mã kiếp</b> (seed). Từ mã đó game tạo một <b>chuỗi số riêng cho từng cặp (đại cảnh giới, tiểu cảnh giới)</b> lúc bấm xung kích — ví dụ Trúc Cơ Đại viên mãn có chuỗi riêng, Trúc Cơ Hậu kỳ có chuỗi khác. Vị trí đang đứng trong chuỗi được <b>lưu trong save</b>; mỗi lần game lấy một số thì vị trí tiến thêm một nấc.</p>
+  <div class="note sm"><b>Hệ quả:</b> lưu ra tệp trước khi xung kích, thất bại rồi nạp lại thì lần sau vẫn gặp <b>đúng số đó</b>. Không đổi gì thì kết quả y hệt. Số không phụ thuộc giờ bấm, chỗ đứng hay may rủi.</div>
+  <p>Các phần khác dùng chuỗi riêng, không làm xê dịch số thành công:</p>
+  <ul>
+   <li><b>Bị quấy</b> dùng một chuỗi chung cho mọi lần đột phá (khác bản cũ: trước đây bị quấy ăn mất số đầu của chuỗi thành công).</li>
+   <li><b>Trận tâm ma</b> dùng số của trận đấu.</li>
+   <li><b>Phẩm đột phá</b> gieo theo mã kiếp + cảnh giới đích + <b>tháng</b> lúc thành công.</li>
+  </ul>
+ </div>
+ <div class="prose">
+  <h3>Làm sao để gặp số khác</h3>
+  <p>Chỉ có hai đường: <b>tăng tỉ lệ cho vượt qua số đang chờ</b>, hoặc <b>đi tới vị trí khác trong chuỗi / sang chuỗi khác</b>.</p>
+  <ul>
+   <li><b>Thất bại một lần:</b> lần xét thành công và lần xét nặng nhẹ ăn 2 số, lần sau gặp số mới — nhưng mất tu vi, thêm vết đạo cơ chấn tổn và chờ 1–3 lần năm xung kích.</li>
+   <li><b>Xung kích từ tầng khác:</b> Hậu kỳ và Đại viên mãn là hai chuỗi khác nhau. Xung kích sớm từ Hậu kỳ bị trừ tỉ lệ nặng (bảng dưới) và phẩm −1 bậc, nên chỉ đáng khi tỉ lệ dư nhiều.</li>
+   <li><b>Thất bại bị tụt tiểu cảnh</b> (Đại viên mãn → Hậu kỳ): lần sau ở chuỗi Hậu kỳ cho tới khi tu lại lên Đại viên mãn.</li>
+   <li><b>Chờ ngộ đạo ở Nguyên Anh Đại viên mãn:</b> sau mỗi lần ngồi tu luyện, game xét ngộ đạo (khoảng 2% × (1 + ngộ tính %) cho mỗi năm ngồi) và lấy một số từ chuỗi Nguyên Anh Đại viên mãn — chính chuỗi dùng để lên Hóa Thần. Mỗi lần ngồi chưa ngộ là chuỗi tiến một nấc; ngộ đạo xong (kể cả nhờ sự kiện) thì chuỗi đứng yên.</li>
+   <li><b>Bỏ chạy khỏi trận tâm ma</b> không lấy số nào của chuỗi: lần sau vẫn gặp đúng số cũ (vẫn mất đan, thọ, thêm vết chấn tổn). Thua trận tâm ma lấy 1 số.</li>
+  </ul>
+  <p>Đổi chỗ, đổi ngày <b>không</b> đổi số thành công — chỉ đổi tỉ lệ (nơi, linh khí, bị quấy) và phẩm (tháng).</p>
+  <h3>Phẩm đột phá</h3>
+  <p>Bậc gốc = 1 (Trung) + bậc đột phá của linh căn + bậc của đan đột phá đã dùng − 1 nếu thiêu đốt 2 nấc − 1 nếu xung kích sớm / chưa phá bình cảnh. Rồi gieo: <b>20% lên 1 bậc, 20% xuống 1 bậc, 60% giữ</b>; kẹp trong Hạ … Hoàn Mỹ. Lên Luyện Khí luôn là Trung.</p>
+  <p>Số gieo phẩm cố định theo <b>tháng thành công</b> (= tháng bắt đầu + năm xung kích). Nạp lại và bắt đầu cùng tháng ra cùng phẩm; muốn phẩm khác thì bắt đầu ở tháng khác (đi đường, nghỉ một tháng rồi xung kích). Đổi tháng <b>không</b> đổi số thành công.</p>
+  <p><b>Cầu phẩm</b> (từ Trúc Cơ): chấp nhận phẩm không vượt bậc đã chọn, đổi lấy tỉ lệ: mỗi bậc kỳ vọng bị cắt +5%, tối đa +10%.</p>
+  <h3>Thất bại nặng hay nhẹ</h3>
+  <p>Số xét nặng nhẹ (lấy tiếp từ chuỗi thành công):</p>
+  <ul>
+   <li>Từ <b>Nguyên Anh</b>, hoặc khi <b>đang bị thương</b>: số dưới 10% (lên Hóa Thần 15%) × hệ số nguy cơ chết của độ khó (Dễ ×0,5, Thường ×1, Khó ×1,5, Tuyệt Mệnh ×2) là <b>chết</b>.</li>
+   <li>Dưới 30% và lên Kết Đan trở lên: <b>tẩu hỏa</b> — căn cốt −5, tâm ma +5, tu vi về 0, thương thế ít nhất 2, di chứng tẩu hỏa +1 (vĩnh viễn −5% tỉ lệ), 1–2 đoạn kinh mạch tổn.</li>
+   <li>Dưới 60%: đang Đại viên mãn thì tụt về Hậu kỳ (tu vi còn nửa tầng), không thì tán tu vi; thương thế ít nhất 1, một đoạn kinh mạch tắc.</li>
+   <li>Còn lại: mất 20% tu vi.</li>
+  </ul>
+  <p>Mọi lần thất bại: +1 vết <b>đạo cơ chấn tổn</b> cho cảnh giới đó, bình cảnh về 0, chờ 1–3 lần năm xung kích. Thua tâm ma thì ít nhất ở mức tụt tầng / tán tu vi.</p>
+ </div>
+ </div>
+
+ <h3>Cách tăng tỉ lệ bằng chính game</h3>
+ <p class="sm mu">Tỉ lệ = tổng các dòng, kẹp 0–100%. Lên Nguyên Anh, Hóa Thần: sau khi kẹp, chưa viên mãn ×0,8, từ Hậu kỳ ×0,5. Bảng "Đột phá" trong game liệt kê đúng các dòng này cho nhân vật của ngươi.</p>
+ <div class="scroll"><table class="stack" id="tDpWays"></table></div>
+
+ <h3>Tính thử tỉ lệ</h3>
+ <p class="sm mu">Nhập như trong bảng Đột phá của game. Kết quả là tỉ lệ game dùng để so với số gieo.</p>
+ <div id="dpCalc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;align-items:end"></div>
+ <div id="dpCalcOut" class="note" style="margin-top:12px"></div>
+</div></section>
+
 
 <style>
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0 4px}
@@ -481,7 +542,79 @@ Promise.resolve(JSON.parse(document.getElementById('vkData').textContent)).then(
 function sel(el,opts,first){el.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');}
 function pager(n,list,info,prev,next,size,render){let pg=0;const f={rows:[]};const draw=()=>{const tot=f.rows.length,pages=Math.max(1,Math.ceil(tot/size));pg=Math.min(pg,pages-1);$(info).textContent=`${nf(tot)} mục · trang ${pg+1}/${pages}`;$(list).innerHTML=render(f.rows.slice(pg*size,pg*size+size));$(prev).disabled=pg<=0;$(next).disabled=pg>=pages-1;};$(prev).onclick=()=>{pg--;draw();$(n).scrollIntoView({block:'start'});};$(next).onclick=()=>{pg++;draw();$(n).scrollIntoView({block:'start'});};return {set(r){f.rows=r;pg=0;draw();}};}
 
+
+/* ── đột phá & số gieo ── */
+function dpCalcInit(){
+const R=D.realms,DM=D.diff.modes,LC=D.lc||[];
+const W=[
+ ['Đan phụ trợ đột phá','Dùng tối đa 2 loại, mỗi loại 1 viên; cộng theo tỉ lệ ghi trên đan × hệ số trợ lực của độ khó. Đan phải hợp cảnh giới sắp lên, phẩm đan không thấp quá 2 cảnh giới.','Luyện / mua đan đúng cảnh giới đích trước khi tới Đại viên mãn.'],
+ ['Thiêu đốt thọ nguyên','Từ Trúc Cơ, tối đa 2 nấc. Mỗi nấc +10% (lên Trúc Cơ), +8% (Kết Đan), +7% (Nguyên Anh), +6% (Hóa Thần); tốn 10% thọ gốc cảnh giới hiện tại mỗi nấc, mất kể cả khi thất bại. Thiêu 2 nấc làm phẩm gốc −1 bậc.','Đáng dùng khi còn dư thọ và thiếu vài % cuối.'],
+ ['Nơi xung kích','Lên Kết Đan trở xuống: động phủ +10%, sơn thủy +5%, thành trì −5%. Lên Nguyên Anh, Hóa Thần: động phủ +5%, thành trì −10%. Ngay trong sư môn của mình +5% (tông môn khác không cộng).','Về động phủ của mình, tránh thành trì.'],
+ ['Linh khí nơi đó','Rất loãng −5%, loãng −2%, trung bình 0, dồi dào +5% (× hệ số trợ lực).','Chọn nơi linh khí dồi dào; trận bàn đặt lúc xung kích có thể nâng linh khí.'],
+ ['Mượn linh mạch','Khi lên Kết Đan trở lên: ở tông môn của mình, kinh đô, hoặc thành có thương hội (Thịnh Quốc) trả linh thạch để coi như linh khí dồi dào. Tông môn giảm giá theo cấp bậc.','Dùng khi động phủ linh khí kém.'],
+ ['Bị quấy','−15%. Chỉ xảy ra ở nơi có sự kiện quấy khi bế quan; hoang dã, linh mạch, thôn trấn dễ bị quấy hơn ở cảnh cao (×1,5 lên Trúc Cơ, ×2 Kết Đan, ×3 từ Nguyên Anh; tối đa 60%). Thương thế từ 3 thì không bị quấy.','Xem độ yên tĩnh trong bảng Đột phá; về động phủ / tông môn.'],
+ ['Phẩm cảnh giới hiện tại','Hạ −5%, Trung 0, Thượng +5%, Hoàn Mỹ +10% (từ Trúc Cơ).','Trùng kết nâng phẩm trước khi lên cảnh giới sau.'],
+ ['Cầu phẩm','+5% mỗi bậc kỳ vọng bị cắt, tối đa +10%.','Chịu phẩm thấp để lấy tỉ lệ.'],
+ ['Linh căn','Theo phẩm linh căn (Tạp −5%, Vô −10%, phẩm cao cộng thêm — bảng Linh căn).','Chọn khi tạo nhân vật.'],
+ ['Đạo tâm','0,15% × 100 × ln(1 + đạo tâm gốc ÷ 100) (đạo tâm 100 ≈ +10,4%, 200 ≈ +16,5%), × hệ số đạo tâm của độ khó. Chỉ tính đạo tâm gốc, không tính đồ.','Sự kiện cộng đạo tâm, ngộ chướng.'],
+ ['Tâm ma','− chỉ số tâm ma ÷ 100 (kháng tâm ma chỉ làm trận tâm ma dễ hơn). Tà tu tính khác: chỉ phần ma niệm vượt trần, −2% mỗi điểm.','Giảm tâm ma trước khi xung kích; thắng trận tâm ma giảm một nửa.'],
+ ['Đạo tâm chân linh','Thưởng luân hồi (thiên mệnh Đạo tâm): +2% mỗi nấc, tối đa 3 nấc.','Mua ở thiên mệnh lúc luân hồi.'],
+ ['Công pháp','Bị động đột phá của đồ trên lưới kinh mạch, tổng tối đa +12% (× hệ số trợ lực).','Xếp vài món có đột phá lên lưới trước khi xung kích.'],
+ ['Hộ pháp','+5% (× hệ số trợ lực); lên Nguyên Anh trở lên còn làm con tâm ma trong trận yếu đi 10 điểm.','Nhờ sư phụ, đạo lữ, bằng hữu đủ thân hộ pháp.'],
+ ['Thắng trận tâm ma','+5%; tâm ma giảm một nửa trước khi tính tỉ lệ.','Lên Nguyên Anh trở lên: chuẩn bị đủ sức đánh trận tâm ma.'],
+ ['Xung kích sớm','Lên Trúc Cơ: Luyện Khí Đại viên mãn chưa phá hết bình cảnh −20% × phần còn lại; Đại viên mãn chưa đầy −30%; từ Hậu kỳ −40%. Lên Kết Đan: −10% / −20%. Lên Nguyên Anh, Hóa Thần: ×0,8 / ×0,5 sau khi kẹp. Phẩm −1 bậc.','Tu đầy và phá xong bình cảnh.'],
+ ['Thương thế','−10% mỗi bậc.','Chữa thương trước.'],
+ ['Đạo cơ chấn tổn','−5% mỗi lần đã thất bại ở cảnh giới này (lên Nguyên Anh, Hóa Thần −10%).','Đan ôn dưỡng đạo cơ cùng bậc chữa từng vết.'],
+ ['Di chứng tẩu hỏa','−5% mỗi lần tẩu hỏa, không chữa được.','Tránh tẩu hỏa: đừng xung kích khi tỉ lệ thấp.'],
+ ['Độ khó','Dễ +8%, Thường 0, Khó −8%, Tuyệt Mệnh −10%. Khó / Tuyệt Mệnh còn giảm đan, linh khí, công pháp, hộ pháp (×0,85 / ×0,7) và đạo tâm (×0,8 / ×0,55).','—'],
+];
+$('tDpWays').innerHTML='<thead><tr><th>Dòng</th><th>Cộng / trừ</th><th>Cách đổi trong game</th></tr></thead><tbody>'+W.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')+'</tbody>';
+const f=(id,label,html)=>`<label class="sm" style="display:flex;flex-direction:column;gap:4px">${label}${html}</label>`;
+const sl=(id,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+const nu=(id,v,min,max,st)=>`<input id="${id}" type="number" value="${v}" min="${min}" max="${max}" step="${st||1}" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px">`;
+const ck=(id,t)=>`<label class="sm" style="display:flex;gap:8px;align-items:center;min-height:44px"><input id="${id}" type="checkbox"> ${t}</label>`;
+const tg=[2,3,4,5].filter(i=>R[i]);
+$('dpCalc').innerHTML=[
+ f('','Lên cảnh giới',sl('dcR',tg.map(i=>[i,R[i].ten]))),
+ f('','Độ khó',sl('dcD',[['easy','Dễ'],['normal','Thường'],['hardcore','Khó'],['oneLife','Tuyệt Mệnh']])),
+ f('','Linh căn',sl('dcL',LC.map((l,i)=>[i,l.t+' ('+(l.dp>0?'+':'')+Math.round((l.dp||0)*100)+'%)']))),
+ f('','Tầng lúc xung kích',sl('dcT',[['0','Đại viên mãn, đầy tu vi'],['1','Đại viên mãn chưa đầy'],['2','Hậu kỳ']])),
+ f('','Phẩm cảnh giới hiện tại',sl('dcP',[['ha','Hạ'],['trung','Trung'],['thuong','Thượng'],['hoan_my','Hoàn Mỹ']])),
+ f('','Nơi',sl('dcN',[['0','Nơi khác'],['dong_phu','Động phủ'],['son_thuy','Sơn thủy'],['su_mon','Sư môn của mình'],['thanh_tri','Thành trì']])),
+ f('','Linh khí',sl('dcK',[['0','Rất loãng'],['1','Loãng'],['2','Trung bình'],['3','Dồi dào / mượn linh mạch']])),
+ f('','Đan phụ trợ (tổng % ghi trên đan)',nu('dcDan',0,0,100)),
+ f('','Thiêu đốt thọ nguyên (nấc)',sl('dcTd',[['0','Không'],['1','1 nấc'],['2','2 nấc']])),
+ f('','Đạo tâm gốc',nu('dcDt',50,0,999)),
+ f('','Chỉ số tâm ma',nu('dcTm',0,0,999)),
+ f('','Công pháp: đột phá trên lưới (%)',nu('dcCp',0,0,100)),
+ f('','Đạo tâm chân linh (nấc)',sl('dcCl',[['0','0'],['1','1'],['2','2'],['3','3']])),
+ f('','Cầu phẩm (%)',sl('dcCau',[['0','Không'],['5','+5%'],['10','+10%']])),
+ f('','Thương thế (bậc)',nu('dcTt',0,0,5)),
+ f('','Số lần đã thất bại ở cảnh này',nu('dcSc',0,0,20)),
+ f('','Di chứng tẩu hỏa',nu('dcCc',0,0,20)),
+ ck('dcHp','Có hộ pháp'),ck('dcWin','Thắng trận tâm ma (Nguyên Anh+)'),ck('dcQ','Bị quấy giữa chừng'),
+].join('');
+const v=id=>$(id).type==='checkbox'?$(id).checked:$(id).value,n=id=>Math.max(0,Number($(id).value)||0);
+const run=()=>{const r=+v('dcR'),dm=DM[v('dcD')]||DM.normal,aid=dm.breakthroughAids??1,dh=dm.daoHeartBreakthrough??1;
+ const L=[];const add=(t,x)=>{if(Math.abs(x)>1e-9)L.push([t,x]);};
+ add('Gốc '+R[r].ten,R[r].tiLeDotPha);add('Đan',n('dcDan')/100*aid);add('Thiêu đốt',[0,0,.1,.08,.07,.06][r]*+v('dcTd'));
+ const N=v('dcN'),hi=r>=4;const site=N==='su_mon'?(hi?.05:.05):N==='0'?0:(hi?{dong_phu:.05,tong_mon:0,son_thuy:0,thanh_tri:-.1}:{dong_phu:.1,son_thuy:.05,thanh_tri:-.05,tong_mon:0})[N]||0;add('Nơi',site);
+ add('Linh khí',[-.05,-.02,0,.05][+v('dcK')]*aid);if(v('dcQ'))add('Bị quấy',-.15);
+ add('Phẩm hiện tại',{ha:-.05,trung:0,thuong:.05,hoan_my:.1}[v('dcP')]);add('Cầu phẩm',+v('dcCau')/100);
+ const lc=LC[+v('dcL')];add('Linh căn',lc?lc.dp||0:0);
+ add('Đạo tâm',.0015*(n('dcDt')>0?100*Math.log(1+n('dcDt')/100):0)*dh);
+ let tm=n('dcTm');if(r>=4&&v('dcWin'))tm=Math.floor(tm/2);add('Tâm ma',-tm/100);
+ add('Đạo tâm chân linh',.02*+v('dcCl'));add('Công pháp',Math.min(.12,n('dcCp')/100)*aid);if(v('dcHp'))add('Hộ pháp',.05*aid);if(r>=4&&v('dcWin'))add('Thắng tâm ma',.05);
+ const T=+v('dcT');if(r===2)add(T===1?'Chưa viên mãn':T===2?'Từ Hậu kỳ':'',-[0,.3,.4][T]);else if(r===3)add(T===1?'Chưa viên mãn':'Từ Hậu kỳ',-[0,.1,.2][T]);
+ add('Thương thế',-.1*n('dcTt'));add('Đạo cơ chấn tổn',-(r>=4?.1:.05)*n('dcSc'));add('Di chứng tẩu hỏa',-.05*n('dcCc'));add('Độ khó',dm.breakthrough||0);
+ const sum=L.reduce((a,[,x])=>a+x,0);let p=Math.max(0,Math.min(1,sum));let mult='';if(r>=4&&T>0){const k=[1,.8,.5][T];p*=k;mult=` · ×${String(k).replace('.',',')} vì ${T===1?'chưa viên mãn':'từ Hậu kỳ'}`;}
+ $('dpCalcOut').innerHTML=`<b style="font-size:20px">Tỉ lệ: ${(Math.round(p*1000)/10).toString().replace('.',',')}%</b> <span class="sm mu">(tổng ${(Math.round(sum*1000)/10).toString().replace('.',',')}%, kẹp 0–100%${mult})</span><div class="sm" style="margin-top:6px">${L.map(([t,x])=>`${t} ${pct(x)}`).join(' · ')}</div><div class="sm mu" style="margin-top:6px">Số gieo đang chờ của nhân vật cố định trong save: tỉ lệ cao hơn số đó thì thành công. Không biết trước số, nên mỗi % cộng thêm là thêm phần chắc.</div>`;};
+$('dpCalc').querySelectorAll('input,select').forEach(e=>{e.oninput=run;e.onchange=run;});
+const iTc=LC.findIndex(l=>/Song/.test(l.t));if(iTc>=0)$('dcL').value=iTc;$('dcP').value='trung';$('dcK').value='2';$('dcD').value='normal';$('dcN').value='dong_phu';run();
+}
+
 function init(){
+try{dpCalcInit();}catch(e){console.warn('dpCalc',e);}
 const R=D.realms,PH=D.pham,HE=D.he,NOI=D.noi;
 const rn=c=>c==null?'':(R[c]?R[c].ten:'Cảnh '+c);
 const cgr=c=>Array.isArray(c)?(c[0]===c[1]?rn(c[0]):rn(c[0])+' – '+rn(c[1])):(c!=null?rn(c):'mọi cảnh giới');
@@ -557,7 +690,7 @@ const DM=D.diff.modes,DI=D.diff.info,DN={easy:'Dễ',normal:'Thường',hardcore
 $('tDiff').innerHTML=`<tr><th>Hệ số</th>${Object.keys(DN).map(m=>`<th class="n">${DN[m]}</th>`).join('')}</tr>`+keys.map(k=>`<tr><td>${esc(DI[k].ten)}</td>${Object.keys(DN).map(m=>`<td class="n">${DM[m]?String(DM[m][k]).replace('.',','):''}</td>`).join('')}</tr>`).join('');
 
 /* ── cơ chế ── */
-const BT=[['Gốc','tỉ lệ gốc cảnh giới sắp lên (bảng trên)'],['Đan phụ trợ','tối đa 2 loại, mỗi loại 1 viên, cộng theo công hiệu ghi trên đan'],['Thiêu đốt thọ nguyên','mỗi nấc +10% (Trúc Cơ, giảm dần ở cảnh cao), mất vĩnh viễn 10% thọ gốc kể cả khi thất bại'],['Nơi xung kích','lên Kết Đan trở xuống: động phủ +10%, sơn thủy +5%, thành trì −5%; lên Nguyên Anh, Hóa Thần: động phủ +5%, tông môn +5%, thành trì −10%; ngay trong sư môn +5%'],['Linh khí','rất loãng −5%, loãng −2%, trung bình 0, dồi dào +5%'],['Bị quấy giữa chừng','−15% (nơi hoang dã, linh mạch, thôn trấn dễ bị quấy hơn, nhất là ở cảnh cao)'],['Phẩm cảnh giới hiện tại','Hạ −5%, Trung 0, Thượng +5%, Hoàn Mỹ +10%'],['Cầu phẩm','chấp nhận phẩm không vượt bậc đã chọn, đổi lại +5% mỗi bậc kỳ vọng bị cắt, tối đa +10%'],['Linh căn','theo phẩm linh căn (bảng Linh căn)'],['Đạo tâm','cộng không trần, chỉ tính đạo tâm gốc'],['Tâm ma','trừ tâm ma ÷ 100 (tâm ma 20 = −20%)'],['Công pháp','bị động đột phá của công pháp trên lưới, tổng tối đa +12%'],['Hộ pháp','+5%'],['Thắng trận tâm ma','+5%'],['Đột phá sớm','Đại viên mãn chưa đầy −10%, từ Hậu kỳ −20%; cả hai làm phẩm −1 bậc'],['Thương thế','−10% mỗi bậc'],['Đạo cơ chấn tổn','mỗi lần thất bại trước −5% (lên Nguyên Anh, Hóa Thần −10%); đan ôn dưỡng đạo cơ cùng bậc chữa được'],['Căn cơ tổn hại','−5% mỗi điểm'],['Độ khó','Dễ +8%']];
+const BT=[['Gốc','tỉ lệ gốc cảnh giới sắp lên (bảng trên)'],['Đan phụ trợ','tối đa 2 loại, mỗi loại 1 viên, cộng theo công hiệu ghi trên đan'],['Thiêu đốt thọ nguyên','mỗi nấc +10% (Trúc Cơ, giảm dần ở cảnh cao), mất vĩnh viễn 10% thọ gốc kể cả khi thất bại'],['Nơi xung kích','lên Kết Đan trở xuống: động phủ +10%, sơn thủy +5%, thành trì −5%; lên Nguyên Anh, Hóa Thần: động phủ +5%, thành trì −10%; ngay trong sư môn của mình +5% (tông môn khác không cộng)'],['Linh khí','rất loãng −5%, loãng −2%, trung bình 0, dồi dào +5%'],['Bị quấy giữa chừng','−15% (nơi hoang dã, linh mạch, thôn trấn dễ bị quấy hơn, nhất là ở cảnh cao)'],['Phẩm cảnh giới hiện tại','Hạ −5%, Trung 0, Thượng +5%, Hoàn Mỹ +10%'],['Cầu phẩm','chấp nhận phẩm không vượt bậc đã chọn, đổi lại +5% mỗi bậc kỳ vọng bị cắt, tối đa +10%'],['Linh căn','theo phẩm linh căn (bảng Linh căn)'],['Đạo tâm','cộng không trần, chỉ tính đạo tâm gốc'],['Tâm ma','trừ tâm ma ÷ 100 (tâm ma 20 = −20%)'],['Công pháp','bị động đột phá của công pháp trên lưới, tổng tối đa +12%'],['Hộ pháp','+5%'],['Thắng trận tâm ma','+5%'],['Đột phá sớm','Đại viên mãn chưa đầy −10%, từ Hậu kỳ −20%; cả hai làm phẩm −1 bậc'],['Thương thế','−10% mỗi bậc'],['Đạo cơ chấn tổn','mỗi lần thất bại trước −5% (lên Nguyên Anh, Hóa Thần −10%); đan ôn dưỡng đạo cơ cùng bậc chữa được'],['Căn cơ tổn hại','−5% mỗi điểm'],['Độ khó','Dễ +8%']];
 $('btSrc').innerHTML=BT.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');
 const RB=D.rebirth||{};$('lhFormula').innerHTML=`Cuối kiếp: cảnh giới đạt được (Luyện Khí 10, mỗi cảnh sau gấp đôi, cộng thêm theo tiểu cảnh), phẩm đột phá Thượng 2 / Hoàn Mỹ 5 điểm nhân đôi theo mỗi cảnh giới, thành tựu mới, mỗi chuyện xưa 3 điểm, mỗi dị bảo mới 5 điểm, thủ quan Vô Nhai Uyên. Tối thiểu ${RB.DIEM_SAN??3} điểm. Kiếp ngẫu nhiên ×1,2. Độ khó: Dễ ×0,75, Khó ×1,25; Tuyệt Mệnh tính riêng. Tự bỏ đạo khi chưa Trúc Cơ thì không được gì.`;
 
