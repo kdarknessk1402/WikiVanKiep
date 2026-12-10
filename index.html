@@ -66,7 +66,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </header>
 <nav class="sec"><div class="scroll" id="nav">
- <a href="#ban-do">Bản đồ</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
+ <a href="#ban-do">Bản đồ</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#con-cai">Con cái</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
 </div></nav>
 
 <style>
@@ -505,6 +505,104 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
+<section class="band" id="con-cai"><div class="wrap">
+ <h2>Con cái · hậu duệ</h2>
+ <p class="sm mu">Theo mã game bản 09/12, chỉ cơ chế của game gốc. Con cái chỉ có ở kiếp tạo từ bản game có tính năng này; kiếp cũ không cầu tự được.</p>
+ <div class="cols">
+ <div class="prose">
+  <h3>Cầu tự</h3>
+  <ul>
+   <li><b>Điều kiện:</b> chỉ với <b>đạo lữ</b> khác giới, cùng ở một chỗ, đạo lữ không bế quan, không gặp nạn, không dưỡng thương. Cả hai đủ <b>16 tuổi</b>.</li>
+   <li><b>Giới hạn tuổi người mẹ:</b> tuổi người mẹ (ngươi nếu ngươi là nữ, đạo lữ nếu ngươi là nam) phải <b>≤ 40% thọ nguyên gốc của cảnh giới người mẹ</b>. Quá thì game báo "tuổi đã cao, duyên con cháu đã mỏng". Lên cảnh giới cao hơn mở lại được.</li>
+   <li><b>Mỗi lần tốn nửa năm.</b> Cùng một đạo lữ thì <b>5 năm</b> mới cầu tự một lần. Đang có tin vui thì không cầu thêm (ngươi là nữ: không cầu với ai; ngươi là nam: không cầu với người đang mang thai).</li>
+   <li><b>Mang thai 1 năm</b> rồi sinh, có tin báo tên và giới tính con. Đạo lữ mất trước ngày sinh thì không có con.</li>
+   <li>Thành công +5 hảo cảm với đạo lữ, thất bại +3 hảo cảm và <b>lần sau +3% tỉ lệ</b> (cộng dồn tới khi có con).</li>
+  </ul>
+  <h3>Tỉ lệ có con theo cảnh giới</h3>
+  <p class="sm">Lấy cảnh giới <b>cao hơn</b> trong hai người. Cảnh giới càng cao càng khó có con. Đạo lữ khác tộc (yêu tộc, quỷ…) ×0,5.</p>
+  <table><tr><th>Cảnh giới cao nhất của hai người</th><th class="n">Tỉ lệ mỗi lần</th><th class="n">Mẹ tối đa (tuổi)</th></tr>
+   <tr><td>Phàm Nhân</td><td class="n">60%</td><td class="n">28</td></tr>
+   <tr><td>Luyện Khí</td><td class="n">60%</td><td class="n">48</td></tr>
+   <tr><td>Trúc Cơ</td><td class="n">35%</td><td class="n">112</td></tr>
+   <tr><td>Kết Đan</td><td class="n">18%</td><td class="n">220</td></tr>
+   <tr><td>Nguyên Anh</td><td class="n">8%</td><td class="n">440</td></tr>
+   <tr><td>Hóa Thần trở lên</td><td class="n">3%</td><td class="n">880</td></tr></table>
+  <p class="sm">Cột "Mẹ tối đa" tính theo cảnh giới <b>của người mẹ</b> (40% thọ gốc: 70 / 120 / 280 / 550 / 1100 / 2200), không tính thọ cộng thêm.</p>
+  <div class="note sm"><b>Mẹo:</b> muốn đông con thì cầu tự sớm, lúc còn Luyện Khí – Trúc Cơ. Lên Nguyên Anh rồi mỗi lần chỉ 8% (cộng 3% mỗi lần trượt), lại 5 năm một lần.</div>
+
+  <h3>Con thừa hưởng gì</h3>
+  <ul>
+   <li><b>Không thừa hưởng cảnh giới hay tu vi.</b> Con sinh ra là Phàm Nhân, cảnh giới cha mẹ không cộng gì cho con.</li>
+   <li><b>Linh căn:</b> nếu cha hoặc mẹ có <b>dị linh căn</b> (loại đặc biệt) thì 30% con được đúng loại đó. Còn lại game xét bậc linh căn của hai người (Vô &lt; Tạp &lt; Song &lt; Thiên): 55% theo bậc <b>thấp hơn</b>, 25% theo bậc <b>cao hơn</b>, 12% <b>vượt</b> người cao hơn một bậc, 8% <b>kém</b> người thấp hơn một bậc. Số hệ theo bậc linh căn của con; game ưu tiên lấy hệ của cha mẹ trước, thiếu mới bốc hệ khác.</li>
+   <li><b>Thể chất:</b> 25% con nhận thể chất của cha hoặc mẹ (trừ Phàm thể). Cha mẹ cùng huyết mạch, hoặc một bên là người tộc khác, thì con nhận huyết mạch đó.</li>
+   <li><b>Tư chất</b> suy từ linh căn: Vô → không tu được; Tạp → phàm; Song → khá; Thiên hoặc dị linh căn → thiên tài; Thiên/dị kèm thể chất đặc biệt → thiên kiều.</li>
+   <li>Cháu, chắt dùng cùng cách. Độ khó <b>Khó</b> chia tỉ lệ dị linh căn và thể chất cho 1,3; <b>Một mạng</b> chia 1,5 (30% → 23% / 20%; 25% → 19% / 17%).</li>
+  </ul>
+
+  <h3>Lớn lên</h3>
+  <table><tr><th>Tuổi</th><th>Chuyện gì xảy ra</th></tr>
+   <tr><td class="n">0</td><td>Sinh ra, hảo cảm với ngươi bắt đầu ở 60.</td></tr>
+   <tr><td class="n">6</td><td>Trắc linh căn: lúc này mới xem được linh căn của con.</td></tr>
+   <tr><td class="n">12</td><td>Có linh căn thì tự vào Luyện Khí và bắt đầu tu. Trước 12 tuổi con không tăng tu vi. Từ 12 mới truyền công, định phái, gửi tông được.</td></tr>
+   <tr><td class="n">16</td><td>Trưởng thành. Có đạo lữ thì tự sinh cháu cho ngươi (xem dưới).</td></tr>
+   <tr><td class="n">12–30</td><td>Khoảng tuổi gửi con vào tông môn (hoặc về tộc nếu mang huyết mạch tộc đó).</td></tr></table>
+ </div>
+ <div class="prose">
+  <h3>Thọ nguyên của con</h3>
+  <p>Thọ của con tính theo <b>cảnh giới hiện tại của chính con</b>, lên cảnh giới thì thọ tăng theo:</p>
+  <p class="sm"><b>Thọ = thọ gốc cảnh giới con × hệ số tộc × hệ số huyết mạch + phần cộng ngẫu nhiên (0 – 25%) + thọ cộng thêm.</b></p>
+  <table><tr><th>Cảnh giới của con</th><th class="n">Thọ gốc</th><th class="n">Tối đa (người thường)</th></tr>
+   <tr><td>Phàm Nhân / Vô linh căn</td><td class="n">70</td><td class="n">≈ 87</td></tr>
+   <tr><td>Luyện Khí</td><td class="n">120</td><td class="n">150</td></tr>
+   <tr><td>Trúc Cơ</td><td class="n">280</td><td class="n">350</td></tr>
+   <tr><td>Kết Đan</td><td class="n">550</td><td class="n">≈ 687</td></tr>
+   <tr><td>Nguyên Anh</td><td class="n">1100</td><td class="n">1375</td></tr>
+   <tr><td>Hóa Thần</td><td class="n">2200</td><td class="n">2750</td></tr></table>
+  <ul class="sm">
+   <li><b>Huyết mạch</b> (con mang huyết mạch tộc): thọ ×1,25.</li>
+   <li><b>Con thuộc tộc khác</b> (cả cha lẫn mẹ cùng tộc): ×1,5; riêng tộc <b>quỷ</b> ×3.</li>
+   <li>Phần cộng ngẫu nhiên cố định theo từng người (không đổi khi nạp lại).</li>
+  </ul>
+
+  <h3>Con tu nhanh tới đâu</h3>
+  <p class="sm">Tu vi mỗi năm = 5 × hệ số tư chất (phàm 1, khá 3, thiên tài 6, thiên kiều 8). Bảng dưới là số năm <b>tu đầy một đại cảnh giới</b> (từ Sơ kỳ tới đủ Đại viên mãn để xung kích) và tỉ lệ mỗi lần xung kích, chưa tính trọng thương, cơ duyên hay phúc lợi tông môn.</p>
+  <div class="scroll"><table><tr><th>Tư chất</th><th class="n">Luyện Khí</th><th class="n">→ Trúc Cơ</th><th class="n">Trúc Cơ</th><th class="n">→ Kết Đan</th><th class="n">Kết Đan</th><th class="n">→ Nguyên Anh</th><th class="n">Nguyên Anh</th><th class="n">→ Hóa Thần</th></tr>
+   <tr><td>Phàm (Tạp)</td><td class="n">49 năm</td><td class="n">24%</td><td class="n">159</td><td class="n">20%</td><td class="n">976</td><td class="n">8%</td><td class="n">2440</td><td class="n">4%</td></tr>
+   <tr><td>Khá (Song)</td><td class="n">16</td><td class="n">30%</td><td class="n">53</td><td class="n">25%</td><td class="n">325</td><td class="n">10%</td><td class="n">813</td><td class="n">5%</td></tr>
+   <tr><td>Thiên tài</td><td class="n">8</td><td class="n">45%</td><td class="n">26</td><td class="n">38%</td><td class="n">163</td><td class="n">15%</td><td class="n">407</td><td class="n">8%</td></tr>
+   <tr><td>Thiên kiều</td><td class="n">6</td><td class="n">60%</td><td class="n">20</td><td class="n">50%</td><td class="n">122</td><td class="n">20%</td><td class="n">305</td><td class="n">10%</td></tr></table></div>
+  <ul class="sm">
+   <li>Tỉ lệ xung kích = tỉ lệ gốc của cảnh giới đích (Trúc Cơ 30%, Kết Đan 25%, Nguyên Anh 10%, Hóa Thần 5%) × hệ số tư chất (phàm 0,8 · khá 1 · thiên tài 1,5 · thiên kiều 2).</li>
+   <li>Thất bại: mất 30% tu vi đang có, phải tu bù rồi thử lại. Có rủi ro chết: lên Kết Đan 1%, Nguyên Anh 3%, Hóa Thần 6%.</li>
+   <li>Nhìn bảng với thọ: con <b>phàm</b> thường kẹt ở Trúc Cơ – Kết Đan; con <b>khá</b> lên Kết Đan dễ, Nguyên Anh khó; con <b>thiên tài / thiên kiều</b> mới có cửa Nguyên Anh – Hóa Thần.</li>
+   <li>Đã lên Luyện Khí thì mỗi năm con cũng gặp chuyện ngoài đường như mọi tu sĩ: chừng 4% trọng thương (15 năm tu chậm một nửa), 3% cơ duyên (+nửa tầng), và một phần nhỏ tử nạn (0,2–0,5%/năm).</li>
+  </ul>
+
+  <h3>Nuôi dạy</h3>
+  <ul class="sm">
+   <li><b>Hộ pháp:</b> từ lúc con xung kích lên Trúc Cơ trở đi, con <b>chờ ngươi tới hộ pháp tối đa 3 năm</b> (có thư gọi). Ngươi tới giữ: tốn nửa năm, con <b>+15% tỉ lệ</b>, rủi ro chết <b>giảm một nửa</b>, thành công thì +8 hảo cảm. Không tới thì hết 3 năm con tự xung kích.</li>
+   <li><b>Truyền công</b> (con ≥ 12 tuổi, có linh căn, phải gặp mặt): dạy một công pháp ngươi đang có. Tốn 0,5 / 1 / 2 / 3 / 4 năm theo phẩm (≤2 / 3 / 4 / 5 / ≥6). Tỉ lệ theo tư chất: phàm 50%, khá 70%, thiên tài 85%, thiên kiều 95%; công pháp không hợp phái con ×0,7. Thành +5 hảo cảm, trượt +2.</li>
+   <li><b>Định phái:</b> chọn đường tu (phái) cho con. Con tính trọng nghĩa từ chối phái tà.</li>
+   <li><b>Hành trang:</b> con giữ tối đa 10 món, tự mang những món dùng được. Món ngươi cho có thể lấy lại khi gặp mặt (−3 hảo cảm, −15 nếu lấy trong 5 năm đầu). Từ 16 tuổi, con đi đường có lúc tự nhặt được đồ. Con vào tông môn thì được tông phát đồ khi lên cảnh giới.</li>
+   <li><b>Gửi tông:</b> con 12–30 tuổi, có linh căn, chưa thuộc thế lực nào. Gửi vào chính tông của ngươi thì ngươi được cống hiến 10 × (cấp bậc + 1).</li>
+  </ul>
+
+  <h3>Cháu chắt</h3>
+  <ul class="sm">
+   <li>Con từ 16 tuổi có đạo lữ thì <b>5 năm một lần</b> có cơ hội sinh cháu: tỉ lệ bằng bảng cảnh giới trên × 0,5 (lấy cảnh giới cao hơn của con và đạo lữ con; khác tộc ×0,5 nữa). Cũng áp giới hạn tuổi người mẹ 40% thọ gốc.</li>
+   <li>Mỗi cặp tối đa 5 con. Game lưu đủ người tới <b>đời thứ 3</b> (chắt) và tối đa 30 người từ đời cháu trở đi; quá thì chỉ ghi tên trong biên niên.</li>
+  </ul>
+
+  <h3>Mất con</h3>
+  <ul class="sm">
+   <li>Con chết: <b>tâm ma +15</b>; cháu chắt chết: +8.</li>
+   <li>Ngươi giết con của người khác: cha mẹ đứa trẻ thành <b>kẻ thù</b>, hảo cảm tụt xuống −60.</li>
+  </ul>
+  <h3>Thêm đạo lữ</h3>
+  <p class="sm">Kết thêm đạo lữ khi đã có người: mỗi đạo lữ cũ phản ứng theo tính cách: chấp nhận (−5 hảo cảm), giận (−20), bỏ đi (−30, lùi về bằng hữu) hoặc trở mặt (hiềm khích, hảo cảm ≤ −40). Mặc định 45 / 35 / 17 / 3%; người đầu tiên (chính thất) ít bỏ đi / trở mặt hơn một nửa; tâm tính trọng nghĩa dịu hơn, hiểm thì gắt hơn.</p>
+ </div>
+ </div>
+</div></section>
 <section class="band" id="thuat-ngu"><div class="wrap">
  <h2>Thuật ngữ</h2>
  <div class="flt"><input type="search" id="tnQ" placeholder="Tìm thuật ngữ…" aria-label="Tìm thuật ngữ"></div>
