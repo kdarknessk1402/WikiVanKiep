@@ -246,7 +246,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
   <tr><td><b>Huyệt khiếu</b></td><td>×2 (+0,25 mỗi huyệt thêm)</td><td>Món phủ lên ô huyệt: 1 huyệt ×2, 2 huyệt ×2,25…</td><td>Xoay, dời món phủ ô huyệt của thể chất hoặc huyệt mở thêm. Hệ số lớn nhất.</td></tr>
   <tr><td><b>Sinh khắc</b></td><td>thấp nhất ×0,4</td><td>Mỗi món kề (đang thông) sinh cho món này +0,15; món kề phẩm thấp hơn 1 bậc chỉ ⅔, 2 bậc ⅓. Mỗi món kề khắc −0,15. Món cùng bộ đặt kề tính là sinh.</td><td>Đặt kề món hệ sinh ra nó (Thủy ← Kim, Mộc ← Thủy, Hỏa ← Mộc, Thổ ← Hỏa, Kim ← Thổ), dời món khắc ra xa.</td></tr>
   <tr><td><b>Nội tại</b></td><td>×1,1</td><td>Món nhiều hệ, trong đó có hệ sinh hệ.</td><td></td></tr>
-  <tr><td><b>Kinh lộ</b> (pháp khí)</td><td>×1 – ×1,5</td><td>+0,1 cho mỗi công pháp đang thông trên đường từ đan điền tới pháp khí, cùng hệ / cùng nhóm / tương sinh với pháp khí; tối đa 5.</td><td>Xếp chuỗi công pháp hợp hệ nối từ đan điền tới pháp khí.</td></tr>
+  <tr><td><b>Kinh lộ</b> (pháp khí)</td><td>×1 – ×1,5 (Kiếm cốt ×1,7)</td><td>+0,1 cho mỗi công pháp đang thông trên đường từ đan điền tới pháp khí, cùng hệ / cùng nhóm / tương sinh với pháp khí; tối đa 5 (thể chất Kiếm cốt 7, ×1,7).</td><td>Xếp chuỗi công pháp hợp hệ nối từ đan điền tới pháp khí.</td></tr>
   <tr><td><b>Thuần thục</b></td><td>×0,5 – ×1,1</td><td>×(0,5 + 0,5 × thuần thục). Thuần thục tăng theo năm đeo, nhanh hơn khi ngộ tính cao. Đủ 100% và đã đeo 500 năm thì ×1,1. Bậc: Sơ khuy, Nhập môn, Tiểu thành, Đại thành.</td><td>Giữ món lâu trên kinh mạch thay vì đổi liên tục.</td></tr>
   <tr><td><b>Phẩm theo cảnh giới</b></td><td>×0,6 – ×1,15</td><td>Phàm phẩm luôn ×0,6. Nghịch Thiên mạnh dần theo cảnh giới của ngươi: ×0,6 tới Trúc Cơ, ×0,85 Kết Đan, ×1,15 từ Nguyên Anh. Phẩm khác ×1.</td><td>Thay món Phàm phẩm khi có món cao hơn.</td></tr>
  </table></div>
@@ -286,6 +286,55 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
   <tr><td><b>Tâm ma</b></td><td>Trừ tỉ lệ đột phá; làm tu luyện, đột phá khó hơn</td><td>Tích từ việc ác, nghiệp, ma công. Không món nào cộng.</td></tr>
  </table></div>
  <p class="sm"><b>Sự kiện kiểm tra chỉ số:</b> tỉ lệ qua = 50% + 3% × (điểm của ngươi − độ khó), kẹp 5% – 95%. Điểm của ngươi gồm chỉ số (tính thẳng, không qua đường cong) cộng phần theo cảnh giới và tiểu cảnh.</p>
+
+ <h3 id="tran-chi-so">Trần chỉ số: dồn quá trần thì sao</h3>
+ <p class="sm">Theo mã game 09/12. Có hai loại trần: <b>trần mềm</b> (qua ngưỡng vẫn tăng nhưng chậm dần) và <b>trần cứng</b> (không vượt được). Phần giải thích chỉ số trong game có dòng "Gốc → thực"; các dòng "đã tràn quá sức chứa nhục thân", "đã quá ngưỡng cương khí", "đã quá ngưỡng tâm cảnh" là báo đã qua ngưỡng.</p>
+ <div class="cols">
+ <div class="prose">
+  <h3>Khí huyết (% từ đồ và thể chất)</h3>
+  <p class="sm">Khí huyết tối đa = gốc theo cảnh giới × (1 + 1% × hiệu dụng căn cốt) × <b>(1 + phần % thực)</b> × ý cảnh. Tổng % khí huyết từ đồ trên kinh mạch và thể chất được tính đủ tới <b>+200%</b> (<b>+300%</b> nếu đang thông một tâm pháp Thể tu). Phần vượt nén theo log: thực = trần + 1,5 × ln(1 + phần vượt ÷ 1,5).</p>
+  <table><tr><th class="n">% ghi trên đồ (tổng)</th><th class="n">Thường</th><th class="n">Thể tu</th></tr>
+   <tr><td class="n">+200%</td><td class="n">×3,00</td><td class="n">×3,00</td></tr>
+   <tr><td class="n">+300%</td><td class="n">×3,77</td><td class="n">×4,00</td></tr>
+   <tr><td class="n">+400%</td><td class="n">×4,27</td><td class="n">×4,77</td></tr>
+   <tr><td class="n">+500%</td><td class="n">×4,65</td><td class="n">×5,27</td></tr>
+   <tr><td class="n">+600%</td><td class="n">×4,95</td><td class="n">×5,65</td></tr></table>
+  <p class="sm"><b>Ví dụ thật:</b> thể tu +498% được 72,7k khí huyết; lên +568% (thêm 70%) chỉ được khoảng 76k (+5%), vì phần thực chỉ đi từ ×5,26 lên ×5,54. Qua trần thì mỗi 10% ghi trên đồ chỉ còn khoảng 3–4% thật. Muốn máu tăng mạnh hơn: nâng <b>căn cốt</b> (nhân riêng, không chung trần này), lên cảnh giới / tiểu cảnh (gốc tăng), ý cảnh, hoặc dồn sang hộ thể, hộ thuẫn, hồi máu.</p>
+
+  <h3>Hộ thể (giảm sát thương)</h3>
+  <p class="sm">Tính đủ tới <b>30%</b> (thể tu <b>40%</b>), sau đó tiến dần tới <b>trần 60%</b>, không bao giờ chạm. Thể chất có đặc tính nâng ngưỡng / trần thì cộng thêm vào hai số này.</p>
+  <table><tr><th class="n">Hộ thể ghi</th><th class="n">Thường</th><th class="n">Thể tu</th></tr>
+   <tr><td class="n">30%</td><td class="n">30%</td><td class="n">30%</td></tr>
+   <tr><td class="n">40%</td><td class="n">38,5%</td><td class="n">40%</td></tr>
+   <tr><td class="n">50%</td><td class="n">44,6%</td><td class="n">47,9%</td></tr>
+   <tr><td class="n">70%</td><td class="n">52,1%</td><td class="n">55,5%</td></tr>
+   <tr><td class="n">100%</td><td class="n">57,1%</td><td class="n">59,0%</td></tr></table>
+
+  <h3>Kháng tâm ma</h3>
+  <p class="sm">Đủ tới <b>40%</b>, sau đó tiến dần tới <b>trần 80%</b>: ghi 60% → 55,7%; 80% → 65,3%; 120% → 74,6%.</p>
+ </div>
+ <div class="prose">
+  <h3>Tốc độ tu luyện</h3>
+  <ul class="sm">
+   <li><b>Phần từ công pháp</b> (tốc tu luyện cộng trên món kinh mạch): đủ tới <b>+60%</b>, vượt nén theo log, không có trần: ghi +100% → +95%; +150% → +127%; +200% → +153%.</li>
+   <li><b>Tổng hệ số tốc độ</b> (linh căn × ngộ tính × công pháp × thể chất × phẩm chất): đủ tới <b>×1,5</b>, phần vượt chỉ ăn <b>một nửa</b> (×2,5 → ×2,0). Túc tuệ, linh khí nơi tu, độ khó nhân sau, không dính trần này.</li>
+  </ul>
+
+  <h3>Chỉ số nhân vật</h3>
+  <p class="sm">Căn cốt, thần thức, ngộ tính, khí vận, đạo tâm không có trần cứng, nhưng đi qua đường cong hiệu dụng 100 × ln(1 + chỉ số ÷ 100) (xem bảng chỉ số ở trên): 100 điểm ≈ 69, 200 ≈ 110, 400 ≈ 161. Thân pháp cộng thẳng vào tốc trận, không qua đường cong.</p>
+
+  <h3>Trần cứng</h3>
+  <table><tr><th>Cái gì</th><th class="n">Trần</th></tr>
+   <tr><td>Hộ thuẫn (khiên) đang có</td><td class="n">60% khí huyết tối đa</td></tr>
+   <tr><td>Tỉ lệ khống chế trúng</td><td class="n">85%</td></tr>
+   <tr><td>Phản phệ do điểm nghịch, mỗi lượt</td><td class="n">40%</td></tr>
+   <tr><td>Công pháp cộng tỉ lệ đột phá</td><td class="n">+12%</td></tr>
+   <tr><td>Kinh lộ (pháp khí)</td><td class="n">5 mắt (×1,5); Kiếm cốt 7 (×1,7)</td></tr>
+   <tr><td>Hàn khí giảm sát thương địch</td><td class="n">40%</td></tr>
+   <tr><td>Tỉ lệ thành khi luyện chế (đan, khí, phù…)</td><td class="n">95%</td></tr></table>
+  <div class="note sm"><b>Tóm lại:</b> khí huyết qua +200% (thể tu +300%), hộ thể qua 30% (thể tu 40%), kháng tâm ma qua 40%, tốc công pháp qua +60% là bắt đầu lỗ. Lúc đó đổi món sang chỉ số khác thường lợi hơn chồng thêm.</div>
+ </div>
+ </div>
 </div></section>
 
 <style>
