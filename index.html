@@ -66,7 +66,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </header>
 <nav class="sec"><div class="scroll" id="nav">
- <a href="#ban-do">Bản đồ</a><a href="#moi-033">Mới ở 0.3.3</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#y-canh">Ý cảnh</a><a href="#di-hoa">Dị hỏa</a><a href="#phai-moi">Phái mới</a><a href="#quy-thi">Quỷ thị</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#con-cai">Con cái</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
+ <a href="#ban-do">Bản đồ</a><a href="#moi-033">Mới ở 0.3.3</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tran-phap-luc">Trần pháp lực</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#y-canh">Ý cảnh</a><a href="#di-hoa">Dị hỏa</a><a href="#phai-moi">Phái mới</a><a href="#quy-thi">Quỷ thị</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#con-cai">Con cái</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
 </div></nav>
 
 <style>
@@ -404,7 +404,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
    <tr><td>Hộ thuẫn (khiên) đang có</td><td class="n">60% khí huyết tối đa</td></tr>
    <tr><td>Tỉ lệ khống chế trúng</td><td class="n">85%</td></tr>
    <tr><td>Phản phệ do điểm nghịch, mỗi lượt</td><td class="n">40%</td></tr>
-   <tr><td>Pháp lực (0.3.3): tính đủ tới sức chứa = 50% × linh lực mỗi lượt ÷ hệ số cảnh giới, phần vượt chỉ ăn 1/3</td><td class="n">trần mềm</td></tr>    <tr><td>Công pháp cộng tỉ lệ đột phá</td><td class="n">+12%</td></tr>
+   <tr><td>Chiêu của món theo pháp lực nền (xem <a href="#tran-phap-luc">Trần pháp lực</a>)</td><td class="n">trần của phẩm</td></tr>
+   <tr><td>% pháp lực: tính đủ tới sức chứa = 50% × linh lực mỗi lượt ÷ linh lực chuẩn cảnh giới, phần vượt chỉ ăn 1/3</td><td class="n">trần mềm</td></tr>    <tr><td>Công pháp cộng tỉ lệ đột phá</td><td class="n">+12%</td></tr>
    <tr><td>Kinh lộ (pháp khí)</td><td class="n">5 mắt (×1,5); Kiếm cốt 7 (×1,7)</td></tr>
    <tr><td>Hàn khí giảm sát thương địch</td><td class="n">40%</td></tr>
    <tr><td>Tỉ lệ thành khi luyện chế (đan, khí, phù…)</td><td class="n">95%</td></tr></table>
@@ -412,11 +413,84 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  </div>
 
+
+ <h3 id="tran-phap-luc">Trần pháp lực: giới hạn nằm ở đâu</h3>
+ <p class="sm">Theo mã game 13/12 (0.3.3). "Pháp lực" trong game gồm ba lớp, mỗi lớp có giới hạn riêng. Trong game, rê chuột vào Pháp lực ở bảng nhân vật sẽ thấy "Đồ trên lưới ×…" và dòng "Pháp lực đã vượt sức chứa đan điền" khi đã qua trần mềm. Tab "Sức mạnh từ đâu" của Trợ lý Vạn Kiếp tính sẵn sức chứa của nhân vật đang chơi.</p>
+ <div class="eq">Uy chiêu ra trận = uy chiêu × hệ số món × <span>pháp lực nền</span> (bị chặn ở trần phẩm của món) × (1 + <span>pháp lực % thực</span>, bị chặn mềm ở sức chứa đan điền) × các hệ số nhân ngoài (Dị hỏa, ý cảnh, Vô sắc, thể chất…)</div>
+ <div class="scroll"><table>
+  <thead><tr><th>Cảnh giới</th><th class="n">Pháp lực nền Sơ kỳ</th><th class="n">Nền Đại viên mãn</th><th class="n">Linh lực gốc</th><th class="n">Linh lực chuẩn (chứa 50%)</th><th class="n">Linh lực để chứa 100%</th><th class="n">% pháp lực tối đa 1 món</th></tr></thead>
+<tr><td>Phàm Nhân</td><td class="n">4</td><td class="n">4</td><td class="n">1</td><td class="n">1,4</td><td class="n">2,8</td><td class="n">3%</td></tr>
+<tr><td>Luyện Khí</td><td class="n">15</td><td class="n">22,8</td><td class="n">2</td><td class="n">5,6</td><td class="n">11,2</td><td class="n">4%</td></tr>
+<tr><td>Trúc Cơ</td><td class="n">38,8</td><td class="n">59</td><td class="n">3</td><td class="n">12,6</td><td class="n">25,2</td><td class="n">6%</td></tr>
+<tr><td>Kết Đan</td><td class="n">100,3</td><td class="n">152,5</td><td class="n">6</td><td class="n">24</td><td class="n">48</td><td class="n">8%</td></tr>
+<tr><td>Nguyên Anh</td><td class="n">259,2</td><td class="n">394,3</td><td class="n">10</td><td class="n">42</td><td class="n">84</td><td class="n">11%</td></tr>
+<tr><td>Hóa Thần</td><td class="n">670,3</td><td class="n">1.019,4</td><td class="n">16</td><td class="n">70</td><td class="n">140</td><td class="n">14%</td></tr>
+ </table></div>
+ <div class="cols" style="margin-top:8px">
+ <div class="prose">
+  <h3>1. Pháp lực nền (theo cảnh giới)</h3>
+  <p class="sm">Sát thương nền của ngươi. Sơ kỳ ngang sát thương chuẩn của kẻ địch cùng cảnh giới, mỗi tiểu cảnh giới ×1,15, mỗi đại cảnh giới khoảng ×2,59. Chỉ tăng khi lên cảnh giới hoặc tiểu cảnh giới. Cao nhất game gốc: Hóa Thần Đại viên mãn 1.019,4.</p>
+  <h3>2. Sức chứa đan điền (trần mềm của % pháp lực)</h3>
+  <p class="sm">% pháp lực ghi trên tâm pháp, bảo vật chính đạo và bộ món được cộng lại, rồi so với <b>sức chứa = 50% × linh lực mỗi lượt ÷ linh lực chuẩn của cảnh giới</b>. Trong sức chứa tính đủ, phần vượt chỉ ăn <b>1/3</b>. Không có trần cứng: chồng bao nhiêu cũng còn tăng, chỉ là chậm.</p>
+  <p class="sm">Linh lực bằng chuẩn thì chứa 50%; gấp đôi chuẩn chứa 100%; gấp ba chứa 150%. Lên đại cảnh giới, chuẩn tăng mạnh (Kết Đan 24 → Nguyên Anh 42), nên cùng một lượng linh lực sẽ chứa được ít hơn. Kẻ địch cũng tính sức chứa theo đúng công thức này.</p>
+  <div class="scroll"><table><tr><th class="n">Ghi (tổng)</th><th class="n">Chứa 25%</th><th class="n">Chứa 50%</th><th class="n">Chứa 75%</th><th class="n">Chứa 100%</th></tr>
+<tr><td class="n">50%</td><td class="n">33,3%</td><td class="n">50%</td><td class="n">50%</td><td class="n">50%</td></tr>
+<tr><td class="n">80%</td><td class="n">43,3%</td><td class="n">60%</td><td class="n">76,7%</td><td class="n">80%</td></tr>
+<tr><td class="n">100%</td><td class="n">50%</td><td class="n">66,7%</td><td class="n">83,3%</td><td class="n">100%</td></tr>
+<tr><td class="n">150%</td><td class="n">66,7%</td><td class="n">83,3%</td><td class="n">100%</td><td class="n">116,7%</td></tr>
+<tr><td class="n">200%</td><td class="n">83,3%</td><td class="n">100%</td><td class="n">116,7%</td><td class="n">133,3%</td></tr>
+  </table></div>
+  <p class="sm mu">Ví dụ Nguyên Anh, linh lực 60/lượt: sức chứa = 0,5 × 60 ÷ 42 = 71,4%. Ghi 100% thì thực = 71,4% + 28,6% ÷ 3 = 81%.</p>
+ </div>
+ <div class="prose">
+  <h3>3. Trần phẩm của chiêu (trần cứng)</h3>
+  <p class="sm">Chiêu của mỗi món chỉ theo pháp lực nền tới trần của phẩm món. Người vượt mức ấy thì chiêu của món "đứng yên", không mạnh thêm khi lên tiểu cảnh hay đại cảnh. Trần này so với pháp lực nền, nên % pháp lực vẫn nhân đủ lên trên. Cột cuối là chiêu còn bao nhiêu % so với món đúng cảnh, đo ở Đại viên mãn (ĐVM).</p>
+  <div class="scroll"><table><tr><th>Phẩm món</th><th class="n">Trần pháp lực nền</th><th>Bằng</th><th>Ở cảnh cao hơn còn</th></tr>
+<tr><td>Phàm phẩm, Hoàng phẩm</td><td class="n">15</td><td>Sơ kỳ Luyện Khí</td><td class="sm">Luyện Khí ĐVM 66% · Trúc Cơ ĐVM 25% · Kết Đan ĐVM 10% · Nguyên Anh ĐVM 4% · Hóa Thần ĐVM 1%</td></tr>
+<tr><td>Huyền phẩm</td><td class="n">38,8</td><td>Sơ kỳ Trúc Cơ</td><td class="sm">Trúc Cơ ĐVM 66% · Kết Đan ĐVM 25% · Nguyên Anh ĐVM 10% · Hóa Thần ĐVM 4%</td></tr>
+<tr><td>Địa phẩm</td><td class="n">100,3</td><td>Sơ kỳ Kết Đan</td><td class="sm">Kết Đan ĐVM 66% · Nguyên Anh ĐVM 25% · Hóa Thần ĐVM 10%</td></tr>
+<tr><td>Thiên phẩm</td><td class="n">259,2</td><td>Sơ kỳ Nguyên Anh</td><td class="sm">Nguyên Anh ĐVM 66% · Hóa Thần ĐVM 25%</td></tr>
+<tr><td>Tiên phẩm</td><td class="n">670,3</td><td>Sơ kỳ Hóa Thần</td><td class="sm">Hóa Thần ĐVM 66%</td></tr>
+<tr><td>Thần phẩm, Nghịch Thiên</td><td class="n">không trần</td><td>—</td><td class="sm">Chiêu theo pháp lực tới hết. Nghịch Thiên có hệ số riêng theo cảnh giới (×0,6 / ×0,85 / ×1,15).</td></tr>
+  </table></div>
+  <p class="sm">Hiệu ứng kèm chiêu (bỏng, độc, hàn…) của món cũng nhạt dần: cao hơn cảnh của phẩm 3 đại cảnh thì tỉ lệ ×0,5, từ 4 đại cảnh thì mất. Phàm phẩm còn bị ×0,6 hệ số món.</p>
+ </div>
+ </div>
+ <div class="cols">
+ <div class="prose">
+  <h3>Cái gì nâng sức chứa (linh lực mỗi lượt tính trên kinh mạch)</h3>
+  <ul class="sm">
+   <li><b>Công pháp, pháp khí có linh lực:</b> linh lực ghi × hệ số món (màu ô ×0,85–1,3, huyệt ×2, sinh khắc, kinh lộ, thuần thục ×0,5–1,1, phẩm theo cảnh giới). Món Vô sắc ×0,85. Món tắc mạch không cho gì. Đây là nguồn chính.</li>
+   <li><b>Linh lực gốc theo cảnh giới:</b> 1 / 2 / 3 / 6 / 10 / 16.</li>
+   <li><b>Bản mệnh:</b> linh lực của món bản mệnh, và văn <b>Tụ Linh</b>: linh lực +4% / 8% / 12% / 15% / 18% theo bậc văn.</li>
+   <li><b>Linh căn, thể chất:</b> không cộng thẳng linh lực, nhưng quyết định màu ô (×1,3 khi ô cùng hệ món) và vị trí huyệt.</li>
+  </ul>
+  <h3>Cái gì KHÔNG nâng sức chứa</h3>
+  <ul class="sm">
+   <li><b>Huyền linh căn</b> (mod Make Phaptu): linh lực mỗi lượt ×1,25 và kho ×1,1 được nhân vào số vào trận sau khi game đã tính sức chứa. Ra chiêu thoải mái hơn, nhưng sức chứa pháp lực vẫn tính theo linh lực trên kinh mạch.</li>
+   <li>Hồi linh lực trong trận (Huyền Linh thể hồi 5% mỗi lượt, đan, nét hồi linh).</li>
+  </ul>
+ </div>
+ <div class="prose">
+  <h3>Cái gì nâng % pháp lực (chịu sức chứa)</h3>
+  <ul class="sm">
+   <li><b>Tâm pháp</b> (công pháp không chiêu) và <b>bảo vật chính đạo</b> có dòng Pháp lực: 3% / 4% / 6% / 8% / 11% / 14% theo cảnh giới món, × hệ số món (huyệt ×2 là gấp đôi).</li>
+   <li><b>Bộ món:</b> game gốc chưa có bộ nào cho pháp lực. Mod: Make Phaptu (Huyền Thủy, Thái Hư Pháp Môn) đủ 2 món +4%, đủ 3 món +6%; Luyện Hư có bộ +8%.</li>
+  </ul>
+  <h3>Nhân ngoài sức chứa (không bị chặn)</h3>
+  <ul class="sm">
+   <li><b>Huyền Linh thể</b> (mod Make Phaptu): pháp lực ×1,12, nhân sau cùng.</li>
+   <li>Dị hỏa đã luyện hóa (chiêu cùng hệ lửa), ý cảnh +5% mỗi bậc, Vô sắc ×1,28, kiếm thế, khắc hệ.</li>
+   <li>Trừ: tu vi mượn (hợp hoan) không thông món hợp hoan, pháp lực tối đa −15%.</li>
+  </ul>
+  <div class="note sm"><b>Tóm lại:</b> trần mềm của % pháp lực = 50% × linh lực ÷ chuẩn cảnh giới, muốn vượt thì tăng linh lực trên kinh mạch (đặt công pháp linh lực lên huyệt, đúng màu ô) chứ không chồng thêm % pháp lực. Trần cứng duy nhất là trần phẩm của chiêu: lên cảnh thì thay món phẩm cao hơn. Game không có trần cứng cho tổng % pháp lực.</div>
+ </div>
+ </div>
  <h3 id="suc-manh-033">Phần mới ở 0.3.3</h3>
  <div class="cols">
  <div class="prose sm">
   <p><b>Pháp lực</b> (dòng bị động mới trên tâm pháp và bảo vật chính đạo) nhân thẳng vào uy chiêu, thuẫn, hồi: × (1 + pháp lực thực).</p>
-  <p>Pháp lực có <b>sức chứa</b> = 50% × linh lực mỗi lượt ÷ hệ số cảnh giới (Phàm Nhân 1,4 · Luyện Khí 5,6 · Trúc Cơ 12,6 · Kết Đan 24 · Nguyên Anh 42 · Hóa Thần 70). Trong sức chứa thì tính đủ; phần vượt chỉ ăn <b>1/3</b>.</p>
+  <p>Pháp lực có <b>sức chứa</b> = 50% × linh lực mỗi lượt ÷ hệ số cảnh giới (Phàm Nhân 1,4 · Luyện Khí 5,6 · Trúc Cơ 12,6 · Kết Đan 24 · Nguyên Anh 42 · Hóa Thần 70). Trong sức chứa thì tính đủ; phần vượt chỉ ăn <b>1/3</b>. Bảng đủ theo cảnh giới ở mục <a href="#tran-phap-luc">Trần pháp lực</a>.</p>
   <p class="mu">Ví dụ Kết Đan, linh lực mỗi lượt 24: sức chứa 50%. Pháp lực ghi 80% thì thực = 50% + 30% ÷ 3 = 60%.</p>
   <p><b>Tu vi mượn</b> (hợp hoan) không thông món hợp hoan: pháp lực × (1 − 15% × tỉ lệ tu vi mượn ÷ 50%, tối đa −15%).</p>
  </div>
