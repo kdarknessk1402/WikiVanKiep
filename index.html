@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.2em}
 a{color:var(--jade)}
-.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}section.band:nth-of-type(even){background:var(--pane)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}section.band.alt{background:var(--pane)}.wrap{max-width:1240px;margin:0 auto}
 .mu{color:var(--mu)}.sm{font-size:13.5px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mu);font-size:13px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -58,7 +58,40 @@ nav.sec{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 9
 nav.sec .scroll{display:flex;gap:4px;padding:6px max(4vw,16px);max-width:100%}
 nav.sec a{flex:none;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
 nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
-@media(max-width:900px){nav.sec{position:static}}
+body[data-pg=tc] [data-page=hd],body[data-pg=hd] [data-page=tc]{display:none!important}
+.navbar{display:flex;align-items:center;gap:8px;padding:6px max(4vw,16px);max-width:1240px;margin:0 auto}
+.navbar .sp{flex:1}
+.ib{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;background:transparent;border-color:transparent}
+.ib:hover{background:var(--pane)}.ib svg{width:20px;height:20px;flex:none}
+.menubtn{border-color:var(--line);background:var(--pane)}
+.navcur{font-size:14px;color:var(--jade);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navq{display:flex;gap:2px;overflow:hidden}.navq a{flex:none;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}.navq a:hover,.navq a.on{background:var(--pane);color:var(--jade)}
+.gsb{border-color:var(--line);background:var(--pane);color:var(--mu);font-size:14px}.gsb kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mu)}
+@media(max-width:900px){.navq{display:none}}
+@media(max-width:600px){.gsb .t,.gsb kbd,.menubtn .t{display:none}}
+@media(min-width:901px){.navcur{display:none}}
+.drawer{position:fixed;inset:0;z-index:60;display:flex}.drawer[hidden]{display:none}
+.drawer .bd{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.drawer .pn{position:relative;width:min(340px,88vw);height:100%;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:16px 18px 40px;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+.drawer h4{margin:16px 0 6px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}.drawer a:hover,.drawer a.on{background:var(--pane);color:var(--jade)}
+.drawer .x{position:absolute;right:10px;top:10px}
+.gs{position:fixed;inset:0;z-index:70;display:flex;justify-content:center;align-items:flex-start;padding:8vh 12px 12px}.gs[hidden]{display:none}
+.gs .bd{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.gs .pn{position:relative;width:min(640px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden}
+.gs input{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 16px;min-height:52px;background:var(--bg)}
+.gs ul{list-style:none;margin:0;padding:6px;overflow-y:auto}.gs li a{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.gs li a:hover,.gs li a[aria-selected=true]{background:var(--pane)}.gs li small{color:var(--mu);flex:none}
+.gs .hint{padding:10px 16px;color:var(--mu);font-size:13px}
+.pgsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:14px}
+.pgsw button{border:0;background:transparent;min-height:40px;padding:6px 16px;border-radius:9px;font-weight:600;color:var(--mu)}
+.pgsw button[aria-pressed=true]{background:var(--jade);color:#fff}
+.hdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.hdgrid a{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.hdgrid a:hover{border-color:var(--jade)}.hdgrid .hz{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--seal);color:var(--seal);border-radius:8px;font:700 20px "Noto Serif",serif}
+.hdgrid b{font-family:"Noto Serif",serif;font-size:17px}.hdgrid span{font-size:13.5px;color:var(--mu)}
+.back{display:inline-block;margin-bottom:10px;font-size:14px}
+.nk h3{font-size:16px;margin-top:1em}.nk ul{margin:.3em 0;padding-left:1.2em}
 </style>
 <header class="top band">
  <div class="wrap head">
@@ -66,13 +99,15 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
    <p class="mu sm" style="margin:0 0 8px">Tra cứu theo dữ liệu game 0.3.3 · cập nhật 12/12/2026<button id="lowBtn" type="button" aria-pressed="false" title="Chế độ máy yếu: bỏ hiệu ứng, không tải phông chữ, chỉ vẽ phần đang xem">Máy yếu</button></p>
    <h1><span class="seal">萬</span>Vạn Kiếp <span>Cẩm Nang</span></h1>
    <p style="margin:.6em 0 0;max-width:56ch">Bản đồ, sự kiện, vật phẩm, kẻ địch, luân hồi, nhân mạch và cách các cơ chế chạy trong <a href="https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev" target="_blank" rel="noopener">Vạn Kiếp Tu Tiên</a>, đọc thẳng từ code và dữ liệu game.</p>
+   <p class="sm mu" style="margin:.5em 0 0"><a href="#nhat-ky">Nhật ký cập nhật</a> · 15 tháng 12, 2026</p>
+   <div class="pgsw" role="group" aria-label="Chọn trang"><button type="button" data-pg="tc" aria-pressed="true">Tra cứu</button><button type="button" data-pg="hd" aria-pressed="false">Hướng dẫn chơi</button></div>
   </div>
   <div class="figs" id="figs"><div><b>…</b><span>Đang tải dữ liệu</span></div></div>
  </div>
 </header>
-<nav class="sec"><div class="scroll" id="nav">
- <a href="#ban-do">Bản đồ</a><a href="#moi-033">Mới ở 0.3.3</a><a href="#tong-quan">Tổng quan</a><a href="#co-che">Cơ chế</a><a href="#dot-pha">Đột phá · số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tran-phap-luc">Trần pháp lực</a><a href="#tam-chuong">Tâm chướng</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#goi-y-build">Gợi ý build</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#y-canh">Ý cảnh</a><a href="#di-hoa">Dị hỏa</a><a href="#phai-moi">Phái mới</a><a href="#quy-thi">Quỷ thị</a><a href="#ban-menh">Bản mệnh</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#con-cai">Con cái</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý</a>
-</div></nav>
+<nav class="sec"><div class="navbar"><button type="button" class="ib menubtn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="t">Mục lục</span></button><span class="navcur" id="navCur"></span><div class="navq" id="navQ"></div><span class="sp"></span><button type="button" class="ib gsb" id="gsBtn" aria-label="Tìm khắp wiki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Tìm khắp wiki</span><kbd>/</kbd></button><button type="button" class="ib" id="themeBtn" aria-label="Đổi nền sáng / tối" title="Đổi nền sáng / tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></nav>
+<div class="drawer" id="drawer" hidden><div class="bd" data-close></div><div class="pn" role="dialog" aria-label="Mục lục"><button type="button" class="ib x" data-close aria-label="Đóng">✕</button><h4>Hướng dẫn chơi</h4><a href="#huong-dan">Tất cả chủ đề</a><a href="#hd-nuoi-de">Nuôi đệ</a><a href="#moi-033">Bản 0.3.3 có gì mới</a><a href="#co-che">Cơ chế cốt lõi</a><a href="#dot-pha">Đột phá và số gieo</a><a href="#suc-manh">Sức mạnh từ đâu</a><a href="#tam-chuong">Tâm chướng và cách phá</a><a href="#goi-y-build">Gợi ý build</a><a href="#phai-moi">Phái mới và lối chơi mới</a><h4>Tra cứu</h4><a href="#ban-do">Bản đồ</a><a href="#tong-quan">Tổng quan</a><a href="#can-cot">Linh căn · Thể chất</a><a href="#su-kien">Sự kiện</a><a href="#vat-pham">Vật phẩm</a><a href="#di-bao">Dị bảo</a><a href="#ke-dich">Kẻ địch</a><a href="#de-linh">Đệ · Ngự linh</a><a href="#ban-menh">Bản mệnh</a><a href="#y-canh">Ý cảnh</a><a href="#di-hoa">Dị hỏa</a><a href="#quy-thi">Quỷ thị</a><a href="#che-tao">Chế tạo · Bộ món</a><a href="#luan-hoi">Luân hồi</a><a href="#nhan-mach">Nhân mạch</a><a href="#con-cai">Con cái</a><a href="#thuat-ngu">Thuật ngữ</a><h4>Khác</h4><a href="#nhat-ky">Nhật ký cập nhật</a><a href="#mod">Mod</a><a href="#luu-y">Lưu ý đọc số liệu</a></div></div>
+<div class="gs" id="gs" hidden><div class="bd" data-close></div><div class="pn" role="dialog" aria-label="Tìm khắp wiki"><input type="search" id="gsQ" placeholder="Tìm mục, vật phẩm, sự kiện, kẻ địch, loài đệ, thuật ngữ…" aria-label="Tìm khắp wiki" autocomplete="off"><ul id="gsR" role="listbox"></ul><div class="hint" id="gsH">Gõ ít nhất 2 chữ. Enter mở kết quả đầu, Esc đóng.</div></div></div>
 
 <style>
 .mapbox{position:relative;height:clamp(320px,52vw,620px);background:var(--sea);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
@@ -89,7 +124,24 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
 @media(max-width:700px){.pinfo{grid-template-columns:1fr}}
 </style>
-<section class="band" id="ban-do"><div class="wrap">
+<section class="band" id="huong-dan" data-page="hd"><div class="wrap">
+ <h2>Hướng dẫn chơi</h2>
+ <p class="prose">Mỗi chủ đề một bài, viết theo code game. Số liệu đầy đủ của từng món, từng loài ở trang Tra cứu.</p>
+ <div class="hdgrid"><a href="#hd-nuoi-de"><span class="hz">養</span><b>Nuôi đệ</b><span>Nuôi từ trứng tới Hóa Thần, thôn phệ, bắt trong trận, thương thế; sáu loại đệ chi tiết kèm bản năng dòng.</span></a><a href="#moi-033"><span class="hz">新</span><b>Bản 0.3.3 có gì mới</b><span>Luật đổi so với 0.3.2: chiến đấu, pháp lực, vũ khí, ý cảnh, đệ.</span></a><a href="#co-che"><span class="hz">理</span><b>Cơ chế cốt lõi</b><span>Tỉ lệ đột phá cộng từ đâu, tu luyện, bế quan, thọ nguyên.</span></a><a href="#dot-pha"><span class="hz">破</span><b>Đột phá và số gieo</b><span>Cách game gieo phẩm đột phá, thất bại và cách đổi tỉ lệ bằng chính game.</span></a><a href="#suc-manh"><span class="hz">力</span><b>Sức mạnh từ đâu</b><span>Chuỗi hệ số nhân từ kinh mạch, bản mệnh, đệ, chỉ số; trần pháp lực, trần chỉ số.</span></a><a href="#tam-chuong"><span class="hz">障</span><b>Tâm chướng và cách phá</b><span>Khi nào gặp tâm chướng, dấu hiệu, cách phá từng loại.</span></a><a href="#goi-y-build"><span class="hz">構</span><b>Gợi ý build</b><span>Chọn linh căn, hệ, thể chất; năm hướng hợp nhất và cách xếp kinh mạch.</span></a><a href="#phai-moi"><span class="hz">派</span><b>Phái mới và lối chơi mới</b><span>Nho tu, Ma huyết và các lối chơi theo hệ của 0.3.3.</span></a></div>
+</div></section>
+<section class="band" id="hd-nuoi-de" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
+ <h2>Nuôi đệ</h2>
+ <p class="prose sm">Bảng từng loài, dòng, đặc tính, tâm pháp ở <a href="#de-linh">Tra cứu · Đệ · Ngự linh</a>.</p>
+ <h3 id="de-so-tay">Từng bước</h3>
+ <p class="prose sm">Số liệu đọc từ code game 15/12/2026.</p>
+ <div class="dsx" id="deSoTay"></div>
+ <h3 id="de-chuong">Sáu loại chi tiết</h3>
+ <p class="prose sm">Chọn một loại: thông số, cách có, cách lớn, nét riêng, mẹo nuôi, rồi danh sách loài (bản năng dòng đọc thẳng từ hàm của game) và cây tiến hóa.</p>
+ <div class="dkt" id="deChTab" role="group" aria-label="Chọn loại đệ"></div>
+ <div class="dsx" id="deChBody"></div>
+</div></section>
+<section class="band" id="ban-do" data-page="tc"><div class="wrap">
  <h2>Bản đồ đại lục</h2>
  <p class="mu sm" style="margin-top:-4px">Kéo để di chuyển, cuộn hoặc bấm + / − để phóng to. Bấm một điểm để xem chi tiết. Bật "Cấp nền" để thấy vùng linh khí dày (đậm) và mỏng.</p>
  <div class="flt" style="position:relative"><input type="search" id="mapQ" placeholder="Tìm địa danh: tên, tông môn, thành, bí cảnh…" aria-label="Tìm địa danh" autocomplete="off" style="flex:1;min-width:220px"></div>
@@ -106,7 +158,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <div class="scroll"><table class="stack" id="tPlaces"></table></div>
 </div></section>
 
-<section class="band" id="moi-033"><div class="wrap">
+<section class="band" id="moi-033" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Bản 0.3.3 có gì mới</h2>
  <p class="sm mu">Game 0.3.3 ra ngày 12/12/2026. Các bảng (vật phẩm, kẻ địch, sự kiện, đệ, bản mệnh, bí phương, bộ món, thể chất, phái) đã dựng lại theo gói dữ liệu 12/12. Mục này gom những luật đổi so với 0.3.2, chia theo chủ đề.</p>
  <div class="cols">
@@ -181,7 +234,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="tong-quan"><div class="wrap">
+<section class="band" id="tong-quan" data-page="tc"><div class="wrap">
  <h2>Tổng quan cảnh giới và phẩm</h2>
  <div class="scroll"><table id="tRealm"></table></div>
  <p class="sm mu">Mỗi cảnh giới có 4 tiểu cảnh: Sơ kỳ, Trung kỳ, Hậu kỳ, Đại viên mãn. Tu vi cần cho tiểu cảnh thứ k (k = 0…3) = tu vi gốc × (1 + 0,35 × k). Thọ thật = thọ gốc × (1 + % thọ cộng) + thọ cộng thêm − thọ đã mất.</p>
@@ -199,7 +252,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .dsx details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--bg)}.dsx summary{cursor:pointer;font-weight:600;min-height:32px}.dsx details[open] summary{margin-bottom:6px}.dsx ol,.dsx ul{padding-left:1.3em}.dsx li{margin:3px 0}.dkt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dkt button[aria-pressed="true"]{background:var(--jade);color:#fff;border-color:var(--jade)}.dbn{font-size:.86rem}.dbn b{font-weight:600}.dtree div{margin:2px 0}
 .note{border-left:3px solid var(--seal);padding:6px 12px;background:var(--pane);border-radius:0 8px 8px 0}
 </style>
-<section class="band" id="co-che"><div class="wrap">
+<section class="band" id="co-che" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Cơ chế cốt lõi</h2>
  <p class="sm mu">Đã đối chiếu với mã game 0.3.3 (12/12). Thay đổi trong trận (Pháp lực, vũ khí, hiệu ứng mới, khống chế boss, khắc hệ nhiều linh căn) ghi ở mục <a href="#moi-033">Mới ở 0.3.3</a> và <a href="#suc-manh-033">Sức mạnh từ đâu</a>.</p>
  <div class="cols">
@@ -234,7 +288,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="dot-pha"><div class="wrap">
+<section class="band" id="dot-pha" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Đột phá và số gieo</h2>
  <p class="sm mu">Theo mã game 0.3.2, đã đối chiếu lại với 0.3.3 (12/12): cách gieo, phẩm đột phá và thất bại không đổi. Mới ở 0.3.3: biến dị linh căn đột phá +10%, hỏa độc (thôn phệ dị hỏa khác hệ) làm giảm tỉ lệ đột phá. Chỉ cơ chế của game gốc. Mọi cách đổi tỉ lệ dưới đây đều làm bằng chính game, không cần tool hay mod.</p>
  <div class="cols">
@@ -304,7 +359,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .eq{font:600 15px/1.5 "Be Vietnam Pro",sans-serif;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--seal);border-radius:10px;padding:10px 14px;margin:8px 0}
 .eq span{color:var(--seal)}
 </style>
-<section class="band" id="suc-manh"><div class="wrap">
+<section class="band" id="suc-manh" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Sức mạnh từ đâu</h2>
  <p class="prose">Mọi món trên kinh mạch, bản mệnh, đệ và chỉ số nhân vật được game nhân qua một chuỗi hệ số. Số dưới đây đọc từ code game 04/12/2026; những chỗ 0.3.3 đổi (Pháp lực, ý cảnh +5% mỗi bậc, Vô sắc ×1,28, hiệu ứng trả lại nửa uy, khống chế boss ×0,7) xem ở mục <a href="#moi-033">Mới ở 0.3.3</a>. Muốn xem số thật của nhân vật mình, dùng tab "Sức mạnh từ đâu" trong Trợ lý Vạn Kiếp.</p>
  <h3>Sơ đồ chung</h3>
@@ -520,7 +576,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .obs li{margin:.2em 0;font-size:14.5px}
 .pick{color:var(--seal);font-weight:600}
 </style>
-<section class="band" id="tam-chuong"><div class="wrap">
+<section class="band" id="tam-chuong" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Tâm chướng và cách phá</h2>
  <p class="sm mu">Đã đối chiếu với mã game 0.3.3 (12/12): luật tâm chướng không đổi.</p>
  <div class="prose">
@@ -539,7 +596,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .tcg .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
 .tcg h3{margin:0;grid-column:1/-1}
 </style>
-<section class="band" id="can-cot"><div class="wrap">
+<section class="band" id="can-cot" data-page="tc"><div class="wrap">
  <h2>Linh căn và thể chất</h2>
  <h3>Linh căn</h3>
  <p class="sm mu">Tỉ lệ ra lúc vào kiếp theo nấc "Linh căn" đã mở ở Bến Vong Xuyên (nấc 0 → 4).</p>
@@ -560,7 +617,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .ev li{margin:.25em 0}.ev li small{display:block;color:var(--jade)}
 .meta{font-size:13px;color:var(--mu);margin:.2em 0}
 </style>
-<section class="band" id="goi-y-build"><div class="wrap">
+<section class="band" id="goi-y-build" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Gợi ý build</h2>
  <p class="prose">Chọn linh căn, hệ và thể chất. Trang thử mọi hướng chơi (pháp tu, kiếm tu, thể tu, ma tu, độc cổ, các loại đệ và vài tổ hợp chủ + đệ) rồi xếp 5 hướng hợp nhất. Chọn một hướng để xem chi tiết: linh căn và thể chất hợp tới đâu, hướng đó cần gì, cách xếp kinh mạch theo sinh khắc, món lõi theo từng cảnh giới, món nên tránh, bản mệnh nên chọn. Cách chấm giống mục Tư vấn build của Trợ lý (màu ô 0,85 + 0,45 × độ hợp, sinh khắc, điểm nghịch, phản phệ, đặc tính thể chất), chỉ không có phần xếp thử lưới thật.</p>
  <div class="flt"><select id="tvL" aria-label="Linh căn"></select><select id="tvT" aria-label="Thể chất"></select><select id="tvP" aria-label="Đường"><option value="auto">Chính · tà đều được</option><option value="chinh">Chỉ chính phái</option><option value="ta">Theo tà công</option></select></div>
@@ -575,7 +633,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <div id="tvOut"></div>
 </div></section>
 
-<section class="band" id="su-kien"><div class="wrap">
+<section class="band" id="su-kien" data-page="tc"><div class="wrap">
  <h2>Sự kiện</h2>
  <div class="flt"><input type="search" id="evQ" placeholder="Tìm tên sự kiện hoặc lựa chọn…" aria-label="Tìm sự kiện"><select id="evK" aria-label="Loại"></select><select id="evN" aria-label="Nơi"></select><select id="evC" aria-label="Cảnh giới"></select></div>
  <div class="pager"><span id="evInfo" class="mu sm"></span><span><button id="evP">Trước</button> <button id="evN2">Sau</button></span></div>
@@ -591,14 +649,14 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
 .src{font-size:13.5px;color:var(--mu)}
 .howto{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px;color:var(--ink)}.howto p{margin:.25em 0}
 </style>
-<section class="band" id="vat-pham"><div class="wrap">
+<section class="band" id="vat-pham" data-page="tc"><div class="wrap">
  <h2>Vật phẩm</h2>
  <div class="flt"><input type="search" id="itQ" placeholder="Tìm tên vật phẩm…" aria-label="Tìm vật phẩm"><select id="itL" aria-label="Loại"></select><select id="itP" aria-label="Phẩm"></select><select id="itH" aria-label="Hệ"></select><select id="itT" aria-label="Nhãn"></select><select id="itW" aria-label="Vũ khí / đặc tính"><option value="">Vũ khí / đặc tính</option><option value="w:Kiếm">Vũ khí: Kiếm</option><option value="w:Đao">Vũ khí: Đao</option><option value="w:Trọng binh">Vũ khí: Trọng binh</option><option value="w:Ám khí">Vũ khí: Ám khí</option><option value="net">Có nét (khi … thì …)</option><option value="pl">Bị động Pháp lực</option><option value="ph">Bị động phái</option><option value="dh">Dị hỏa</option><option value="an">Thức ăn trùng</option></select></div>
  <div class="pager"><span id="itInfo" class="mu sm"></span><span><button id="itPv">Trước</button> <button id="itNx">Sau</button></span></div>
  <div class="its" id="itList"></div>
 </div></section>
 
-<section class="band" id="di-bao"><div class="wrap">
+<section class="band" id="di-bao" data-page="tc"><div class="wrap">
  <h2>Dị bảo</h2>
  <div class="cols">
  <div class="prose sm">
@@ -620,7 +678,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <div class="its" id="dbList"></div>
 </div></section>
 
-<section class="band" id="ke-dich"><div class="wrap">
+<section class="band" id="ke-dich" data-page="tc"><div class="wrap">
  <h2>Kẻ địch và yêu thú</h2>
  <div class="flt"><input type="search" id="enQ" placeholder="Tìm kẻ địch…" aria-label="Tìm kẻ địch"><select id="enL" aria-label="Loại"></select><select id="enC" aria-label="Cảnh giới"></select><select id="enH" aria-label="Hệ"></select><label class="chip" style="padding:8px 12px"><input type="checkbox" id="enNL"> Thuần được</label></div>
  <div class="pager"><span id="enInfo" class="mu sm"></span><span><button id="enPv">Trước</button> <button id="enNx">Sau</button></span></div>
@@ -645,17 +703,11 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  </div></div></section>
 
-<section class="band" id="de-linh"><div class="wrap">
+<section class="band" id="de-linh" data-page="tc"><div class="wrap">
  <h2>Đệ · Ngự linh</h2>
  <p class="prose">Sáu loại đệ: linh thú, ngự thú, cổ trùng, khôi lỗi, thi khôi, quỷ hồn. Ba loại đầu là <b>loài sống</b> (tự lớn nhanh, tiến hóa được), ba loại sau là <b>đồ luyện</b> (lớn chậm, nhưng từ Trúc Cơ mỗi cảnh giới thêm ô chiêu và ô đặc tính). Số dưới đây đọc từ code game.</p>
  <div class="flow" id="deKinds"></div>
- <h3 id="de-so-tay">Nuôi đệ</h3>
- <p class="prose sm">Số liệu đọc từ code game 15/12/2026.</p>
- <div class="dsx" id="deSoTay"></div>
- <h3 id="de-chuong">Sáu loại chi tiết</h3>
- <p class="prose sm">Chọn một loại: thông số, cách có, cách lớn, nét riêng, mẹo nuôi, rồi danh sách loài (bản năng dòng đọc thẳng từ hàm của game) và cây tiến hóa.</p>
- <div class="dkt" id="deChTab" role="group" aria-label="Chọn loại đệ"></div>
- <div class="dsx" id="deChBody"></div>
+ <p class="prose sm">Cách nuôi từng bước và sáu loại chi tiết: xem bài <a href="#hd-nuoi-de">Nuôi đệ</a> ở Hướng dẫn chơi.</p>
  <h3>Huyết mạch (tư chất)</h3>
  <p class="prose sm">Mỗi con có một bậc huyết mạch: quyết định hệ số sức, giá thống ngự, số dòng đặc tính lúc sinh ra và tỉ lệ dính dòng xấu. Bậc cao nhất chỉ đạt được khi tiến hóa.</p>
  <div class="scroll"><table class="stack" id="tDeApt"></table></div>
@@ -710,7 +762,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  </div></div></section>
 
-<section class="band" id="ban-menh"><div class="wrap">
+<section class="band" id="ban-menh" data-page="tc"><div class="wrap">
  <h2>Bản mệnh pháp bảo</h2>
  <p class="prose">Từ Trúc Cơ, ngươi tế luyện một pháp khí thành <b>bản mệnh</b>. Món đó lớn dần theo <b>tâm huyết</b> (thắng trận, bế quan, đột phá, huyết luyện), có <b>văn</b> khắc lên để đổi cách chiêu hoạt động, và nuốt pháp khí khác để ngộ hoặc nâng văn. Mọi số dưới đây đọc từ code game 0.3.3 (12/12). Mới ở 0.3.3: bản mệnh tính là một món của bộ đồ; tu sĩ địch từ Kết Đan cũng có bản mệnh.</p>
  <div class="flow" id="bmFlow"></div>
@@ -747,7 +799,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <p class="prose sm" id="bmEnemy"></p>
 </div></section>
 
-<section class="band" id="y-canh"><div class="wrap">
+<section class="band" id="y-canh" data-page="tc"><div class="wrap">
  <h2>Ý cảnh</h2>
  <p class="sm mu">Theo mã game 0.3.3 (12/12).</p>
  <div class="cols">
@@ -769,7 +821,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <div class="scroll"><table class="stack"><thead><tr><th>Ý cảnh</th><th>Nhánh 1</th><th>Nhánh 2</th></tr></thead><tr><td><b>Thể ý</b></td><td class="sm"><div><b>Bạo nộ cuồng huyết</b><div class="mu">Đốt linh lực nuôi cơn cuồng huyết, đòn nặng máu dày, nhưng lửa giận chẳng cháy được lâu.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Chiêu bật trong trận, không chiếm ô lưới: bật / tắt không tốn lượt, tắt xong hồi 3 lượt.</li><li>Khi bật: Quyền cước đánh được hai lần mỗi lượt.</li><li>Khóa Chân Nguyên Kích và chiêu của pháp bảo; chiêu binh khí vẫn dùng được.</li><li>Đầu lượt đốt 8% linh lực tối đa; đan hồi linh lực chỉ còn 50% tác dụng.</li><li>Cạn linh lực thì tự tắt và kiệt sức 2 lượt: không ra chiêu, không Quyền cước, nhận thêm 20% sát thương. Tắt thì mất phần khí huyết đã cộng.</li></ul></div></td><td class="sm"><div><b>Kim cang bất hoại</b><div class="mu">Luyện thân thành kim cang, đứng vững giữa mưa đòn, đổi lại tay chân nặng nề.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Sát thương nhận vào −6%, miễn Phá giáp và Phá thuẫn.</li><li>Chiêu tạo thuẫn +10%; sát thương gây ra −10%.</li></ul></div></td></tr><tr><td><b>Kiếm ý</b></td><td class="sm"><div><b>Kiếm ý xuất thế</b><div class="mu">Lòng chỉ còn kiếm, kiếm xả đến nhanh và nặng hơn, chiêu khác nhạt đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Đủ 3 Kiếm thế là kiếm xả (thường 4); uy kiếm xả +20%.</li><li>Chiêu của món kiếm uy +20%, chiêu khác uy −10%.</li></ul></div></td><td class="sm"><div><b>Kiếm linh hóa hình</b><div class="mu">Kiếm ý hóa thành Kiếm Linh đứng bên cạnh, thay ngươi ra đòn xả.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Lần kiếm xả đầu tiên gọi Kiếm Linh (cảnh giới như mình, tư chất 3) đứng cùng phe tới hết trận; không tốn ngự lực, vẫn tính vào trần 5 con trên sân.</li><li>Các lần kiếm xả sau: Kiếm Linh ra chiêu mạnh nhất của nó thay đòn xả. Kiếm Linh ngã thì lần xả kế gọi lại.</li></ul></div></td></tr><tr><td><b>Đao ý</b></td><td class="sm"><div><b>Cuồng đao</b><div class="mu">Càng đổ máu đao càng nặng, nhưng lòng đã điên thì thuốc thang cũng khó thấm.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Bá của chiêu đao tối đa +60% (thường +30%).</li><li>Hồi khí huyết nhận vào −20%.</li></ul></div></td><td class="sm"><div><b>Bạt đao</b><div class="mu">Dồn cả đạo ý vào nhát rút đao đầu tiên; sau nhát ấy lưỡi đao bình lặng hơn.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Chiêu đao đầu tiên mỗi trận uy +100%.</li><li>Bá chỉ còn 50% (tối đa +15%).</li></ul></div></td></tr><tr><td><b>Trọng ý</b></td><td class="sm"><div><b>Băng sơn</b><div class="mu">Mỗi nhát nện xuống như núi sập, thuẫn vỡ người choáng, chỉ là thân nặng ra tay chậm.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Chiêu trọng binh: Phá thuẫn ×2 (thường ×1.5), tỉ lệ Chấn làm mất lượt ×2.</li><li>Tốc −10%.</li></ul></div></td><td class="sm"><div><b>Chấn địa</b><div class="mu">Đòn nện xuống làm đất rung, dư chấn lan khắp đám địch, nhát chính nhẹ đi đôi chút.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Đòn đơn của chiêu trọng binh lan 40% uy sang mọi kẻ khác cùng phe mục tiêu.</li></ul></div></td></tr><tr><td><b>Ám khí ý</b></td><td class="sm"><div><b>Tẩm cốt</b><div class="mu">Độc tẩm tới tận xương, vết thương lâu lành, đổi lại mũi ám khí nhẹ tay hơn.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Chiêu ám khí: tỉ lệ gây hiệu ứng hại ×1.6 (thường ×1.3), hiệu ứng giữ thêm 1 lượt.</li><li>Sát thương trực tiếp của chiêu ám khí −15%.</li></ul></div></td><td class="sm"><div><b>Ảnh sát</b><div class="mu">Ra tay từ trong bóng tối khi đối phương chưa kịp động, đòn đầu là đòn hiểm nhất.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Chiêu ám khí đánh kẻ chưa tới lượt lần nào trong trận: uy +60%.</li><li>Không có giá riêng: chỉ đòn mở trận được lợi, trận dài thì kém nhánh kia.</li></ul></div></td></tr><tr><td><b>Ngự ý (nuôi nhiều nhất: thú / linh thú)</b></td><td class="sm"><div><b>Thống ngự</b><div class="mu">Lùi về sau điều khiển cả đàn, con hăng và bền hơn, tay mình thì nhẹ đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Con ngự linh gây sát thương +15%, nhận sát thương −10%.</li><li>Chiêu của chính mình uy −5%.</li></ul></div></td><td class="sm"><div><b>Nhân linh hợp kích</b><div class="mu">Người ra tay là con lao theo, hai bên một nhịp, nhưng con cũng dễ bị thương hơn.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Mỗi lượt ra chiêu công (không kể Quyền cước), con mạnh nhất đánh theo một đòn bằng 50% uy chiêu mạnh nhất của nó. Con đã đánh theo thì lượt đó không Đồng tâm.</li><li>Con ngự linh nhận sát thương +10%.</li></ul></div></td></tr><tr><td><b>Ngự ý (nuôi nhiều nhất: khôi lỗi)</b></td><td class="sm"><div><b>Khôi trận</b><div class="mu">Khôi lỗi đứng thành vòng quanh người, khôi còn đứng thì đòn khó tới thân, nhưng tay khôi chậm đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Mỗi khôi lỗi còn đứng trên sân, ngươi nhận sát thương −4% (tính tối đa 3 con).</li><li>Khôi lỗi gây sát thương −10%.</li></ul></div></td><td class="sm"><div><b>Thao khôi</b><div class="mu">Mười ngón giật dây, người ra chiêu là khôi đánh theo, còn khi tự đánh thì khôi lỗi vụng về hơn.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Mỗi lượt ra chiêu công (không kể Quyền cước), khôi lỗi mạnh nhất đánh theo một đòn bằng 40% uy chiêu mạnh nhất của nó.</li><li>Khôi lỗi gây sát thương −20%.</li></ul></div></td></tr><tr><td><b>Ngự ý (nuôi nhiều nhất: thi khôi)</b></td><td class="sm"><div><b>Hấp huyết</b><div class="mu">Thi khôi hút máu kẻ nó cắn mà lớn, thân xác nặng nề đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Thi khôi tự lớn mỗi năm nhanh hơn 20%.</li><li>Thi khôi tốc −10%.</li></ul></div></td><td class="sm"><div><b>Thi bạo</b><div class="mu">Xác luyện đầy độc, ngã xuống thì nổ tung, độc thi phủ cả đám địch.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Thi khôi khí huyết tối đa −10%.</li></ul></div></td></tr><tr><td><b>Ngự ý (nuôi nhiều nhất: quỷ hồn)</b></td><td class="sm"><div><b>Vạn hồn</b><div class="mu">Phiên rộng như biển, oán hồn bao nhiêu cũng chứa, chỉ có hồn ăn no thì lười ra đòn.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Hồn phiên chứa thêm 30% oán hồn; mỗi trận thắng thu thêm 30% số kẻ bị hạ.</li><li>Quỷ hồn gây sát thương −10%.</li></ul></div></td><td class="sm"><div><b>Phụ thể</b><div class="mu">Hồn bám chặt xác thi, xác đổ thì hồn bật ra còn nguyên sức mà đánh trả, nhưng đứng ngoài xác thì mỏng manh.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Thi ngã hẳn, hồn nhập trong nó thoát ra với 80% khí huyết (thường 60%) và đánh ngay một đòn bằng chiêu công mạnh nhất.</li><li>Quỷ hồn đứng ngoài thi nhận sát thương +10%.</li></ul></div></td></tr><tr><td><b>Ngự ý (nuôi nhiều nhất: cổ trùng)</b></td><td class="sm"><div><b>Trùng triều</b><div class="mu">Đàn đông như nước triều, sinh sôi không ngớt, cắn một kẻ là tràn sang kẻ bên cạnh; con vương lẫn trong đàn mà yếu đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Đàn trùng tự sinh sôi nhanh hơn 30%.</li><li>Trùng vương gây sát thương −15%.</li></ul></div></td><td class="sm"><div><b>Dưỡng vương</b><div class="mu">Cả đàn là thức ăn của một con vương, phệ đồng loại nuôi vương lớn nhanh, đàn thường thì gầy đi.</div><ul style="margin:.3em 0 0 1.1em;padding:0"><li>Trùng vương phệ đồng loại nhận thêm 50% tu vi.</li><li>Trùng không phải vương khí huyết tối đa −20%.</li></ul></div></td></tr><tr><td><b>Hỏa ý</b></td><td class="sm"><div><b>Liệu nguyên</b><div class="mu">Một đốm lửa thả xuống là cháy lan cả đồng, kẻ này ngã thì lửa bò sang kẻ khác.</div></div></td><td class="sm"><div><b>Phần thân</b><div class="mu">Đốt cả chính mình làm củi, lửa trên người càng lớn tay ra càng nặng.</div></div></td></tr><tr><td><b>Băng ý</b></td><td class="sm"><div><b>Toái băng</b><div class="mu">Giữ lạnh tới tận cùng rồi đập vỡ, băng vụn cứa nát cả xương.</div></div></td><td class="sm"><div><b>Băng phong</b><div class="mu">Hàn khí bám dày từng lớp, người trúng lạnh tới không nhấc nổi tay.</div></div></td></tr><tr><td><b>Lôi ý</b></td><td class="sm"><div><b>Liên lôi</b><div class="mu">Sét nổ trên người này rồi nhảy sang người khác, một tia thành cả chuỗi.</div></div></td><td class="sm"><div><b>Lôi độn</b><div class="mu">Nhanh như chớp giật, kẻ trúng sét tê tay chậm cả chiêu.</div></div></td></tr><tr><td><b>Ám ý</b></td><td class="sm"><div><b>U ảnh</b><div class="mu">Ra tay từ trong bóng, hạ một kẻ rồi lại tan vào bóng chờ kẻ kế tiếp.</div></div></td><td class="sm"><div><b>Thực hồn</b><div class="mu">Bóng tối gặm dần sinh cơ của kẻ địch, cái gì cướp được đều thành của mình.</div></div></td></tr><tr><td><b>Phong ý</b></td><td class="sm"><div><b>Lưu phong</b><div class="mu">Như gió lướt qua kẽ tay, né được một đòn là trả lại một đòn.</div></div></td><td class="sm"><div><b>Cuồng phong</b><div class="mu">Gió lớn mang theo lưỡi cắt, quét tới đâu máu rỉ tới đó.</div></div></td></tr><tr><td><b>Thổ ý</b></td><td class="sm"><div><b>Hậu thổ</b><div class="mu">Đất dày thành tường, đánh vào tường thì tường dội lại.</div></div></td><td class="sm"><div><b>Địa chấn</b><div class="mu">Một đòn giáng xuống, đất rung lan ra dưới chân cả đám.</div></div></td></tr><tr><td><b>Kim ý</b></td><td class="sm"><div><b>Phong nhận</b><div class="mu">Lưỡi kim tìm đúng vết cũ mà cắt, giáp nứt thêm, máu chảy thêm.</div></div></td><td class="sm"><div><b>Kim thân</b><div class="mu">Mỗi lần ra tay là thân thêm một lớp kim cốt, đao kiếm khó vào.</div></div></td></tr><tr><td><b>Mộc ý</b></td><td class="sm"><div><b>Triền ti</b><div class="mu">Dây leo quấn chặt, độc thấm theo từng vòng siết.</div></div></td><td class="sm"><div><b>Sinh sôi</b><div class="mu">Cây một gốc mọc thành rừng, sinh khí của mình nuôi cả người bên cạnh.</div></div></td></tr><tr><td><b>Thủy ý</b></td><td class="sm"><div><b>Nhu thủy</b><div class="mu">Nước nhận đòn mà không vỡ, gom sức đòn lại rồi trả về như sóng dội.</div></div></td><td class="sm"><div><b>Trạch thủy</b><div class="mu">Nước thấm ướt kẻ địch trước, hệ nào đánh vào sau cũng ăn sâu hơn.</div></div></td></tr><tr><td><b>Vô sắc ý</b></td><td class="sm"><div><b>Vô tướng</b><div class="mu">Không hình không hệ, thuẫn dựng lên cũng chẳng biết đỡ chỗ nào.</div></div></td><td class="sm"><div><b>Hỗn nguyên</b><div class="mu">Vô sắc làm nền, mở đường cho ngũ hành nối nhau mà ra.</div></div></td></tr></table></div>
 </div></section>
 
-<section class="band" id="di-hoa"><div class="wrap">
+<section class="band" id="di-hoa" data-page="tc"><div class="wrap">
  <h2>Dị hỏa</h2>
  <p class="sm mu">Theo mã game 0.3.3 (12/12). Danh sách dị hỏa và kiểu lửa của từng ngọn: mục <a href="#vat-pham">Vật phẩm</a>, chọn loại "Dị hỏa".</p>
  <div class="cols">
@@ -809,7 +861,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="phai-moi"><div class="wrap">
+<section class="band" id="phai-moi" data-page="hd"><div class="wrap">
+ <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Phái mới và lối chơi mới (0.3.3)</h2>
  <p class="sm mu">Theo mã game 0.3.3. Món của từng phái: mục <a href="#vat-pham">Vật phẩm</a> (lọc nhãn, hoặc "Bị động phái").</p>
  <div class="cols">
@@ -852,7 +905,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="quy-thi"><div class="wrap">
+<section class="band" id="quy-thi" data-page="tc"><div class="wrap">
  <h2>Quỷ thị</h2>
  <p class="sm mu">Theo mã game 0.3.3 (12/12).</p>
  <div class="cols">
@@ -878,7 +931,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="che-tao"><div class="wrap">
+<section class="band" id="che-tao" data-page="tc"><div class="wrap">
  <h2>Chế tạo, bộ món, nghi thức</h2>
  <h3>Bộ món</h3><div class="scroll"><table class="stack" id="tSet"></table></div>
  <h3>Bí phương</h3>
@@ -889,7 +942,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <h3>Nghi thức luyện đệ</h3><div class="scroll"><table class="stack" id="tRit"></table></div>
 </div></section>
 
-<section class="band" id="luan-hoi"><div class="wrap">
+<section class="band" id="luan-hoi" data-page="tc"><div class="wrap">
  <h2>Luân hồi</h2>
  <p class="sm mu">Bảng theo dữ liệu 0.3.3 (12/12). Mới ở 0.3.3: mở khóa "loại thể chất" ở Thiên mệnh, loại tối đa 5 thể chất đã từng gặp khỏi lượt rút lúc vào kiếp (chế độ Khắc nghiệt / Một mạng không áp).</p>
  <div class="cols">
@@ -899,7 +952,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <h3>Xuất thân</h3><div class="scroll"><table class="stack" id="tOri"></table></div>
 </div></section>
 
-<section class="band" id="nhan-mach"><div class="wrap">
+<section class="band" id="nhan-mach" data-page="tc"><div class="wrap">
  <h2>Nhân mạch</h2>
  <p class="sm mu">Đã đối chiếu với mã game 0.3.3 (12/12): luật nhân mạch không đổi. Từ 0.3.3, đệ tử, đạo lữ, con cháu dùng đồ ngươi tặng hoặc truyền lại khi ra trận (ưu tiên trước đồ có sẵn).</p>
  <div class="cols">
@@ -915,7 +968,7 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
 </div></section>
 
-<section class="band" id="con-cai"><div class="wrap">
+<section class="band" id="con-cai" data-page="tc"><div class="wrap">
  <h2>Con cái · hậu duệ</h2>
  <p class="sm mu">Theo mã game bản 09/12, đã đối chiếu với 0.3.3 (12/12): không đổi. Chỉ cơ chế của game gốc. Con cái chỉ có ở kiếp tạo từ bản game có tính năng này; kiếp cũ không cầu tự được.</p>
  <div class="cols">
@@ -1013,19 +1066,31 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  </div>
  </div>
 </div></section>
-<section class="band" id="thuat-ngu"><div class="wrap">
+<section class="band" id="thuat-ngu" data-page="tc"><div class="wrap">
  <h2>Thuật ngữ</h2>
  <div class="flt"><input type="search" id="tnQ" placeholder="Tìm thuật ngữ…" aria-label="Tìm thuật ngữ"></div>
  <div class="scroll"><table class="stack" id="tTn"></table></div>
 </div></section>
 
-<section class="band" id="mod"><div class="wrap prose">
+<section class="band" id="nhat-ky" data-page="tc"><div class="wrap nk">
+ <h2>Nhật ký cập nhật</h2>
+ <p class="prose sm mu">Cẩm nang đổi gì qua từng ngày. Thay đổi của game xem ở mục Nhật ký trong game.</p>
+ <h3>15 tháng 12, 2026</h3><ul>
+  <li>Giao diện mới: hai trang Tra cứu và Hướng dẫn chơi, Mục lục dạng ngăn kéo, tìm khắp wiki (phím /), nút nền sáng / tối.</li>
+  <li>Thêm bài Nuôi đệ: nuôi từ trứng tới Hóa Thần, thôn phệ, bắt trong trận, thương thế, những điểm dễ nhầm, sáu loại chi tiết kèm bản năng dòng và cây tiến hóa.</li>
+  <li>Đệ · Ngự linh theo game 15/12: 208 loài, hệ số theo loại, hóa hình linh thú, công thức tâm pháp, Hộ chủ không cộng dồn.</li>
+  <li>Chế độ máy yếu: tự bật trên máy yếu, bỏ hiệu ứng, không tải phông ngoài.</li></ul>
+ <h3>13 tháng 12, 2026</h3><ul><li>Thêm Trần pháp lực (sức chứa đan điền, trần phẩm của chiêu, pháp lực nền). Sửa nguồn tâm huyết bản mệnh.</li></ul>
+ <h3>12 tháng 12, 2026</h3><ul><li>Dựng lại theo game 0.3.3: mục Mới ở 0.3.3, Ý cảnh, Dị hỏa, Phái mới, Quỷ thị; thẻ món có vũ khí, nét, bị động phái, kiểu dị hỏa.</li></ul>
+ <h3>10 tháng 12, 2026</h3><ul><li>Thêm Trần chỉ số và mục Con cái · hậu duệ.</li></ul>
+</div></section>
+<section class="band" id="mod" data-page="tc"><div class="wrap prose">
  <h2>Mod</h2>
  <p>Game có hệ thống mod chính thức: <b>Cấu hình → Mods → Cài mod</b>, chọn file .zip hoặc dán link tới .zip / .js. Mod chạy với toàn quyền trên trang game và save của bạn.</p>
  <div class="note"><p><b>Chỉ cài mod của người bạn tin.</b> Mod lạ có thể sửa, xóa hoặc gửi save đi nơi khác. Trước khi cài mod mới, xuất save ra file. Nếu sau khi cài, game báo "Thiếu mod" hoặc tải lại liên tục: bấm "Bỏ phần của mod, vào tiếp", rồi vào Cấu hình → Mods → Bản chụp save để khôi phục bản mới nhất.</p></div>
 </div></section>
 
-<section class="band" id="luu-y"><div class="wrap prose">
+<section class="band" id="luu-y" data-page="tc"><div class="wrap prose">
  <h2>Lưu ý đọc số liệu</h2>
  <ul>
   <li>Số liệu trích tự động từ code và gói dữ liệu game 0.3.3 ngày 12/12/2026 (vật phẩm, kẻ địch, sự kiện, dị bảo, đệ, bản mệnh, bí phương, bộ món, linh căn, thể chất, phái). Một số mục giải thích cơ chế viết theo code các bản trước, có ghi ngày ở đầu mục; chỗ nào 0.3.3 đổi đã ghi ở mục Mới ở 0.3.3. Nội dung do mod thêm vào đã được lọc ra. Game cập nhật thì có thể lệch.</li>
@@ -1832,11 +1897,60 @@ $('titleBox').innerHTML=D.ptitles.map(t=>`<p><b>${esc(t.t)}</b>: ${esc(t.m)}</p>
 const tnRun=()=>{const q=norm($('tnQ').value.trim());$('tTn').innerHTML='<thead><tr><th>Thuật ngữ</th><th>Nghĩa</th></tr></thead>'+D.terms.filter(t=>!q||norm(t.t+' '+t.m).includes(q)).map(t=>`<tr><td><b>${esc(t.t)}</b></td><td class="sm">${esc(t.m)}</td></tr>`).join('');};$('tnQ').oninput=tnRun;tnRun();
 
 /* nav highlight */
-const secs=[...document.querySelectorAll('section.band')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
-if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
+window.__vkwUi?window.__vkwUi(D):(window.__vkwD=D);
 }
 }
 </script>
+<script>(()=>{
+const QUICK={"tc": ["ban-do", "su-kien", "vat-pham", "ke-dich", "de-linh"], "hd": ["hd-nuoi-de", "goi-y-build", "suc-manh", "co-che"]};
+const $=id=>document.getElementById(id),B=document.body,secs=[...document.querySelectorAll('section.band')];
+const title=s=>{const h=s.querySelector('h2');return h?h.textContent.trim():s.id;};
+const pageOf=el=>{const s=el&&el.closest('section.band');return s&&s.dataset.page||'tc';};
+let cur='';
+const stripe=()=>{let n=0;for(const s of secs){if(getComputedStyle(s).display==='none')continue;s.classList.toggle('alt',n++%2===1);}};
+const setPg=(pg,save)=>{if(B.dataset.pg===pg)return;B.dataset.pg=pg;document.querySelectorAll('.pgsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pg===pg)));
+ $('navQ').innerHTML=QUICK[pg].map(id=>{const s=$(id);return s?`<a href="#${id}">${id==='hd-nuoi-de'?'Nuôi đệ':title(s).replace(/ và yêu thú$/,'').replace(/^Bản đồ đại lục$/,'Bản đồ')}</a>`:''}).join('');
+ stripe();if(save)try{localStorage.setItem('vkw:pg',pg)}catch{}};
+const go=(id,smooth)=>{const t=id&&document.getElementById(id);if(!t)return false;setPg(pageOf(t),true);requestAnimationFrame(()=>t.scrollIntoView({behavior:smooth?'smooth':'auto'}));return true;};
+let pg0='tc';try{pg0=localStorage.getItem('vkw:pg')||'tc'}catch{}
+setPg(pg0==='hd'?'hd':'tc');
+document.querySelectorAll('.pgsw button').forEach(b=>b.onclick=()=>{setPg(b.dataset.pg,true);const f=b.dataset.pg==='hd'?'huong-dan':'ban-do';history.replaceState(null,'','#'+f);$(f).scrollIntoView();});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;e.preventDefault();closeAll();history.pushState(null,'','#'+id);go(id);});
+addEventListener('popstate',()=>go(decodeURIComponent(location.hash.slice(1))));
+/* ngăn kéo + tìm */
+const dr=$('drawer'),gs=$('gs'),mb=$('menuBtn');let last=null;
+const open=el=>{last=document.activeElement;el.hidden=false;B.style.overflow='hidden';if(el===dr)mb.setAttribute('aria-expanded','true');(el.querySelector('input')||el.querySelector('a.on')||el.querySelector('a,button')).focus();};
+const closeAll=()=>{if(dr.hidden&&gs.hidden)return;dr.hidden=true;gs.hidden=true;B.style.overflow='';mb.setAttribute('aria-expanded','false');if(last&&last.focus)last.focus({preventScroll:true});};
+mb.onclick=()=>open(dr);$('gsBtn').onclick=()=>{open(gs);$('gsQ').select();};
+document.querySelectorAll('[data-close]').forEach(x=>x.onclick=closeAll);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();else if(e.key==='/'&&gs.hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();open(gs);}});
+/* nền sáng / tối */
+const th=$('themeBtn'),R=document.documentElement;try{const t=localStorage.getItem('vkw:theme');if(t)R.dataset.theme=t;}catch{}
+th.onclick=()=>{const dark=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;R.dataset.theme=dark?'light':'dark';try{localStorage.setItem('vkw:theme',R.dataset.theme)}catch{}};
+/* mục đang đọc */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=e.target.id;$('navCur').textContent=cur==='hd-nuoi-de'?'Nuôi đệ':title(e.target);document.querySelectorAll('#navQ a,#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}},{rootMargin:'-30% 0px -65% 0px'});secs.forEach(s=>io.observe(s));
+/* chỉ mục tìm (dựng khi dữ liệu xong) */
+let IX=[];const nm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+window.__vkwUi=D=>{
+ for(const s of secs){IX.push({t:title(s),w:s.dataset.page==='hd'?'Hướng dẫn':'Mục',id:s.id});s.querySelectorAll('h3[id],h4[id]').forEach(h=>IX.push({t:h.textContent.trim(),w:title(s),id:h.id}));}
+ const add=(arr,w,id,q,f)=>(arr||[]).forEach(x=>{const t=f?f(x):x.t;if(t)IX.push({t,w,id,q,v:t});});
+ add(D.items,'Vật phẩm','vat-pham','itQ');add(D.ev,'Sự kiện','su-kien','evQ');add(D.en,'Kẻ địch','ke-dich','enQ');
+ add(D.de&&D.de.loai,'Loài đệ','de-linh','deQ');add(D.terms,'Thuật ngữ','thuat-ngu','tnQ');add(D.dp,'Bí phương','che-tao','dpQ');
+ add(D.map&&D.map.pts,'Địa danh','ban-do','mapQ');
+ IX.forEach(x=>x.k=nm(x.t));
+ if(location.hash)go(decodeURIComponent(location.hash.slice(1)));
+};
+if(window.__vkwD)window.__vkwUi(window.__vkwD);
+let sel=0,hits=[];
+const draw=()=>{const q=nm($('gsQ').value.trim());$('gsH').hidden=!!(q.length>=2);if(q.length<2){$('gsR').innerHTML='';hits=[];return;}
+ const a=[],b=[];for(const x of IX){const i=x.k.indexOf(q);if(i<0)continue;(i===0?a:b).push(x);if(a.length>=40)break;}
+ hits=[...a,...b].slice(0,40);sel=0;
+ $('gsR').innerHTML=hits.length?hits.map((x,i)=>`<li><a href="#${x.id}" data-i="${i}" aria-selected="${i===0}"><span>${x.t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</span><small>${x.w}</small></a></li>`).join(''):'<li class="hint">Không thấy.</li>';};
+const pick=x=>{if(!x)return;closeAll();history.pushState(null,'','#'+x.id);go(x.id);if(x.q){const inp=$(x.q);if(inp){inp.value=x.v;inp.dispatchEvent(new Event('input',{bubbles:true}));}}};
+$('gsQ').oninput=draw;
+$('gsQ').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;sel=(sel+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;$('gsR').querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-selected',String(i===sel)));$('gsR').querySelectorAll('a')[sel].scrollIntoView({block:'nearest'});}else if(e.key==='Enter'){e.preventDefault();pick(hits[sel]);}};
+$('gsR').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();e.stopPropagation();pick(hits[+a.dataset.i]);},true);
+})();</script>
 <button id="toTop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 <script>(()=>{const b=document.getElementById('lowBtn');if(!b)return;const L=window.__vkwLow||{on:false,auto:true,weak:false};const draw=()=>{b.setAttribute('aria-pressed',L.on?'true':'false');b.textContent=(L.on?'⚡ Máy yếu: bật':'Máy yếu: tắt')+(L.auto&&L.on?' (tự bật)':'');};draw();b.onclick=()=>{L.on=!L.on;L.auto=false;try{localStorage.setItem('vkw:low',L.on?'1':'0')}catch{}location.reload();};})();</script>
 <script>(()=>{const b=document.getElementById("toTop");const f=()=>b.classList.toggle("on",scrollY>innerHeight*.8);addEventListener("scroll",f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:"smooth"});})();</script>
