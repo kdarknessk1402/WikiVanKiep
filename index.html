@@ -649,8 +649,8 @@ nav.sec a:hover,nav.sec a.on{background:var(--pane);color:var(--jade)}
  <h2>Đệ · Ngự linh</h2>
  <p class="prose">Sáu loại đệ: linh thú, ngự thú, cổ trùng, khôi lỗi, thi khôi, quỷ hồn. Ba loại đầu là <b>loài sống</b> (tự lớn nhanh, tiến hóa được), ba loại sau là <b>đồ luyện</b> (lớn chậm, nhưng từ Trúc Cơ mỗi cảnh giới thêm ô chiêu và ô đặc tính). Số dưới đây đọc từ code game.</p>
  <div class="flow" id="deKinds"></div>
- <h3 id="de-so-tay">Sổ tay nuôi đệ</h3>
- <p class="prose sm">Gộp từ sổ tay dưỡng thú của người chơi và wiki loài đệ, đối chiếu lại với code game 15/12/2026. Chỗ nào sổ tay cũ ghi khác code thì theo code; danh sách chỗ khác ở mục cuối.</p>
+ <h3 id="de-so-tay">Nuôi đệ</h3>
+ <p class="prose sm">Số liệu đọc từ code game 15/12/2026.</p>
  <div class="dsx" id="deSoTay"></div>
  <h3 id="de-chuong">Sáu loại chi tiết</h3>
  <p class="prose sm">Chọn một loại: thông số, cách có, cách lớn, nét riêng, mẹo nuôi, rồi danh sách loài (bản năng dòng đọc thẳng từ hàm của game) và cây tiến hóa.</p>
@@ -1337,22 +1337,21 @@ const nuot=ul([`Con có dòng <b>Thôn phệ</b> được nuốt ${B.DEVOUR_PER_
  `Nuốt <b>pháp khí</b> có chiêu (không phải chiêu lệnh, chiêu bắt): pháp khí cảnh giới không cao hơn con. Lấy chiêu đó.`,
  `Ô đầy thì phải chọn một thứ để bỏ. Trần chung: ${B.FAMILIAR_SKILL_MAX} chiêu, ${B.FAMILIAR_TRAIT_MAX} đặc tính, ${B.FAMILIAR_PASSIVE_MAX} dòng.`,
  `Thi và hồn sinh ra đã có Thôn phệ. Trùng nuốt trùng cùng dòng là việc khác: thêm tu vi và ${pc(B.DEVOUR_HEADS_KEEP)} số con của mồi vào đàn.`,
- `Lúc nên nuốt: sổ tay cũ khuyên nuốt dòng ở khoảng Tam giai (Kết Đan), khi huyết mạch đã ổn. Vẫn đúng: mồi ở cảnh giới thấp rẻ hơn, còn để dành lượt cho chiêu, đặc tính hay ở cuối.`]);
+ `Lúc nên nuốt: lấy dòng khi huyết mạch đã ổn (khoảng Kết Đan) vì mồi cảnh giới thấp rẻ hơn; để dành vài lượt cuối cho chiêu, đặc tính hay.`]);
 const bat=ul([`Đòn kết liễu phải là <b>chiêu bắt</b> đúng loại (Ngự Thú Ấn, Thu Cổ Ấn, Nhiếp Hạch Thuật, Thu Thi Ấn, Nhiếp Hồn Thuật, các pháp khí bắt thú; linh thú dùng Thu Thú Phù / Thu Linh Phù), trừ khi bày Khốn trận. Mỗi trận bắt tối đa ${B.CAPTURE_PER_FIGHT} con.`,
  `Tỉ lệ = 1 − độ khó của loài; tinh anh ×${String(B.CAPTURE_ELITE_CHANCE).replace('.',',')}; dùng phù ×${String(B.CAPTURE_TALISMAN_MULT).replace('.',',')}; tộc đã kết minh hoặc quy phục +${pc(B.TRIBE_CAPTURE_BONUS)}. Không bắt được boss (trừ bắt tu sĩ làm thi) và kẻ cao cảnh giới hơn ngươi.`,
  `Bắt tu sĩ làm thi, bắt tu sĩ / yêu thú / tà vật làm hồn: khuôn ra ngẫu nhiên theo cảnh giới kẻ bị bắt, có chép chiêu của kẻ đó (thi từ tinh anh, boss chép ${B.THI_SEAL_ELITE} chiêu).`,
  `Bảng tỉ lệ bắt và nơi gặp từng loài: mục Loài thu được bên dưới.`]);
 const thuong=`<div class="scroll"><table class="stack"><thead><tr><th>Ngã hẳn trong trận</th><th>Loài sống / đồ luyện</th><th class="n">Khí huyết trận sau</th><th class="n">Tự lành về lành lặn</th></tr></thead><tr><td>Lần 1</td><td>Thương nặng / Hư hại</td><td class="n">60%</td><td class="n">9 tháng</td></tr><tr><td>Lần 2</td><td>Trọng thương / Hư hại nặng</td><td class="n">40%</td><td class="n">1 năm 9 tháng</td></tr><tr><td>Lần 3</td><td>Hấp hối / Vỡ nát</td><td class="n">rời đội</td><td class="n">3 năm mới vào đội lại</td></tr></table></div><p class="sm">Chỉ trừ khí huyết lúc vào trận, sức đánh giữ nguyên. Bế quan lành nhanh ×${String(B.FAMILIAR_HEAL_RETREAT_MULT).replace('.',',')}. Một món thức ăn đúng loại kèm linh thạch giảm một bậc thương (con đã rời đội cần ${B.FAMILIAR_REVIVE_ITEMS} món). Đứng dậy rồi sống tới hết trận thì không mang thương. Trùng không mang thương, ngã thì hao đàn.</p>`;
-const sua=ul([`<b>Hệ số ngự thú</b>: sổ tay ghi ×0,54. Game 15/12: khí huyết ${x2(hpM('thu'))}, sát thương ${x2(dmM('thu'))} (linh thú ${x2(hpM('linh_thu'))} cả hai). Bản cập nhật 14/12 trong sổ tay (×0,7 công, ×1,45 khí huyết) đúng, đó là hệ số tương đối.`,
- `<b>Công thức tâm pháp</b>: sổ tay ghi ×(1 + (hệ số − 1) × 0,5). Game dùng căn bậc hai: ×(1 + 0,5 × √(hệ số − 1)). Hệ số 1,5 cho ${x2(tech(1.5))}, không phải ×1,25.`,
- `<b>Thần → Thánh huyết</b>: sổ tay ghi 10% (25% có dòng Huyết mạch) cho cả hai bậc. Đúng cho Chân → Thần (và chỉ khi con đã tới Kết Đan). Thần → Thánh chỉ ${pc(B.EVOLVE_SAINT_CHANCE)}, có dòng Huyết mạch ${pc(B.EVOLVE_SAINT_CHANCE+0.15)}. Nuôi từ Chân huyết Trúc Cơ có dòng Huyết mạch, ba lần tiến hóa còn lại ra Thánh huyết khoảng 12%; không có dòng chưa tới 1%.`,
+const sua=ul([`<b>Hệ số ngự thú</b>: khí huyết ${x2(hpM('thu'))}, sát thương ${x2(dmM('thu'))}; so với linh thú (${x2(hpM('linh_thu'))} cả hai) là đòn khoảng một nửa, máu nhỉnh hơn.`,
+ `<b>Tâm pháp</b> dùng căn bậc hai: hệ số 1,5 cho ${x2(tech(1.5))} (không phải ×1,25), hệ số 2 cho ${x2(tech(2))}.`,
+ `<b>Thánh huyết</b>: Chân → Thần ${pc(B.EVOLVE_APTITUDE_CHANCE)} (dòng Huyết mạch ${pc(B.EVOLVE_APTITUDE_CHANCE+0.15)}), cần con đã tới Kết Đan; Thần → Thánh chỉ ${pc(B.EVOLVE_SAINT_CHANCE)} (${pc(B.EVOLVE_SAINT_CHANCE+0.15)}). Nuôi từ Chân huyết Trúc Cơ có dòng Huyết mạch, ba lần tiến hóa còn lại ra Thánh huyết khoảng 12%; không có dòng chưa tới 1%.`,
  `<b>Chợ đêm thú cổ</b> chỉ bày 2–3 trứng mỗi lần, giá ×1,5, 5 năm gặp lại một lần; nguồn trứng đều tay hơn là Dưỡng Linh Thị và đặt hàng.`,
- `<b>Tấn giai thất bại</b>: loài sống mất ${pc(B.EVOLVE_FAIL_EXP_LOSS)} tu vi đang có (không phải "một ít"); tỉ lệ đổi khuôn ${pc(B.EVOLVE_BASE_CHANCE)}, lên tại chỗ ${pc(B.EVOLVE_INPLACE_CHANCE)}, mỗi liệu phụ +${pc(B.EVOLVE_AUX_BONUS)}, tối đa ${B.EVOLVE_AUX_MAX} món.`,
- `<b>Hóa hình</b> từ 14/12 làm ở Kết Đan → Nguyên Anh (Tứ giai), không cần Hóa Hình Đan hay mod. Trận lôi kiếp có thật: con tự đánh một Lôi linh cùng cảnh giới, game tính ngầm và không hiện màn đánh, nên trông như "lên thẳng". Thua thì con Trọng thương và ${B.PET_TRANSFORM_RETRY_YEARS} năm sau mới độ lại.`,
- `<b>Thức ăn ngộ chiêu</b>: không bắt buộc đúng màu theo giai; món phẩm đủ theo cảnh giới con trở lên đều được, game lấy món phẩm thấp nhất trước.`,
- `<b>Hộ chủ</b>: nhiều con mang Hộ chủ không cộng dồn (cả đàn đỡ một lần).`,
- `Mẹo "Mễ, Mạch, Đạo" của sổ tay vẫn dùng được để lọc ngũ cốc. Linh thú còn có món thích theo tính khí (mục Linh thú).`]);
-$('deSoTay').innerHTML=dt('Sáu loại: so nhanh',sanh,true)+dt('Sức đánh, ngự lực, ra trận',suc)+dt('Nuôi từ trứng tới Hóa Thần: từng bước',trung)+dt('Thôn phệ',nuot)+dt('Bắt trong trận',bat)+dt('Thương thế sau trận',thuong)+dt('Sổ tay cũ: chỗ đã khác ở game 15/12',sua);
+ `<b>Tiến hóa hỏng</b> mất ${pc(B.EVOLVE_FAIL_EXP_LOSS)} tu vi đang có và mất liệu.`,
+ `<b>Lôi kiếp hóa hình</b> là trận thật nhưng game tính ngầm, không hiện màn đánh, nên trông như lên thẳng. Thua thì con Trọng thương, ${B.PET_TRANSFORM_RETRY_YEARS} năm sau mới độ lại.`,
+ `<b>Thức ăn ngộ chiêu</b>: món phẩm đủ theo cảnh giới con trở lên đều được, game lấy món phẩm thấp nhất trước.`,
+ `<b>Hộ chủ</b>: nhiều con mang Hộ chủ không cộng dồn (cả đàn đỡ một lần).`]);
+$('deSoTay').innerHTML=dt('Sáu loại: so nhanh',sanh,true)+dt('Sức đánh, ngự lực, ra trận',suc)+dt('Nuôi từ trứng tới Hóa Thần: từng bước',trung)+dt('Thôn phệ',nuot)+dt('Bắt trong trận',bat)+dt('Thương thế sau trận',thuong)+dt('Những điểm dễ nhầm',sua);
 
 const fav=Object.entries(B.PET_FAVORITE_FOOD).map(([k,v])=>'<b>'+({hien:'Hiền',nghich:'Nghịch',kieu:'Kiêu',nhat:'Nhát',tham_an:'Tham ăn'}[k]||k)+'</b>: '+(v?v.map(h=>HE[h]||h).join(', '):'món nào cũng thích')).join(' · ');
 const CH={
