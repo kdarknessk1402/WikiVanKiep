@@ -378,210 +378,1073 @@ body[data-pg=tc] [data-page=hd],body[data-pg=hd] [data-page=tc]{display:none!imp
 <section class="band" id="suc-manh" data-page="hd"><div class="wrap">
  <a class="back" href="#huong-dan">← Tất cả chủ đề</a>
  <h2>Sức mạnh từ đâu</h2>
- <p class="prose">Mọi món trên kinh mạch, bản mệnh, đệ và chỉ số nhân vật được game nhân qua một chuỗi hệ số. Số dưới đây đọc từ code game 04/12/2026; những chỗ 0.3.3 đổi (Pháp lực, ý cảnh +5% mỗi bậc, Vô sắc ×1,28, hiệu ứng trả lại nửa uy, khống chế boss ×0,7) xem ở mục <a href="#moi-033">Mới ở 0.3.3</a>.</p>
- <h3>Sơ đồ chung</h3>
- <div class="flow">
-  <div><b>Linh căn</b>Quyết định ô kinh mạch tô được hệ nào. Món cùng hệ linh căn mới đạt màu ô tối đa ×1,3. Hệ đầu của linh căn trùng hệ bản mệnh: bản mệnh +10%.</div>
-  <div><b>Thể chất</b>Hình kinh mạch, vị trí đan điền, huyệt khiếu (phủ huyệt ×2) và số ô mỗi vùng.</div>
-  <div><b>Công pháp · pháp khí</b>Sức = chỉ số của món × màu ô × huyệt × sinh khắc × kinh lộ (pháp khí) × thuần thục × phẩm theo cảnh giới.</div>
-  <div><b>Tâm pháp ngự linh</b>Mở ô ra trận cho ngự thú, trùng, khôi lỗi, thi, hồn. Hệ số của chính tâm pháp đó nhân vào sức đệ (một nửa phần chênh).</div>
-  <div><b>Thần thức</b>Sức chứa thống ngự (bao nhiêu đệ ra trận), khống chế, tầm nhìn. Cảnh giới của ngươi là bậc áp chế tối thiểu của đệ.</div>
-  <div><b>Bản mệnh</b>Kinh nghiệm (×1,5 → ×1,8) × hợp linh căn (+10%) × phẩm theo cảnh giới; văn khắc lấy từ pháp khí cho nuốt.</div>
-  <div><b>Đệ</b>Gốc (linh thú ×0,65, loại khác ×0,4) × huyết mạch / phẩm chất × tâm pháp; chỉ số nền theo loài và giai; uy chiêu × bậc chiêu.</div>
-  <div><b>Sát thương chiêu</b>Hệ chiêu so với hệ mục tiêu: khắc ×1,3, bị khắc ×0,7. Hệ của người hay của thú không cộng sát thương; chiêu không hệ của thú lấy hệ đầu của thú.</div>
- </div>
+ <p class="prose sm mu">Theo mã game 16/12/2026 (0.3.3). Phần A: build mạnh từ đâu. Phần B: <a href="#suc-manh-tran">vào trận thì sức mạnh thành sát thương thế nào</a>.</p>
+ <p class="prose sm">Sức mạnh trong Vạn Kiếp Tu Tiên gồm hai phần: <strong>chuẩn bị trước trận</strong> và <strong>chiến đấu trong trận</strong>. Phần chuẩn bị quyết định nhân vật có những chỉ số nào, công pháp và pháp khí phát huy được bao nhiêu sức mạnh, cũng như đệ có thể ra trận hay không. Phần chiến đấu quyết định những sức mạnh đó được chuyển thành sát thương, khả năng phòng thủ và hiệu ứng như thế nào. Vì vậy, chỉ nhìn vào một chỉ số riêng lẻ chưa đủ để đánh giá sức mạnh thực tế của nhân vật.</p>
+ <h3 style="margin-top:1.6em;color:var(--seal)">A. Chuẩn bị: Sức mạnh của build đến từ đâu?</h3>
+<h3>A1. Sơ đồ chung: Sức mạnh của nhân vật đến từ đâu?</h3>
+ <p class="prose sm">Nói đơn giản, sức mạnh không chỉ phụ thuộc vào cảnh giới hay chỉ số nhân vật. Nó được tạo thành từ nhiều yếu tố kết hợp với nhau: linh căn, thể chất, công pháp, pháp khí, tâm pháp ngự linh, thần thức, bản mệnh và đệ.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Tác dụng chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Linh căn</div></td>
+<td><div>Quyết định hệ của các ô kinh mạch</div></td>
+</tr>
+<tr>
+<td><div>Thể chất</div></td>
+<td><div>Quyết định hình kinh mạch, đan điền, huyệt khiếu và số ô</div></td>
+</tr>
+<tr>
+<td><div>Công pháp, pháp khí</div></td>
+<td><div>Tăng uy chiêu và chỉ số bị động</div></td>
+</tr>
+<tr>
+<td><div>Tâm pháp ngự linh</div></td>
+<td><div>Mở ô ra trận và tăng sức mạnh cho đệ</div></td>
+</tr>
+<tr>
+<td><div>Thần thức</div></td>
+<td><div>Tăng khống chế, sức chứa thống ngự và tầm nhìn</div></td>
+</tr>
+<tr>
+<td><div>Bản mệnh</div></td>
+<td><div>Có hệ số sức mạnh và các cách tăng riêng</div></td>
+</tr>
+<tr>
+<td><div>Đệ</div></td>
+<td><div>Bổ sung lực lượng chiến đấu</div></td>
+</tr>
+<tr>
+<td><div>Hệ chiêu</div></td>
+<td><div>Tạo lợi thế hoặc bất lợi khi khắc hệ mục tiêu</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm"><strong>Linh căn</strong> quyết định ô kinh mạch có thể tô được hệ nào. Vì ô chỉ tô được hệ thuộc linh căn, món phải cùng hệ linh căn mới đạt màu ô tối đa ×1,3. Nếu hệ đầu của linh căn trùng với hệ bản mệnh, bản mệnh được tăng 10%.</p>
+ <p class="prose sm"><strong>Thể chất</strong> quyết định hình dạng kinh mạch, vị trí đan điền, huyệt khiếu và số ô ở từng vùng. Món đồ phủ lên huyệt khiếu được nhân hệ số ×2; phủ nhiều huyệt còn được cộng thêm hệ số.</p>
+ <p class="prose sm"><strong>Công pháp và pháp khí</strong> là những món đặt trên kinh mạch. Sức mạnh của món bằng chỉ số của món nhân với hệ số món. Hệ số này được quyết định bởi vị trí và nhiều yếu tố khác, xem A2.</p>
+ <p class="prose sm"><strong>Tâm pháp ngự linh</strong> mở ô ra trận cho từng loại đệ: ngự thú, trùng, khôi lỗi, thi và hồn. Hệ số món của tâm pháp được nhân vào sức mạnh đệ, nhưng đệ chỉ nhận một nửa phần vượt trên 1 (xem A4).</p>
+ <p class="prose sm"><strong>Thần thức</strong> quyết định sức chứa thống ngự (số lượng đệ có thể ra trận), khả năng khống chế và tầm nhìn.</p>
+ <p class="prose sm"><strong>Bản mệnh và đệ</strong> có cách tính sức mạnh riêng, lần lượt xem A3 và A4.</p>
+ <p class="prose sm"><strong>Sát thương theo hệ</strong> phụ thuộc vào quan hệ khắc hệ giữa chiêu và mục tiêu: khắc hệ được ×1,3, bị khắc hệ còn ×0,7. Chi tiết xem B3.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Sức mạnh được tạo từ nhiều thành phần. Cần xem món có thông mạch hay không, hệ có phù hợp không và các hệ số có đang phát huy đầy đủ hay không, thay vì chỉ nhìn chỉ số hiển thị.</p>
+<h3>A2. Hệ số món trên kinh mạch</h3>
+ <p class="prose sm">Nói nôm na, cùng một món đồ nhưng đặt ở vị trí khác nhau hoặc có độ phù hợp khác nhau thì sức mạnh nhận được cũng khác nhau. Hệ số món nhân vào uy chiêu và mọi chỉ số bị động của món.</p>
+<div class="note sm"><b>Hệ số món = Màu ô × Huyệt × Sinh khắc × Nội tại × Kinh lộ × Thuần thục × Phẩm</b></div>
 
- <h3>Món trên kinh mạch</h3>
- <div class="eq">Hệ số món = <span>màu ô</span> × <span>huyệt</span> × <span>sinh khắc</span> × <span>nội tại</span> × <span>kinh lộ</span>, rồi × <span>thuần thục</span> × <span>phẩm theo cảnh giới</span>. Nhân vào uy chiêu và mọi chỉ số bị động của món.</div>
- <div class="scroll"><table class="stack">
-  <thead><tr><th>Hệ số</th><th>Mức</th><th>Phụ thuộc vào</th><th>Muốn tăng</th></tr></thead>
-  <tr><td><b>Thông mạch</b></td><td>có / không</td><td>Công pháp phải nối liền tới đan điền (chạm đan điền hoặc chạm công pháp đang thông). Pháp khí, bảo vật phải chạm đan điền hoặc một công pháp đang thông.</td><td>Món tắc mạch không có tác dụng gì: dời cho chạm.</td></tr>
-  <tr><td><b>Màu ô</b></td><td>×0,85 – ×1,3</td><td>0,85 + 0,45 × độ khớp trung bình các ô món phủ: ô cùng hệ món = 1; ô vô sắc hoặc cùng nhóm (Lôi, Phong ~ Mộc; Băng, Âm ~ Thủy) = 0,5; khác hệ = 0. Món vô sắc: ô vô sắc = 1, ô có màu = 0,5.</td><td>Chuyển hệ ô sang hệ món (chỉ đổi được sang hệ thuộc linh căn). Món khác hệ linh căn khó lên ×1,3.</td></tr>
-  <tr><td><b>Huyệt khiếu</b></td><td>×2 (+0,25 mỗi huyệt thêm)</td><td>Món phủ lên ô huyệt: 1 huyệt ×2, 2 huyệt ×2,25…</td><td>Xoay, dời món phủ ô huyệt của thể chất hoặc huyệt mở thêm. Hệ số lớn nhất.</td></tr>
-  <tr><td><b>Sinh khắc</b></td><td>thấp nhất ×0,4</td><td>Mỗi món kề (đang thông) sinh cho món này +0,15; món kề phẩm thấp hơn 1 bậc chỉ ⅔, 2 bậc ⅓. Mỗi món kề khắc −0,15. Món cùng bộ đặt kề tính là sinh.</td><td>Đặt kề món hệ sinh ra nó (Thủy ← Kim, Mộc ← Thủy, Hỏa ← Mộc, Thổ ← Hỏa, Kim ← Thổ), dời món khắc ra xa.</td></tr>
-  <tr><td><b>Nội tại</b></td><td>×1,1</td><td>Món nhiều hệ, trong đó có hệ sinh hệ.</td><td></td></tr>
-  <tr><td><b>Kinh lộ</b> (pháp khí)</td><td>×1 – ×1,5 (Kiếm cốt ×1,7)</td><td>+0,1 cho mỗi công pháp đang thông trên đường từ đan điền tới pháp khí, cùng hệ / cùng nhóm / tương sinh với pháp khí; tối đa 5 (thể chất Kiếm cốt 7, ×1,7).</td><td>Xếp chuỗi công pháp hợp hệ nối từ đan điền tới pháp khí.</td></tr>
-  <tr><td><b>Thuần thục</b></td><td>×0,5 – ×1,1</td><td>×(0,5 + 0,5 × thuần thục). Thuần thục tăng theo năm đeo, nhanh hơn khi ngộ tính cao. Đủ 100% và đã đeo 500 năm thì ×1,1. Bậc: Sơ khuy, Nhập môn, Tiểu thành, Đại thành.</td><td>Giữ món lâu trên kinh mạch thay vì đổi liên tục.</td></tr>
-  <tr><td><b>Phẩm theo cảnh giới</b></td><td>×0,6 – ×1,15</td><td>Phàm phẩm luôn ×0,6. Nghịch Thiên mạnh dần theo cảnh giới của ngươi: ×0,6 tới Trúc Cơ, ×0,85 Kết Đan, ×1,15 từ Nguyên Anh. Phẩm khác ×1.</td><td>Thay món Phàm phẩm khi có món cao hơn.</td></tr>
- </table></div>
+ <p class="prose sm">Kinh lộ chỉ áp dụng cho pháp khí. Nếu món không phải pháp khí, bỏ hệ số kinh lộ khỏi phép nhân.</p>
+ <p class="prose sm">Ví dụ: Giả sử các hệ số của một món lần lượt là màu ô ×1,3; huyệt ×2; sinh khắc ×1; nội tại ×1; thuần thục ×1; phẩm ×1. Nếu là công pháp, hệ số món là 1,3 × 2 × 1 × 1 × 1 × 1 = 2,6. Một chiêu uy 1,1 sẽ thành 2,86 sau khi nhân hệ số món, trước các hệ số khác.</p>
+<h4>Thông mạch: Điều kiện để món hoạt động</h4>
+ <p class="prose sm">Thông mạch có hai trạng thái: có hoặc không.</p>
+<ul class="prose sm">
+<li>Công pháp phải nối liền tới đan điền. Công pháp có thể chạm trực tiếp đan điền hoặc chạm vào một công pháp đang thông.</li>
+<li>Pháp khí và bảo vật phải chạm đan điền hoặc chạm một công pháp đang thông.</li>
+<li>Món bị tắc mạch không có tác dụng gì.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Một công pháp đặt ở vị trí không nối được tới đan điền sẽ không phát huy tác dụng. Cần dời món để nó chạm đan điền hoặc một công pháp đang thông.</p>
+<h4>Màu ô</h4>
+ <p class="prose sm">Hệ số màu ô nằm trong khoảng ×0,85 đến ×1,3.</p>
+<div class="note sm"><b>Màu ô = 0,85 + 0,45 × độ khớp trung bình</b></div>
 
- <div class="cols" style="margin-top:8px">
- <div>
-  <h3>Bản mệnh</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Hệ số</th><th>Mức</th><th>Phụ thuộc vào</th></tr></thead>
-   <tr><td><b>Hệ số gốc</b></td><td>×1,5 / ×1,65 / ×1,8</td><td>Theo kinh nghiệm bản mệnh: ×1,65 từ 30, ×1,8 từ 90. Tâm huyết có từ: thắng trận (+1; địch cao cảnh hơn +1,5, thấp hơn 1 đại cảnh giới +0,5, thấp hơn nữa thì 0; tối đa 6 mỗi năm; món có chiêu thì phải ra chiêu bản mệnh trong trận), bế quan / tu luyện (+1 mỗi năm, tối đa 3 mỗi năm), đột phá (+10), huyết luyện (+3, 3 lần mỗi đại cảnh giới). Thua trận mất 25% phần trên mốc tầng, không rớt tầng.</td></tr>
-   <tr><td><b>Hợp linh căn</b></td><td>×1,1</td><td>Hệ đầu của linh căn nằm trong hệ của bản mệnh.</td></tr>
-   <tr><td><b>Phẩm theo cảnh giới</b></td><td>như món kinh mạch</td><td>Phàm phẩm ×0,6, Nghịch Thiên tăng theo cảnh giới.</td></tr>
-   <tr><td><b>Văn khắc</b></td><td>tối đa 4 ô</td><td>Văn bẩm sinh và văn khắc thêm, lên cấp khi bồi văn. Văn mới chỉ ngộ khi cho bản mệnh nuốt pháp khí (5 món mỗi năm).</td></tr>
-  </table></div>
- </div>
- <div>
-  <h3>Đệ (linh thú, ngự thú, trùng, khôi lỗi, thi, hồn)</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Hệ số</th><th>Mức</th><th>Phụ thuộc vào</th></tr></thead>
-   <tr><td><b>Gốc</b></td><td>×0,65 / ×0,4</td><td>Linh thú (ô thú cưng) ×0,65; ngự thú, trùng, khôi lỗi, thi, hồn ×0,4 nhưng ra trận được nhiều con.</td></tr>
-   <tr><td><b>Huyết mạch / phẩm chất</b></td><td>×0,6 · 0,8 · 1 · 1,25 · 1,6 · 2</td><td>Bậc 1 → 6. Nhân cả khí huyết, uy chiêu, pháp lực, linh lực, tốc. Nâng bằng tiến hóa, tinh luyện.</td></tr>
-   <tr><td><b>Tâm pháp</b></td><td>×(1 + (hệ số món − 1) × 0,5)</td><td>Tâm pháp ngự linh đúng loại đang thông trên kinh mạch (lấy món tốt nhất). Không có thì loại đệ đó không ra trận được.</td></tr>
-   <tr><td><b>Giai · tiểu cảnh</b></td><td></td><td>Chỉ số nền lấy từ loài gốc ở đúng giai. Bậc áp chế không thấp hơn bậc của ngươi.</td></tr>
-   <tr><td><b>Bậc chiêu</b></td><td>×0,85 · ×1 · ×1,2</td><td>Bậc 1, 2, 3, nhân vào uy chiêu.</td></tr>
-   <tr><td><b>Dòng</b></td><td>tối đa 4</td><td>Thiết bì, Vương giả (khí huyết), Linh mẫn (tốc), Yếu ớt, Chậm chạp (trừ)…</td></tr>
-  </table></div>
- </div>
- </div>
+ <p class="prose sm">Độ khớp của từng ô được tính như sau:</p>
+<ul class="prose sm">
+<li>Ô cùng hệ với món: 1.</li>
+<li>Ô vô sắc hoặc cùng nhóm: 0,5. Các nhóm gần nhau gồm Lôi, Phong gần Mộc; Băng, Âm gần Thủy.</li>
+<li>Ô khác hệ: 0.</li>
+<li>Với món vô sắc: ô vô sắc được 1, ô có màu được 0,5.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu độ khớp trung bình của các ô món phủ là 1, hệ số màu ô bằng 0,85 + 0,45 × 1 = 1,3. Nếu độ khớp trung bình là 0,5 thì hệ số bằng 0,85 + 0,45 × 0,5 = 1,075.</p>
+ <p class="prose sm">Muốn tăng hệ số màu ô, đổi hệ ô sang hệ của món. Chỉ có thể đổi sang hệ thuộc linh căn.</p>
+<h4>Huyệt khiếu</h4>
+ <p class="prose sm">Món đồ phủ lên ô huyệt khiếu được hệ số ×2. Nếu phủ thêm huyệt khiếu, mỗi huyệt tiếp theo cộng thêm 0,25.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Số huyệt được phủ</th>
+<th>Hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>1</div></td>
+<td><div>×2</div></td>
+</tr>
+<tr>
+<td><div>2</div></td>
+<td><div>×2,25</div></td>
+</tr>
+<tr>
+<td><div>3</div></td>
+<td><div>×2,5</div></td>
+</tr>
+<tr>
+<td><div>4</div></td>
+<td><div>×2,75</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Món phủ 2 huyệt khiếu nhận hệ số ×2,25. Đây là hệ số lớn nhất trong các hệ số của món theo dữ liệu hiện có.</p>
+ <p class="prose sm">Muốn tăng hệ số này, xoay hoặc dời món để phủ lên ô huyệt khiếu.</p>
+<h4>Sinh khắc</h4>
+ <p class="prose sm">Sinh khắc có thể tăng hoặc giảm hệ số món. Mức thấp nhất của hệ số sinh khắc là ×0,4.</p>
+<ul class="prose sm">
+<li>Mỗi món kề bên đang thông và sinh cho món này: +0,15.</li>
+<li>Nếu món kề có phẩm thấp hơn 1 bậc, phần tăng chỉ còn ⅔.</li>
+<li>Nếu thấp hơn 2 bậc, phần tăng chỉ còn ⅓.</li>
+<li>Mỗi món kề khắc món này: −0,15.</li>
+<li>Món cùng bộ đặt kề nhau được tính là sinh.</li>
+</ul>
+ <p class="prose sm">Quan hệ tương sinh:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Hệ</th>
+<th>Sinh ra hệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Kim</div></td>
+<td><div>Thủy</div></td>
+</tr>
+<tr>
+<td><div>Thủy</div></td>
+<td><div>Mộc</div></td>
+</tr>
+<tr>
+<td><div>Mộc</div></td>
+<td><div>Hỏa</div></td>
+</tr>
+<tr>
+<td><div>Hỏa</div></td>
+<td><div>Thổ</div></td>
+</tr>
+<tr>
+<td><div>Thổ</div></td>
+<td><div>Kim</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Một món có hai món kề đang thông, cả hai đều sinh cho nó và không bị giảm do chênh phẩm. Hệ số sinh khắc được cộng 0,15 + 0,15 = 0,30 so với mức nền. Nếu có một món kề khắc, phần đó bị trừ 0,15.</p>
+ <p class="prose sm">Muốn tăng hệ số sinh khắc, đặt cạnh món những món có hệ sinh ra hệ của món đó.</p>
+<h4>Nội tại</h4>
+ <p class="prose sm">Món có nhiều hệ, trong đó có một hệ sinh ra hệ khác của chính món, nhận hệ số nội tại ×1,1.</p>
+ <p class="prose sm">Ví dụ: Một món có nhiều hệ và thỏa điều kiện có hệ sinh hệ khác sẽ được nhân ×1,1 vào hệ số món.</p>
+<h4>Kinh lộ của pháp khí</h4>
+ <p class="prose sm">Kinh lộ chỉ áp dụng cho pháp khí. Mỗi công pháp đang thông nằm trên đường nối từ đan điền tới pháp khí, nếu có hệ cùng hệ, cùng nhóm hoặc tương sinh với pháp khí, sẽ cộng 0,1.</p>
+<ul class="prose sm">
+<li>Tối đa 5 công pháp được tính, tương ứng hệ số ×1,5.</li>
+<li>Riêng thể chất Kiếm cốt, tối đa 7 công pháp, tương ứng ×1,7.</li>
+<li>Hệ số thông thường nằm trong khoảng ×1 đến ×1,5; Kiếm cốt có thể đạt ×1,7.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Có 3 công pháp phù hợp đang thông trên đường từ đan điền tới pháp khí thì hệ số kinh lộ là 1 + 3 × 0,1 = 1,3.</p>
+ <p class="prose sm">Muốn tăng hệ số kinh lộ, xếp chuỗi công pháp hợp hệ nối từ đan điền tới pháp khí.</p>
+<h4>Thuần thục</h4>
+ <p class="prose sm">Thuần thục thể hiện mức độ quen thuộc với món đồ. Hệ số nằm trong khoảng ×0,5 đến ×1,1.</p>
+<div class="note sm"><b>Thuần thục = 0,5 + 0,5 × mức thuần thục</b></div>
 
- <h3>Chỉ số nhân vật</h3>
- <div class="eq">Hiệu dụng = 100 × ln(1 + chỉ số ÷ 100): 50 điểm ≈ 41, 100 ≈ 69, 200 ≈ 110. Phần lớn tác dụng đi qua đường cong này, càng cao càng ít lời. Chỉ số tổng = gốc + phần món kinh mạch và văn bản mệnh cộng.</div>
- <div class="scroll"><table class="stack"><thead><tr><th>Chỉ số</th><th>Ảnh hưởng tới</th><th>Công thức (h = hiệu dụng)</th></tr></thead>
-  <tr><td><b>Căn cốt</b></td><td>Khí huyết tối đa; hồi máu từ đan, chiêu hồi</td><td>Khí huyết × (1 + 1% × h); hồi máu × (1 + 0,5% × h)</td></tr>
-  <tr><td><b>Thần thức</b></td><td>Khống chế; sức chứa thống ngự đệ; tầm nhìn bản đồ; nhìn thấu tu vi người khác</td><td>Khống chế theo (100 + h của ngươi) ÷ (100 + h đối thủ); tầm nhìn × (1,2 + thần thức ÷ 100)</td></tr>
-  <tr><td><b>Ngộ tính</b></td><td>Tốc độ tu luyện; thời gian lĩnh ngộ; thuần thục món kinh mạch; cơ hội ngộ đạo</td><td>Tu luyện × (1 + 1% × h); lĩnh ngộ nhanh × (1 + 2% × h)</td></tr>
-  <tr><td><b>Thân pháp</b></td><td>Tốc trong trận (ra đòn trước, nhiều lượt); đi đường</td><td>Cộng thẳng từng điểm vào tốc (không qua đường cong); thời gian đi ÷ (1 + 0,3% × h)</td></tr>
-  <tr><td><b>Khí vận</b></td><td>Rơi đồ; hái thuốc, đào khoáng; chợ có món quý</td><td>Thêm h ÷ 300 lượt rơi mỗi trận (phần lẻ là xác suất); hái + h ÷ 400 lên phẩm; chợ × (1 + h ÷ 100)</td></tr>
-  <tr><td><b>Đạo tâm</b></td><td>Đột phá; tâm ma tích chậm hơn</td><td>Đột phá + 0,15% × h; tâm ma tích × 1 ÷ (1 + h ÷ 200)</td></tr>
-  <tr><td><b>Tâm ma</b></td><td>Trừ tỉ lệ đột phá; làm tu luyện, đột phá khó hơn</td><td>Tích từ việc ác, nghiệp, ma công. Không món nào cộng.</td></tr>
- </table></div>
- <p class="sm"><b>Sự kiện kiểm tra chỉ số:</b> tỉ lệ qua = 50% + 3% × (điểm của ngươi − độ khó), kẹp 5% – 95%. Điểm của ngươi gồm chỉ số (tính thẳng, không qua đường cong) cộng phần theo cảnh giới và tiểu cảnh.</p>
+ <p class="prose sm">Mức thuần thục tăng theo số năm đeo món và tăng nhanh hơn khi ngộ tính cao. Khi đạt đủ 100% thuần thục và đã đeo 500 năm, hệ số đạt ×1,1.</p>
+ <p class="prose sm">Các bậc thuần thục gồm: Sơ khuy, Nhập môn, Tiểu thành và Đại thành.</p>
+ <p class="prose sm">Ví dụ: Khi mức thuần thục là 100%, công thức cho 0,5 + 0,5 × 1 = 1. Tuy nhiên, khi đồng thời đã đeo đủ 500 năm, hệ số đạt ×1,1 theo điều kiện nêu trên.</p>
+ <p class="prose sm">Muốn tăng thuần thục, giữ món lâu và tránh đổi món liên tục.</p>
+<h4>Phẩm theo cảnh giới</h4>
+ <p class="prose sm">Hệ số phẩm theo cảnh giới nằm trong khoảng ×0,6 đến ×1,15.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phẩm món</th>
+<th>Hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Phàm phẩm</div></td>
+<td><div>×0,6</div></td>
+</tr>
+<tr>
+<td><div>Nghịch Thiên đến Trúc Cơ</div></td>
+<td><div>×0,6</div></td>
+</tr>
+<tr>
+<td><div>Nghịch Thiên ở Kết Đan</div></td>
+<td><div>×0,85</div></td>
+</tr>
+<tr>
+<td><div>Nghịch Thiên từ Nguyên Anh</div></td>
+<td><div>×1,15</div></td>
+</tr>
+<tr>
+<td><div>Các phẩm khác</div></td>
+<td><div>×1</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Món Phàm phẩm luôn chỉ nhận hệ số ×0,6. Nếu món cộng khí huyết +10%, sau hệ số phẩm chỉ còn +6% trước khi tính các hệ số khác.</p>
+ <p class="prose sm">Muốn cải thiện phần này, thay món Phàm phẩm bằng món có phẩm phù hợp hơn.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Để món trên kinh mạch phát huy sức mạnh, trước hết phải bảo đảm thông mạch. Sau đó chú ý màu ô, huyệt khiếu, sinh khắc, kinh lộ, thuần thục và phẩm theo cảnh giới.</p>
+<h3>A3. Bản mệnh</h3>
+ <p class="prose sm">Bản mệnh có sức mạnh tăng theo kinh nghiệm (tâm huyết), đồng thời chịu ảnh hưởng của linh căn, phẩm theo cảnh giới và văn khắc. Nói đơn giản, tâm huyết càng cao thì hệ số gốc của bản mệnh càng lớn.</p>
+<h4>Hệ số gốc theo tâm huyết</h4>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tâm huyết</th>
+<th>Hệ số gốc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Dưới 30 kinh nghiệm</div></td>
+<td><div>×1,5</div></td>
+</tr>
+<tr>
+<td><div>Từ 30 kinh nghiệm</div></td>
+<td><div>×1,65</div></td>
+</tr>
+<tr>
+<td><div>Từ 90 kinh nghiệm</div></td>
+<td><div>×1,8</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Khi bản mệnh đạt từ 90 kinh nghiệm tâm huyết, hệ số gốc là ×1,8.</p>
+<h4>Cách tăng tâm huyết</h4>
+<ul class="prose sm">
+<li><strong>Thắng trận:</strong> +1. Nếu địch cao cảnh giới hơn, được +1,5. Nếu địch thấp hơn 1 đại cảnh giới, được +0,5. Nếu thấp hơn nữa, được 0. Tối đa 6 mỗi năm. Nếu món có chiêu thì trong trận phải ra chiêu bản mệnh.</li>
+<li><strong>Bế quan hoặc tu luyện:</strong> +1 mỗi năm, tối đa 3 mỗi năm.</li>
+<li><strong>Đột phá:</strong> +10.</li>
+<li><strong>Huyết luyện:</strong> +3, tối đa 3 lần mỗi đại cảnh giới.</li>
+</ul>
+ <p class="prose sm">Khi thua trận, mất 25% phần tâm huyết nằm trên mốc tầng, nhưng không bị rớt tầng.</p>
+ <p class="prose sm">Ví dụ: Một lần đột phá tăng 10 tâm huyết. Một năm bế quan hoặc tu luyện chỉ được tính tối đa +3 tâm huyết từ nguồn này, dù có thực hiện nhiều hơn.</p>
+<h4>Hợp linh căn và phẩm</h4>
+ <p class="prose sm">Nếu hệ đầu của linh căn nằm trong hệ của bản mệnh, bản mệnh được hệ số hợp linh căn ×1,1.</p>
+ <p class="prose sm">Phẩm của bản mệnh được tính theo cảnh giới giống quy tắc phẩm của món trên kinh mạch ở A2.</p>
+<h4>Văn khắc</h4>
+ <p class="prose sm">Bản mệnh có tối đa 4 ô văn khắc. Văn mới chỉ có thể ngộ khi cho bản mệnh nuốt pháp khí. Số pháp khí có thể nuốt là 5 món mỗi năm.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Muốn tăng sức mạnh bản mệnh, cần tích lũy tâm huyết, chú ý điều kiện thắng trận khi bản mệnh có chiêu, tận dụng hợp linh căn và lưu ý giới hạn văn khắc.</p>
+<h3>A4. Đệ: Linh thú, ngự thú, trùng, khôi lỗi, thi và hồn</h3>
+ <p class="prose sm">Đệ có nhiều loại và mỗi loại có hệ số gốc khác nhau. Sức mạnh cuối cùng còn phụ thuộc vào huyết mạch, phẩm chất, tâm pháp ngự linh, giai, tiểu cảnh và bậc chiêu.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Loại đệ</th>
+<th>Hệ số gốc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Linh thú</div></td>
+<td><div>×0,65</div></td>
+</tr>
+<tr>
+<td><div>Các loại khác</div></td>
+<td><div>×0,4</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Các loại đệ có hệ số gốc ×0,4 có thể ra trận được nhiều con.</p>
+<h4>Huyết mạch và phẩm chất</h4>
+ <p class="prose sm">Huyết mạch hoặc phẩm chất có 6 bậc, với hệ số lần lượt:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Bậc</th>
+<th>Hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>1</div></td>
+<td><div>×0,6</div></td>
+</tr>
+<tr>
+<td><div>2</div></td>
+<td><div>×0,8</div></td>
+</tr>
+<tr>
+<td><div>3</div></td>
+<td><div>×1</div></td>
+</tr>
+<tr>
+<td><div>4</div></td>
+<td><div>×1,25</div></td>
+</tr>
+<tr>
+<td><div>5</div></td>
+<td><div>×1,6</div></td>
+</tr>
+<tr>
+<td><div>6</div></td>
+<td><div>×2</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Hệ số này nhân vào khí huyết, uy chiêu, pháp lực, linh lực và tốc.</p>
+ <p class="prose sm">Ví dụ: Đệ có bậc huyết mạch 6 sẽ nhận hệ số ×2 cho các chỉ số kể trên. Nếu một chỉ số trước khi tính hệ số là 100 thì sau khi nhân là 200.</p>
+<h4>Tâm pháp ngự linh</h4>
+ <p class="prose sm">Tâm pháp ngự linh đúng loại và đang thông trên kinh mạch mới có thể tăng sức mạnh cho đệ. Nếu không có tâm pháp phù hợp đang thông, loại đệ đó không thể ra trận.</p>
+<div class="note sm"><b>Hệ số tâm pháp = 1 + (hệ số món − 1) × 0,5</b></div>
 
- <h3 id="tran-chi-so">Trần chỉ số: dồn quá trần thì sao</h3>
- <p class="sm">Theo mã game 09/12, đã đối chiếu với 0.3.3 (thêm trần Pháp lực). Có hai loại trần: <b>trần mềm</b> (qua ngưỡng vẫn tăng nhưng chậm dần) và <b>trần cứng</b> (không vượt được). Phần giải thích chỉ số trong game có dòng "Gốc → thực"; các dòng "đã tràn quá sức chứa nhục thân", "đã quá ngưỡng cương khí", "đã quá ngưỡng tâm cảnh" là báo đã qua ngưỡng.</p>
- <div class="cols">
- <div class="prose">
-  <h3>Khí huyết (% từ đồ và thể chất)</h3>
-  <p class="sm">Khí huyết tối đa = gốc theo cảnh giới × (1 + 1% × hiệu dụng căn cốt) × <b>(1 + phần % thực)</b> × ý cảnh. Tổng % khí huyết từ đồ trên kinh mạch và thể chất được tính đủ tới <b>+200%</b> (<b>+300%</b> nếu đang thông một tâm pháp Thể tu). Phần vượt nén theo log: thực = trần + 1,5 × ln(1 + phần vượt ÷ 1,5).</p>
-  <table><tr><th class="n">% ghi trên đồ (tổng)</th><th class="n">Thường</th><th class="n">Thể tu</th></tr>
-   <tr><td class="n">+200%</td><td class="n">×3,00</td><td class="n">×3,00</td></tr>
-   <tr><td class="n">+300%</td><td class="n">×3,77</td><td class="n">×4,00</td></tr>
-   <tr><td class="n">+400%</td><td class="n">×4,27</td><td class="n">×4,77</td></tr>
-   <tr><td class="n">+500%</td><td class="n">×4,65</td><td class="n">×5,27</td></tr>
-   <tr><td class="n">+600%</td><td class="n">×4,95</td><td class="n">×5,65</td></tr></table>
-  <p class="sm"><b>Ví dụ thật:</b> thể tu +498% được 72,7k khí huyết; lên +568% (thêm 70%) chỉ được khoảng 76k (+5%), vì phần thực chỉ đi từ ×5,26 lên ×5,54. Qua trần thì mỗi 10% ghi trên đồ chỉ còn khoảng 3–4% thật. Muốn máu tăng mạnh hơn: nâng <b>căn cốt</b> (nhân riêng, không chung trần này), lên cảnh giới / tiểu cảnh (gốc tăng), ý cảnh, hoặc dồn sang hộ thể, hộ thuẫn, hồi máu.</p>
+ <p class="prose sm">Chỉ lấy tâm pháp tốt nhất của loại đệ tương ứng.</p>
+ <p class="prose sm">Ví dụ: Tâm pháp có hệ số món ×1,4 thì hệ số áp dụng cho đệ là 1 + (1,4 − 1) × 0,5 = 1,2.</p>
+<h4>Giai và tiểu cảnh</h4>
+ <p class="prose sm">Chỉ số nền được lấy từ loài gốc ở đúng giai. Bậc áp chế không thấp hơn bậc của người chơi.</p>
+<h4>Bậc chiêu</h4>
+ <p class="prose sm">Bậc chiêu nhân trực tiếp vào uy chiêu:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Bậc chiêu</th>
+<th>Hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>1</div></td>
+<td><div>×0,85</div></td>
+</tr>
+<tr>
+<td><div>2</div></td>
+<td><div>×1</div></td>
+</tr>
+<tr>
+<td><div>3</div></td>
+<td><div>×1,2</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Uy chiêu trước khi tính bậc là 100. Nếu đệ có chiêu bậc 3, uy chiêu sau khi tính là 100 × 1,2 = 120.</p>
+<h4>Dòng bị động</h4>
+ <p class="prose sm">Mỗi đệ có tối đa 4 dòng bị động. Ví dụ:</p>
+<ul class="prose sm">
+<li>Thiết bì.</li>
+<li>Vương giả: ảnh hưởng khí huyết.</li>
+<li>Linh mẫn: ảnh hưởng tốc.</li>
+<li>Yếu ớt.</li>
+<li>Chậm chạp.</li>
+</ul>
+ <p class="prose sm"><strong>Tóm lại:</strong> Khi chọn và phát triển đệ, cần xét loại đệ, huyết mạch hoặc phẩm chất, tâm pháp ngự linh đang thông, giai, tiểu cảnh, bậc chiêu và tối đa 4 dòng bị động.</p>
+<h3>A5. Chỉ số nhân vật</h3>
+ <p class="prose sm">Chỉ số hiển thị không phải lúc nào cũng tăng sức mạnh theo tỷ lệ thẳng. Phần lớn chỉ số được chuyển thành <strong>hiệu dụng</strong>, tức giá trị thực dùng trong các phép tính. Chỉ số càng cao thì mỗi điểm tăng thêm càng ít có tác dụng.</p>
+<div class="note sm"><b>h = 100 × ln(1 + chỉ số ÷ 100)</b></div>
 
-  <h3>Hộ thể (giảm sát thương)</h3>
-  <p class="sm">Tính đủ tới <b>30%</b> (thể tu <b>40%</b>), sau đó tiến dần tới <b>trần 60%</b>, không bao giờ chạm. Thể chất có đặc tính nâng ngưỡng / trần thì cộng thêm vào hai số này.</p>
-  <table><tr><th class="n">Hộ thể ghi</th><th class="n">Thường</th><th class="n">Thể tu</th></tr>
-   <tr><td class="n">30%</td><td class="n">30%</td><td class="n">30%</td></tr>
-   <tr><td class="n">40%</td><td class="n">38,5%</td><td class="n">40%</td></tr>
-   <tr><td class="n">50%</td><td class="n">44,6%</td><td class="n">47,9%</td></tr>
-   <tr><td class="n">70%</td><td class="n">52,1%</td><td class="n">55,5%</td></tr>
-   <tr><td class="n">100%</td><td class="n">57,1%</td><td class="n">59,0%</td></tr></table>
+ <p class="prose sm">Một số mốc tham khảo:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Chỉ số gốc</th>
+<th>Hiệu dụng xấp xỉ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>50</div></td>
+<td><div>41</div></td>
+</tr>
+<tr>
+<td><div>100</div></td>
+<td><div>69</div></td>
+</tr>
+<tr>
+<td><div>200</div></td>
+<td><div>110</div></td>
+</tr>
+<tr>
+<td><div>400</div></td>
+<td><div>161</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Với chỉ số gốc 100, hiệu dụng là 100 × ln(2), xấp xỉ 69.</p>
+ <p class="prose sm">Chỉ số tổng bằng chỉ số gốc cộng phần từ món kinh mạch và văn bản mệnh.</p>
+<h4>Căn cốt</h4>
+ <p class="prose sm">Căn cốt ảnh hưởng đến khí huyết tối đa và khả năng hồi máu từ đan, chiêu hồi.</p>
+<ul class="prose sm">
+<li>Khí huyết tối đa được nhân với 1 + 1% × h.</li>
+<li>Hồi máu được nhân với 1 + 0,5% × h.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng căn cốt là 100, khí huyết tối đa được nhân 1 + 100% = 2, tức ×2; hệ số hồi máu là 1 + 50% = 1,5.</p>
+<h4>Thần thức</h4>
+ <p class="prose sm">Thần thức ảnh hưởng đến khống chế, sức chứa thống ngự đệ, tầm nhìn bản đồ và khả năng nhìn thấu tu vi người khác.</p>
+<ul class="prose sm">
+<li>Khống chế được tính theo tỷ lệ (100 + h của mình) ÷ (100 + h của đối thủ).</li>
+<li>Tầm nhìn được nhân với 1,2 + thần thức ÷ 100.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng thần thức của mình là 100 và của đối thủ cũng là 100, tỷ lệ so sánh khống chế là 200 ÷ 200 = 1.</p>
+<h4>Ngộ tính</h4>
+ <p class="prose sm">Ngộ tính ảnh hưởng đến tốc độ tu luyện, thời gian lĩnh ngộ, thuần thục món kinh mạch và cơ hội ngộ đạo.</p>
+<ul class="prose sm">
+<li>Tốc độ tu luyện: 1 + 1% × h.</li>
+<li>Lĩnh ngộ nhanh: 1 + 2% × h.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng ngộ tính là 50, tốc độ tu luyện được nhân 1 + 50% = 1,5; tốc độ lĩnh ngộ được nhân 1 + 100% = 2.</p>
+<h4>Thân pháp</h4>
+ <p class="prose sm">Thân pháp cộng thẳng từng điểm vào tốc trong trận, không qua đường cong. Khi đi đường, thời gian di chuyển được chia cho 1 + 0,3% × h.</p>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng thân pháp là 100, thời gian đi được chia cho 1 + 30% = 1,3.</p>
+<h4>Khí vận</h4>
+ <p class="prose sm">Khí vận ảnh hưởng đến rơi đồ, hái thuốc, đào khoáng và khả năng xuất hiện món quý ở chợ.</p>
+<ul class="prose sm">
+<li>Thêm h ÷ 300 lượt rơi mỗi trận; phần lẻ được tính theo xác suất.</li>
+<li>Hái thuốc, đào khoáng: tăng phẩm theo h ÷ 400.</li>
+<li>Chợ: hệ số 1 + h ÷ 100.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng khí vận là 60, số lượt rơi được cộng 60 ÷ 300 = 0,2 lượt mỗi trận, tức phần 0,2 được tính theo xác suất.</p>
+<h4>Đạo tâm</h4>
+ <p class="prose sm">Đạo tâm giúp đột phá và làm chậm quá trình tích tâm ma.</p>
+<ul class="prose sm">
+<li>Tỷ lệ đột phá được cộng 0,15% × h.</li>
+<li>Tâm ma tích theo hệ số 1 ÷ (1 + h ÷ 200).</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng đạo tâm là 100, tỷ lệ đột phá được cộng 15%; tốc độ tích tâm ma nhân 1 ÷ (1 + 0,5) = 1 ÷ 1,5.</p>
+<h4>Tâm ma</h4>
+ <p class="prose sm">Tâm ma làm giảm tỷ lệ đột phá, khiến tu luyện và đột phá khó hơn. Tâm ma tích lũy từ việc ác, nghiệp và ma công. Không có món đồ nào cộng tâm ma.</p>
+<h4>Sự kiện kiểm tra chỉ số</h4>
+ <p class="prose sm">Tỷ lệ qua một sự kiện kiểm tra chỉ số được tính như sau:</p>
+<div class="note sm"><b>Tỷ lệ qua = 50% + 3% × (điểm của ngươi − độ khó)</b></div>
 
-  <h3>Kháng tâm ma</h3>
-  <p class="sm">Đủ tới <b>40%</b>, sau đó tiến dần tới <b>trần 80%</b>: ghi 60% → 55,7%; 80% → 65,3%; 120% → 74,6%.</p>
- </div>
- <div class="prose">
-  <h3>Tốc độ tu luyện</h3>
-  <ul class="sm">
-   <li><b>Phần từ công pháp</b> (tốc tu luyện cộng trên món kinh mạch): đủ tới <b>+60%</b>, vượt nén theo log, không có trần: ghi +100% → +95%; +150% → +127%; +200% → +153%.</li>
-   <li><b>Tổng hệ số tốc độ</b> (linh căn × ngộ tính × công pháp × thể chất × phẩm chất): đủ tới <b>×1,5</b>, phần vượt chỉ ăn <b>một nửa</b> (×2,5 → ×2,0). Túc tuệ, linh khí nơi tu, độ khó nhân sau, không dính trần này.</li>
-  </ul>
+ <p class="prose sm">Kết quả bị giới hạn trong khoảng 5% đến 95%.</p>
+ <p class="prose sm">Điểm kiểm tra gồm chỉ số tính thẳng (không qua đường cong), cộng phần theo cảnh giới và tiểu cảnh.</p>
+ <p class="prose sm">Ví dụ: Nếu điểm của ngươi cao hơn độ khó 5 điểm, tỷ lệ qua là 50% + 3% × 5 = 65%.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Hiệu dụng giúp giải thích vì sao chỉ số càng cao thì mức tăng thêm càng ít. Cần phân biệt chỉ số tính theo hiệu dụng với những trường hợp cộng thẳng, như thân pháp vào tốc trong trận và điểm kiểm tra sự kiện.</p>
+<h3 id="tran-chi-so">A6. Trần chỉ số: Dồn quá trần thì sao?</h3>
+ <p class="prose sm">Trong game có hai loại trần. <strong>Trần mềm</strong> nghĩa là vượt ngưỡng vẫn tăng nhưng hiệu quả giảm dần. <strong>Trần cứng</strong> nghĩa là không thể vượt qua giới hạn đó. Bảng giải thích chỉ số có thể hiển thị dòng “Gốc → thực” và các cảnh báo như “đã tràn quá sức chứa nhục thân”, “đã quá ngưỡng cương khí” hoặc “đã quá ngưỡng tâm cảnh”.</p>
+<h4>Khí huyết từ đồ và thể chất</h4>
+ <p class="prose sm">Khí huyết tối đa được tính theo:</p>
+<div class="note sm"><b>Khí huyết tối đa = gốc theo cảnh giới × (1 + 1% × h căn cốt) × (1 + phần % thực) × ý cảnh</b></div>
 
-  <h3>Chỉ số nhân vật</h3>
-  <p class="sm">Căn cốt, thần thức, ngộ tính, khí vận, đạo tâm không có trần cứng, nhưng đi qua đường cong hiệu dụng 100 × ln(1 + chỉ số ÷ 100) (xem bảng chỉ số ở trên): 100 điểm ≈ 69, 200 ≈ 110, 400 ≈ 161. Thân pháp cộng thẳng vào tốc trận, không qua đường cong.</p>
+ <p class="prose sm">Phần % khí huyết từ đồ và thể chất được tính đủ đến +200%. Nếu đang thông một tâm pháp Thể tu thì tính đủ đến +300%. Phần vượt ngưỡng được nén theo công thức:</p>
+<div class="note sm"><b>% thực = trần + 1,5 × ln(1 + phần vượt ÷ 1,5)</b></div>
 
-  <h3>Trần cứng</h3>
-  <table><tr><th>Cái gì</th><th class="n">Trần</th></tr>
-   <tr><td>Hộ thuẫn (khiên) đang có</td><td class="n">60% khí huyết tối đa</td></tr>
-   <tr><td>Tỉ lệ khống chế trúng</td><td class="n">85%</td></tr>
-   <tr><td>Phản phệ do điểm nghịch, mỗi lượt</td><td class="n">40%</td></tr>
-   <tr><td>Chiêu của món theo pháp lực nền (xem <a href="#tran-phap-luc">Trần pháp lực</a>)</td><td class="n">trần của phẩm</td></tr>
-   <tr><td>% pháp lực: tính đủ tới sức chứa = 50% × linh lực mỗi lượt ÷ linh lực chuẩn cảnh giới, phần vượt chỉ ăn 1/3</td><td class="n">trần mềm</td></tr>    <tr><td>Công pháp cộng tỉ lệ đột phá</td><td class="n">+12%</td></tr>
-   <tr><td>Kinh lộ (pháp khí)</td><td class="n">5 mắt (×1,5); Kiếm cốt 7 (×1,7)</td></tr>
-   <tr><td>Hàn khí giảm sát thương địch</td><td class="n">40%</td></tr>
-   <tr><td>Tỉ lệ thành khi luyện chế (đan, khí, phù…)</td><td class="n">95%</td></tr></table>
-  <div class="note sm"><b>Tóm lại:</b> khí huyết qua +200% (thể tu +300%), hộ thể qua 30% (thể tu 40%), kháng tâm ma qua 40%, tốc công pháp qua +60% là bắt đầu lỗ. Lúc đó đổi món sang chỉ số khác thường lợi hơn chồng thêm.</div>
- </div>
- </div>
+ <p class="prose sm">Bảng dưới cho biết hệ số khí huyết thực tế theo tổng phần trăm ghi trên đồ:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>% ghi trên đồ</th>
+<th>Thường</th>
+<th>Thể tu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>+200%</div></td>
+<td><div>×3,00</div></td>
+<td><div>×3,00</div></td>
+</tr>
+<tr>
+<td><div>+300%</div></td>
+<td><div>×3,77</div></td>
+<td><div>×4,00</div></td>
+</tr>
+<tr>
+<td><div>+400%</div></td>
+<td><div>×4,27</div></td>
+<td><div>×4,77</div></td>
+</tr>
+<tr>
+<td><div>+500%</div></td>
+<td><div>×4,65</div></td>
+<td><div>×5,27</div></td>
+</tr>
+<tr>
+<td><div>+600%</div></td>
+<td><div>×4,95</div></td>
+<td><div>×5,65</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Thể tu có +498% được 72,7 nghìn khí huyết. Tăng lên +568%, tức thêm 70%, nhưng khí huyết chỉ lên khoảng 76 nghìn, tăng khoảng 5%. Qua trần, mỗi 10% ghi trên đồ chỉ còn khoảng 3–4% thực.</p>
+ <p class="prose sm">Khi khí huyết đã vượt ngưỡng, các hướng tăng khác được nêu trong dữ liệu là nâng căn cốt (nhân riêng), lên cảnh giới hoặc tiểu cảnh, tăng ý cảnh, hoặc dồn sang hộ thể, hộ thuẫn và hồi máu.</p>
+<h4>Hộ thể</h4>
+ <p class="prose sm">Hộ thể là khả năng giảm sát thương nhận vào. Phần được tính đủ đến 30%, hoặc 40% đối với Thể tu. Sau đó, hiệu quả tiến dần tới trần 60% nhưng không bao giờ chạm tới.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Hộ thể ghi</th>
+<th>Thường: thực</th>
+<th>Thể tu: thực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>50%</div></td>
+<td><div>44,6%</div></td>
+<td><div>47,9%</div></td>
+</tr>
+<tr>
+<td><div>70%</div></td>
+<td><div>52,1%</div></td>
+<td><div>55,5%</div></td>
+</tr>
+<tr>
+<td><div>100%</div></td>
+<td><div>57,1%</div></td>
+<td><div>59,0%</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Nếu thể chất có đặc tính nâng ngưỡng hoặc trần thì phần đó được cộng thêm.</p>
+ <p class="prose sm">Ví dụ: Hộ thể ghi 100% nhưng giá trị thực của nhân vật thường là 57,1%, không phải 100%.</p>
+<h4>Kháng tâm ma</h4>
+ <p class="prose sm">Kháng tâm ma được tính đủ đến 40%, sau đó tiến dần tới trần 80%.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Kháng tâm ma ghi</th>
+<th>Kháng tâm ma thực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>60%</div></td>
+<td><div>55,7%</div></td>
+</tr>
+<tr>
+<td><div>80%</div></td>
+<td><div>65,3%</div></td>
+</tr>
+<tr>
+<td><div>120%</div></td>
+<td><div>74,6%</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Ghi 120% kháng tâm ma thì giá trị thực là 74,6%, vẫn chưa chạm trần 80%.</p>
+<h4>Tốc độ tu luyện từ công pháp</h4>
+ <p class="prose sm">Tốc độ tu luyện từ công pháp được tính đủ đến +60%. Phần vượt tiếp tục có tác dụng nhưng bị nén, không có trần.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tốc độ ghi</th>
+<th>Tốc độ thực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>+100%</div></td>
+<td><div>+95%</div></td>
+</tr>
+<tr>
+<td><div>+150%</div></td>
+<td><div>+127%</div></td>
+</tr>
+<tr>
+<td><div>+200%</div></td>
+<td><div>+153%</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Tổng hệ số tốc độ tu luyện gồm linh căn, ngộ tính, công pháp, thể chất và phẩm chất. Phần tổng hệ số đến ×1,5 được tính đủ; phần vượt chỉ nhận một nửa. Ví dụ, hệ số ×2,5 được tính thành ×2,0.</p>
+<h4>Các trần cứng</h4>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Chỉ số hoặc hiệu ứng</th>
+<th>Giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Hộ thuẫn đang có</div></td>
+<td><div>60% khí huyết tối đa</div></td>
+</tr>
+<tr>
+<td><div>Tỷ lệ khống chế trúng</div></td>
+<td><div>85%</div></td>
+</tr>
+<tr>
+<td><div>Công pháp cộng tỷ lệ đột phá</div></td>
+<td><div>+12%</div></td>
+</tr>
+<tr>
+<td><div>Kinh lộ thông thường</div></td>
+<td><div>5 mắt, ×1,5</div></td>
+</tr>
+<tr>
+<td><div>Kinh lộ của Kiếm cốt</div></td>
+<td><div>7 mắt, ×1,7</div></td>
+</tr>
+<tr>
+<td><div>Hàn khí giảm sát thương địch</div></td>
+<td><div>Tối đa 40%</div></td>
+</tr>
+<tr>
+<td><div>Tỷ lệ thành khi luyện chế</div></td>
+<td><div>95%</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm"><strong>Tóm lại:</strong> Các ngưỡng bắt đầu bị nén là khí huyết qua +200% (Thể tu +300%), hộ thể qua 30% (Thể tu 40%), kháng tâm ma qua 40% và tốc độ tu luyện từ công pháp qua +60%. Khi đã vượt các ngưỡng này, phần tăng thêm kém hiệu quả hơn. Trần cứng thì không thể vượt.</p>
+<h3 id="tran-phap-luc">A7. Pháp lực: Sát thương nền và ba lớp giới hạn</h3>
+ <p class="prose sm">Nói đơn giản, pháp lực là nền tảng tạo ra sức mạnh của chiêu. Một chiêu mạnh không chỉ cần uy chiêu cao mà còn phụ thuộc pháp lực nền, % pháp lực, sức chứa đan điền, phẩm của món và các hệ số nhân bên ngoài.</p>
+<div class="note sm"><b>Uy chiêu ra trận = uy chiêu × hệ số món × pháp lực nền × (1 + % pháp lực thực) × các hệ số nhân ngoài</b></div>
 
+ <p class="prose sm">Trong đó:</p>
+<ul class="prose sm">
+<li>Pháp lực nền bị chặn bởi trần phẩm của món.</li>
+<li>Phần % pháp lực bị chặn mềm bởi sức chứa đan điền.</li>
+<li>Các hệ số nhân ngoài gồm dị hỏa, ý cảnh, Vô sắc, thể chất và những yếu tố khác.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Một chiêu có uy chiêu 1,1, hệ số món ×1,2, pháp lực nền 38,8 (Trúc Cơ sơ kỳ) và % pháp lực thực 50%, chưa tính hệ số nhân ngoài. Uy chiêu ra trận là 1,1 × 1,2 × 38,8 × 1,5 ≈ 76,8.</p>
+<h4>Pháp lực nền theo cảnh giới</h4>
+ <p class="prose sm">Pháp lực nền sơ kỳ, nền đại viên mãn, linh lực chuẩn và % pháp lực tối đa của một món thay đổi theo cảnh giới:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Cảnh giới</th>
+<th>Nền sơ kỳ</th>
+<th>Nền đại viên mãn</th>
+<th>Linh lực chuẩn</th>
+<th>% pháp lực tối đa 1 món</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Phàm Nhân</div></td>
+<td><div>4</div></td>
+<td><div>4</div></td>
+<td><div>1,4</div></td>
+<td><div>3%</div></td>
+</tr>
+<tr>
+<td><div>Luyện Khí</div></td>
+<td><div>15</div></td>
+<td><div>22,8</div></td>
+<td><div>5,6</div></td>
+<td><div>4%</div></td>
+</tr>
+<tr>
+<td><div>Trúc Cơ</div></td>
+<td><div>38,8</div></td>
+<td><div>59</div></td>
+<td><div>12,6</div></td>
+<td><div>6%</div></td>
+</tr>
+<tr>
+<td><div>Kết Đan</div></td>
+<td><div>100,3</div></td>
+<td><div>152,5</div></td>
+<td><div>24</div></td>
+<td><div>8%</div></td>
+</tr>
+<tr>
+<td><div>Nguyên Anh</div></td>
+<td><div>259,2</div></td>
+<td><div>394,3</div></td>
+<td><div>42</div></td>
+<td><div>11%</div></td>
+</tr>
+<tr>
+<td><div>Hóa Thần</div></td>
+<td><div>670,3</div></td>
+<td><div>1.019,4</div></td>
+<td><div>70</div></td>
+<td><div>14%</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Pháp lực nền sơ kỳ ngang sát thương chuẩn của kẻ địch cùng cảnh giới. Mỗi tiểu cảnh tăng ×1,15; mỗi đại cảnh tăng khoảng ×2,59. Pháp lực nền chỉ tăng khi lên cảnh giới hoặc tiểu cảnh.</p>
+ <p class="prose sm">Ví dụ: Ở Trúc Cơ, pháp lực nền sơ kỳ là 38,8. Lên đại viên mãn, nền là 59 theo bảng.</p>
+<h4>Lớp giới hạn thứ nhất: Pháp lực nền</h4>
+ <p class="prose sm">Pháp lực nền phụ thuộc cảnh giới và tiểu cảnh. Nó không tăng chỉ bằng cách cộng thêm chỉ số từ trang bị; chỉ tăng khi lên cảnh giới hoặc tiểu cảnh.</p>
+<h4>Lớp giới hạn thứ hai: Sức chứa đan điền</h4>
+ <p class="prose sm">Sức chứa đan điền là trần mềm của % pháp lực.</p>
+<div class="note sm"><b>Sức chứa = 50% × linh lực mỗi lượt ÷ linh lực chuẩn của cảnh giới</b></div>
 
- <h3 id="tran-phap-luc">Trần pháp lực: giới hạn nằm ở đâu</h3>
- <p class="sm">Theo mã game 13/12 (0.3.3). "Pháp lực" trong game gồm ba lớp, mỗi lớp có giới hạn riêng. Trong game, rê chuột vào Pháp lực ở bảng nhân vật sẽ thấy "Đồ trên lưới ×…" và dòng "Pháp lực đã vượt sức chứa đan điền" khi đã qua trần mềm.</p>
- <div class="eq">Uy chiêu ra trận = uy chiêu × hệ số món × <span>pháp lực nền</span> (bị chặn ở trần phẩm của món) × (1 + <span>pháp lực % thực</span>, bị chặn mềm ở sức chứa đan điền) × các hệ số nhân ngoài (Dị hỏa, ý cảnh, Vô sắc, thể chất…)</div>
- <div class="scroll"><table>
-  <thead><tr><th>Cảnh giới</th><th class="n">Pháp lực nền Sơ kỳ</th><th class="n">Nền Đại viên mãn</th><th class="n">Linh lực gốc</th><th class="n">Linh lực chuẩn (chứa 50%)</th><th class="n">Linh lực để chứa 100%</th><th class="n">% pháp lực tối đa 1 món</th></tr></thead>
-<tr><td>Phàm Nhân</td><td class="n">4</td><td class="n">4</td><td class="n">1</td><td class="n">1,4</td><td class="n">2,8</td><td class="n">3%</td></tr>
-<tr><td>Luyện Khí</td><td class="n">15</td><td class="n">22,8</td><td class="n">2</td><td class="n">5,6</td><td class="n">11,2</td><td class="n">4%</td></tr>
-<tr><td>Trúc Cơ</td><td class="n">38,8</td><td class="n">59</td><td class="n">3</td><td class="n">12,6</td><td class="n">25,2</td><td class="n">6%</td></tr>
-<tr><td>Kết Đan</td><td class="n">100,3</td><td class="n">152,5</td><td class="n">6</td><td class="n">24</td><td class="n">48</td><td class="n">8%</td></tr>
-<tr><td>Nguyên Anh</td><td class="n">259,2</td><td class="n">394,3</td><td class="n">10</td><td class="n">42</td><td class="n">84</td><td class="n">11%</td></tr>
-<tr><td>Hóa Thần</td><td class="n">670,3</td><td class="n">1.019,4</td><td class="n">16</td><td class="n">70</td><td class="n">140</td><td class="n">14%</td></tr>
- </table></div>
- <div class="cols" style="margin-top:8px">
- <div class="prose">
-  <h3>1. Pháp lực nền (theo cảnh giới)</h3>
-  <p class="sm">Sát thương nền của ngươi. Sơ kỳ ngang sát thương chuẩn của kẻ địch cùng cảnh giới, mỗi tiểu cảnh giới ×1,15, mỗi đại cảnh giới khoảng ×2,59. Chỉ tăng khi lên cảnh giới hoặc tiểu cảnh giới. Cao nhất game gốc: Hóa Thần Đại viên mãn 1.019,4.</p>
-  <h3>2. Sức chứa đan điền (trần mềm của % pháp lực)</h3>
-  <p class="sm">% pháp lực ghi trên tâm pháp, bảo vật chính đạo và bộ món được cộng lại, rồi so với <b>sức chứa = 50% × linh lực mỗi lượt ÷ linh lực chuẩn của cảnh giới</b>. Trong sức chứa tính đủ, phần vượt chỉ ăn <b>1/3</b>. Không có trần cứng: chồng bao nhiêu cũng còn tăng, chỉ là chậm.</p>
-  <p class="sm">Linh lực bằng chuẩn thì chứa 50%; gấp đôi chuẩn chứa 100%; gấp ba chứa 150%. Lên đại cảnh giới, chuẩn tăng mạnh (Kết Đan 24 → Nguyên Anh 42), nên cùng một lượng linh lực sẽ chứa được ít hơn. Kẻ địch cũng tính sức chứa theo đúng công thức này.</p>
-  <div class="scroll"><table><tr><th class="n">Ghi (tổng)</th><th class="n">Chứa 25%</th><th class="n">Chứa 50%</th><th class="n">Chứa 75%</th><th class="n">Chứa 100%</th></tr>
-<tr><td class="n">50%</td><td class="n">33,3%</td><td class="n">50%</td><td class="n">50%</td><td class="n">50%</td></tr>
-<tr><td class="n">80%</td><td class="n">43,3%</td><td class="n">60%</td><td class="n">76,7%</td><td class="n">80%</td></tr>
-<tr><td class="n">100%</td><td class="n">50%</td><td class="n">66,7%</td><td class="n">83,3%</td><td class="n">100%</td></tr>
-<tr><td class="n">150%</td><td class="n">66,7%</td><td class="n">83,3%</td><td class="n">100%</td><td class="n">116,7%</td></tr>
-<tr><td class="n">200%</td><td class="n">83,3%</td><td class="n">100%</td><td class="n">116,7%</td><td class="n">133,3%</td></tr>
-  </table></div>
-  <p class="sm mu">Ví dụ Nguyên Anh, linh lực 60/lượt: sức chứa = 0,5 × 60 ÷ 42 = 71,4%. Ghi 100% thì thực = 71,4% + 28,6% ÷ 3 = 81%.</p>
- </div>
- <div class="prose">
-  <h3>3. Trần phẩm của chiêu (trần cứng)</h3>
-  <p class="sm">Chiêu của mỗi món chỉ theo pháp lực nền tới trần của phẩm món. Người vượt mức ấy thì chiêu của món "đứng yên", không mạnh thêm khi lên tiểu cảnh hay đại cảnh. Trần này so với pháp lực nền, nên % pháp lực vẫn nhân đủ lên trên. Cột cuối là chiêu còn bao nhiêu % so với món đúng cảnh, đo ở Đại viên mãn (ĐVM).</p>
-  <div class="scroll"><table><tr><th>Phẩm món</th><th class="n">Trần pháp lực nền</th><th>Bằng</th><th>Ở cảnh cao hơn còn</th></tr>
-<tr><td>Phàm phẩm, Hoàng phẩm</td><td class="n">15</td><td>Sơ kỳ Luyện Khí</td><td class="sm">Luyện Khí ĐVM 66% · Trúc Cơ ĐVM 25% · Kết Đan ĐVM 10% · Nguyên Anh ĐVM 4% · Hóa Thần ĐVM 1%</td></tr>
-<tr><td>Huyền phẩm</td><td class="n">38,8</td><td>Sơ kỳ Trúc Cơ</td><td class="sm">Trúc Cơ ĐVM 66% · Kết Đan ĐVM 25% · Nguyên Anh ĐVM 10% · Hóa Thần ĐVM 4%</td></tr>
-<tr><td>Địa phẩm</td><td class="n">100,3</td><td>Sơ kỳ Kết Đan</td><td class="sm">Kết Đan ĐVM 66% · Nguyên Anh ĐVM 25% · Hóa Thần ĐVM 10%</td></tr>
-<tr><td>Thiên phẩm</td><td class="n">259,2</td><td>Sơ kỳ Nguyên Anh</td><td class="sm">Nguyên Anh ĐVM 66% · Hóa Thần ĐVM 25%</td></tr>
-<tr><td>Tiên phẩm</td><td class="n">670,3</td><td>Sơ kỳ Hóa Thần</td><td class="sm">Hóa Thần ĐVM 66%</td></tr>
-<tr><td>Thần phẩm, Nghịch Thiên</td><td class="n">không trần</td><td>—</td><td class="sm">Chiêu theo pháp lực tới hết. Nghịch Thiên có hệ số riêng theo cảnh giới (×0,6 / ×0,85 / ×1,15).</td></tr>
-  </table></div>
-  <p class="sm">Hiệu ứng kèm chiêu (bỏng, độc, hàn…) của món cũng nhạt dần: cao hơn cảnh của phẩm 3 đại cảnh thì tỉ lệ ×0,5, từ 4 đại cảnh thì mất. Phàm phẩm còn bị ×0,6 hệ số món.</p>
- </div>
- </div>
- <div class="cols">
- <div class="prose">
-  <h3>Cái gì nâng sức chứa (linh lực mỗi lượt tính trên kinh mạch)</h3>
-  <ul class="sm">
-   <li><b>Công pháp, pháp khí có linh lực:</b> linh lực ghi × hệ số món (màu ô ×0,85–1,3, huyệt ×2, sinh khắc, kinh lộ, thuần thục ×0,5–1,1, phẩm theo cảnh giới). Món Vô sắc ×0,85. Món tắc mạch không cho gì. Đây là nguồn chính.</li>
-   <li><b>Linh lực gốc theo cảnh giới:</b> 1 / 2 / 3 / 6 / 10 / 16.</li>
-   <li><b>Bản mệnh:</b> linh lực của món bản mệnh, và văn <b>Tụ Linh</b>: linh lực +4% / 8% / 12% / 15% / 18% theo bậc văn.</li>
-   <li><b>Linh căn, thể chất:</b> không cộng thẳng linh lực, nhưng quyết định màu ô (×1,3 khi ô cùng hệ món) và vị trí huyệt.</li>
-  </ul>
-  <h3>Cái gì KHÔNG nâng sức chứa</h3>
-  <ul class="sm">
-   <li>Hồi linh lực trong trận (đan, nét hồi linh).</li>
-  </ul>
- </div>
- <div class="prose">
-  <h3>Cái gì nâng % pháp lực (chịu sức chứa)</h3>
-  <ul class="sm">
-   <li><b>Tâm pháp</b> (công pháp không chiêu) và <b>bảo vật chính đạo</b> có dòng Pháp lực: 3% / 4% / 6% / 8% / 11% / 14% theo cảnh giới món, × hệ số món (huyệt ×2 là gấp đôi).</li>
-   <li><b>Bộ món:</b> game gốc chưa có bộ nào cho pháp lực.</li>
-  </ul>
-  <h3>Nhân ngoài sức chứa (không bị chặn)</h3>
-  <ul class="sm">
-   <li>Dị hỏa đã luyện hóa (chiêu cùng hệ lửa), ý cảnh +5% mỗi bậc, Vô sắc ×1,28, kiếm thế, khắc hệ.</li>
-   <li>Trừ: tu vi mượn (hợp hoan) không thông món hợp hoan, pháp lực tối đa −15%.</li>
-  </ul>
-  <div class="note sm"><b>Tóm lại:</b> trần mềm của % pháp lực = 50% × linh lực ÷ chuẩn cảnh giới, muốn vượt thì tăng linh lực trên kinh mạch (đặt công pháp linh lực lên huyệt, đúng màu ô) chứ không chồng thêm % pháp lực. Trần cứng duy nhất là trần phẩm của chiêu: lên cảnh thì thay món phẩm cao hơn. Game không có trần cứng cho tổng % pháp lực.</div>
- </div>
- </div>
- <h3 id="suc-manh-033">Phần mới ở 0.3.3</h3>
- <div class="cols">
- <div class="prose sm">
-  <p><b>Pháp lực</b> (dòng bị động mới trên tâm pháp và bảo vật chính đạo) nhân thẳng vào uy chiêu, thuẫn, hồi: × (1 + pháp lực thực).</p>
-  <p>Pháp lực có <b>sức chứa</b> = 50% × linh lực mỗi lượt ÷ hệ số cảnh giới (Phàm Nhân 1,4 · Luyện Khí 5,6 · Trúc Cơ 12,6 · Kết Đan 24 · Nguyên Anh 42 · Hóa Thần 70). Trong sức chứa thì tính đủ; phần vượt chỉ ăn <b>1/3</b>. Bảng đủ theo cảnh giới ở mục <a href="#tran-phap-luc">Trần pháp lực</a>.</p>
-  <p class="mu">Ví dụ Kết Đan, linh lực mỗi lượt 24: sức chứa 50%. Pháp lực ghi 80% thì thực = 50% + 30% ÷ 3 = 60%.</p>
-  <p><b>Tu vi mượn</b> (hợp hoan) không thông món hợp hoan: pháp lực × (1 − 15% × tỉ lệ tu vi mượn ÷ 50%, tối đa −15%).</p>
- </div>
- <div class="prose sm">
-  <ul>
-   <li><b>Vô sắc:</b> chiêu Vô sắc uy ×1,28 (trừ món thể, ma, dị bảo).</li>
-   <li><b>Hiệu ứng kèm chiêu:</b> chiêu công / khống chế có hiệu ứng bị trừ uy để "trả" cho hiệu ứng; 0.3.3 trả lại 50% phần bị trừ.</li>
-   <li><b>Vũ khí</b> (nét của món có chiêu): Kiếm thế (đủ 4 thế tự xả, uy 0,2 + 0,1 mỗi món kiếm trên lưới, tối đa 0,7); Bá (uy theo máu đã mất, tối đa +30% khi còn 30% máu); Chấn (phá thuẫn ×1,5, trúng kẻ đang Phá giáp 10% làm mất lượt); Tẩm (tỉ lệ hiệu ứng hại ×1,3). Nhánh ý cảnh binh khí đổi các số này.</li>
-   <li><b>Dị hỏa</b> đã luyện hóa: chiêu cùng hệ lửa × (1 + uy lửa), xem mục <a href="#di-hoa">Dị hỏa</a>.</li>
-   <li><b>Ý cảnh:</b> hệ ý mỗi bậc +5% uy chiêu hệ đó, xem mục <a href="#y-canh">Ý cảnh</a>.</li>
-   <li><b>Khắc hệ:</b> người chơi nhiều linh căn chịu khắc theo mọi hệ của linh căn.</li>
-   <li><b>Khống chế:</b> lên boss ×0,7 (trước ×0,5); đánh kẻ cao cảnh giới hơn chỉ trừ tỉ lệ trói một lần.</li>
-  </ul>
- </div>
- </div></div></section>
+ <p class="prose sm">Phần % pháp lực nằm trong sức chứa được tính đủ. Phần vượt chỉ được tính 1/3.</p>
+<ul class="prose sm">
+<li>Linh lực bằng mức chuẩn: sức chứa 50%.</li>
+<li>Linh lực gấp đôi mức chuẩn: sức chứa 100%.</li>
+<li>Linh lực gấp ba mức chuẩn: sức chứa 150%.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nhân vật Nguyên Anh có 60 linh lực mỗi lượt, linh lực chuẩn là 42. Sức chứa là 0,5 × 60 ÷ 42 = 71,4%. Nếu ghi 100% pháp lực, phần thực là 71,4% + (100% − 71,4%) ÷ 3 = 81%. Kẻ địch cũng được tính theo quy tắc này.</p>
+ <p class="prose sm"><strong>Tăng sức chứa bằng cách tăng linh lực mỗi lượt:</strong></p>
+<ul class="prose sm">
+<li>Công pháp và pháp khí có linh lực, nhân với hệ số món. Món Vô sắc nhân ×0,85; món tắc mạch không cung cấp linh lực. Đây là nguồn chính.</li>
+<li>Linh lực gốc theo cảnh giới lần lượt là 1 / 2 / 3 / 6 / 10 / 16.</li>
+<li>Linh lực của món bản mệnh, và văn Tụ Linh trên bản mệnh: linh lực +4% / 8% / 12% / 15% / 18% theo bậc văn.</li>
+<li>Hồi linh lực trong trận <strong>không</strong> làm tăng sức chứa.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Ở Nguyên Anh, linh lực gốc theo cảnh giới là 10 mỗi lượt. Việc hồi thêm linh lực trong trận không làm thay đổi sức chứa đan điền.</p>
+<h4>Lớp giới hạn thứ ba: Trần phẩm của chiêu</h4>
+ <p class="prose sm">Mỗi món chỉ được tính pháp lực nền đến mức trần tương ứng với phẩm của món.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phẩm món</th>
+<th>Pháp lực nền tối đa được tính</th>
+<th>Tương ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Phàm, Hoàng</div></td>
+<td><div>15</div></td>
+<td><div>Luyện Khí sơ kỳ</div></td>
+</tr>
+<tr>
+<td><div>Huyền</div></td>
+<td><div>38,8</div></td>
+<td><div>Trúc Cơ sơ kỳ</div></td>
+</tr>
+<tr>
+<td><div>Địa</div></td>
+<td><div>100,3</div></td>
+<td><div>Kết Đan sơ kỳ</div></td>
+</tr>
+<tr>
+<td><div>Thiên</div></td>
+<td><div>259,2</div></td>
+<td><div>Nguyên Anh sơ kỳ</div></td>
+</tr>
+<tr>
+<td><div>Tiên</div></td>
+<td><div>670,3</div></td>
+<td><div>Hóa Thần sơ kỳ</div></td>
+</tr>
+<tr>
+<td><div>Thần phẩm, Nghịch Thiên</div></td>
+<td><div>Không trần</div></td>
+<td><div>Không giới hạn theo bảng này</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Món Huyền phẩm ở Kết Đan đại viên mãn chỉ còn 25% sức so với món đúng cảnh. Hiệu ứng đi kèm chiêu của món cũng nhạt dần: khi cao hơn cảnh giới của phẩm 3 đại cảnh, hiệu ứng còn ×0,5; từ 4 đại cảnh thì mất.</p>
+<h4>Nâng % pháp lực</h4>
+ <p class="prose sm">Có thể tăng % pháp lực bằng:</p>
+<ul class="prose sm">
+<li>Tâm pháp (công pháp không chiêu).</li>
+<li>Bảo vật chính đạo có dòng Pháp lực.</li>
+</ul>
+ <p class="prose sm">Mức % pháp lực tối đa mỗi món theo cảnh giới của món là 3% / 4% / 6% / 8% / 11% / 14%, nhân với hệ số món.</p>
+<h4 id="suc-manh-033">Các hệ số nhân ngoài không bị chặn</h4>
+ <p class="prose sm">Các hệ số sau không bị chặn bởi ba lớp giới hạn trên:</p>
+<ul class="prose sm">
+<li>Dị hỏa đã luyện hóa: áp dụng cho chiêu cùng hệ lửa (xem <a href="#di-hoa">Dị hỏa</a>).</li>
+<li>Ý cảnh: +5% mỗi bậc (xem <a href="#y-canh">Ý cảnh</a>).</li>
+<li>Vô sắc: ×1,28, trừ món thể, ma và dị bảo.</li>
+<li>Kiếm thế.</li>
+<li>Khắc hệ.</li>
+</ul>
+ <p class="prose sm">Một trường hợp bị trừ là tu vi mượn (hợp hoan) khi không thông món hợp hoan: pháp lực tối đa −15%.</p>
+<h4>Các đặc tính vũ khí</h4>
+<ul class="prose sm">
+<li><strong>Kiếm thế:</strong> Đủ 4 thế thì tự xả. Uy bằng 0,2 + 0,1 cho mỗi món kiếm trên lưới, tối đa 0,7.</li>
+<li><strong>Bá:</strong> Uy tăng theo lượng máu đã mất, tối đa +30% khi còn 30% máu.</li>
+<li><strong>Chấn:</strong> Phá thuẫn ×1,5. Khi đánh trúng kẻ đang Phá giáp, có 10% làm mục tiêu mất lượt.</li>
+<li><strong>Tẩm:</strong> Tỷ lệ gây hiệu ứng có hại ×1,3.</li>
+</ul>
+ <p class="prose sm">Chiêu công hoặc chiêu khống chế có hiệu ứng sẽ bị trừ uy để đổi lấy hiệu ứng. Ở bản 0.3.3, game trả lại 50% phần uy đã bị trừ.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Pháp lực chịu ba lớp giới hạn: pháp lực nền theo cảnh giới, sức chứa đan điền đối với % pháp lực và trần phẩm của chiêu. Khi đánh giá một chiêu, cần xét cả ba lớp cùng các hệ số nhân ngoài, không chỉ nhìn uy chiêu ban đầu.</p>
+ <h3 id="suc-manh-tran" style="margin-top:1.6em;color:var(--seal)">B. Vào trận: Sức mạnh biến thành sát thương thế nào?</h3>
+<h3>B1. Ai ra tay trước, trận dài bao lâu?</h3>
+ <p class="prose sm">Mỗi trận được chia thành các hiệp. Trong một hiệp, một phe hành động hết lượt rồi mới đến phe còn lại. Thứ tự đi trước được xác định khi vào trận và giữ nguyên trong suốt trận.</p>
+<h4>Cách xác định phe đi trước</h4>
+ <p class="prose sm">Thứ tự ưu tiên được xác định như sau:</p>
+<ol class="prose sm">
+<li>Nếu sự kiện cho người chơi “ưu thế”, áp dụng ưu thế đó.</li>
+<li>Nếu chỉ một phe có chiêu tiên thủ (chiêu được ra trước), phe đó đi trước.</li>
+<li>Nếu không có hai trường hợp trên, so tốc. Nếu tốc của người chơi lớn hơn hoặc bằng tốc cao nhất bên địch, phe người chơi đi trước.</li>
+</ol>
+ <p class="prose sm">Thân pháp được cộng thẳng vào tốc.</p>
+ <p class="prose sm">Ví dụ: Nếu không có ưu thế và chỉ một phe có tiên thủ thì phe có tiên thủ đi trước, không cần xét so tốc. Nếu không có tiên thủ riêng, người chơi đi trước khi tốc của mình ít nhất bằng tốc cao nhất bên địch.</p>
+<h4>Thời lượng trận</h4>
+<ul class="prose sm">
+<li>Trận thường tối đa 30 hiệp.</li>
+<li>Hết 30 hiệp mà chưa phân thắng bại: nếu người chơi còn khỏe hơn thì địch có thể bỏ chạy; nếu không thì kết quả là “bất phân thắng bại” hoặc người chơi đuối sức rút lui.</li>
+<li>Trận bị vây, như giữ thành hoặc vây công, tối đa 100 hiệp. Hết hiệp là thua.</li>
+</ul>
+<h4>Khi không đủ linh lực</h4>
+ <p class="prose sm">Nếu không đủ linh lực để dùng bất kỳ chiêu nào, nhân vật đánh <strong>Quyền cước</strong>.</p>
+<ul class="prose sm">
+<li>Uy Quyền cước = 0,4 × sức thân.</li>
+<li>Nếu không có sức thân thì lấy pháp lực nền.</li>
+<li>Không tốn linh lực.</li>
+<li>Không cần chờ hồi chiêu.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu sức thân là 100, uy Quyền cước là 0,4 × 100 = 40.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Phe đi trước được xác định ngay khi vào trận và không đổi trong suốt trận. Trận thường kéo dài tối đa 30 hiệp, trận bị vây tối đa 100 hiệp. Khi hết linh lực, nhân vật vẫn có thể đánh Quyền cước.</p>
+<h3>B2. Một đòn đánh tính thế nào?</h3>
+ <p class="prose sm">Một đòn đánh không lấy trực tiếp uy chiêu làm sát thương cuối cùng. Sát thương còn bị ảnh hưởng bởi hệ, uy áp, hàn khí, phá giáp, hộ thể, đặc tính và bộc phát.</p>
+<div class="note sm"><b>Sát thương = uy đòn đánh × hệ × uy áp × hàn khí × phá giáp × (1 − hộ thể mục tiêu) × đặc tính × bộc phát</b></div>
+
+ <p class="prose sm">Kết quả được làm tròn và ít nhất là 1.</p>
+ <p class="prose sm">Ví dụ: Một đòn có uy 100, hệ ×1,3, uy áp ×1, hộ thể mục tiêu 20%, các hệ số còn lại đều ×1. Sát thương là 100 × 1,3 × 1 × (1 − 0,2) = 104.</p>
+<h4>Uy đòn đánh</h4>
+ <p class="prose sm">Uy đòn đánh là uy chiêu ra trận ở A7, đã bao gồm hệ số món, pháp lực, dị hỏa, ý cảnh, Vô sắc và các yếu tố liên quan. Sau đó còn nhân hệ số phạm vi chiêu ở B4.</p>
+<h4>Hệ</h4>
+ <p class="prose sm">Hệ của chiêu so với hệ của mục tiêu tạo ra hệ số khắc hoặc bị khắc. Xem B3.</p>
+<h4>Uy áp</h4>
+ <p class="prose sm">Uy áp phụ thuộc chênh lệch cảnh giới và tiểu cảnh giữa hai bên. Xem B5.</p>
+<h4>Hàn khí</h4>
+ <p class="prose sm">Nếu người <strong>đang đánh</strong> bị dính hàn khí, sát thương của người đó bị nhân với:</p>
+<div class="note sm"><b>1 − tổng hàn khí</b></div>
+
+ <p class="prose sm">Hàn khí có thể giảm sát thương tối đa 40%.</p>
+ <p class="prose sm">Ví dụ: Người đánh có tổng hàn khí 20% thì sát thương bị nhân ×0,8.</p>
+<h4>Phá giáp</h4>
+ <p class="prose sm">Nếu mục tiêu đang bị phá giáp, sát thương nhận vào được nhân với 1 + tổng phá giáp. Đồng thời, hộ thể của mục tiêu bị giảm 25% cho mỗi tầng phá giáp.</p>
+ <p class="prose sm">Ví dụ: Mục tiêu có 2 tầng phá giáp thì hộ thể bị giảm 50% theo quy tắc 25% mỗi tầng.</p>
+<h4>Hộ thể</h4>
+ <p class="prose sm">Sát thương được nhân với 1 − hộ thể thực của mục tiêu. Hiệu ứng Nhẫn (gồng) cộng thêm hộ thể, nhưng tổng hộ thể không vượt quá 70%.</p>
+ <p class="prose sm">Ví dụ: Mục tiêu có hộ thể thực 30% thì sát thương còn ×0,7 trước khi tính các yếu tố khác.</p>
+<h4>Đặc tính</h4>
+ <p class="prose sm">Đặc tính của cả người đánh và mục tiêu có thể nhân thêm sát thương. Ví dụ gồm giáp dày, nguyên tố, kiếm ý và bầy đàn.</p>
+<h4>Bộc phát</h4>
+ <p class="prose sm">Khi đang trong trạng thái bộc phát, sát thương được nhân thêm:</p>
+<ul class="prose sm">
+<li>Bộc phát thường: ×2.</li>
+<li>Bộc phát do dùng đan hoặc món: theo hệ số của món, mặc định ×1,5.</li>
+<li>Kẻ địch có bộc phát riêng của chúng.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Đòn đánh có sát thương trước bộc phát là 100. Nếu bộc phát thường, sát thương thành 100 × 2 = 200.</p>
+<h4>Đọc nhật ký trận</h4>
+ <p class="prose sm">Sau mỗi đòn, nhật ký trận ghi lại phép tính, thường có dạng “(số = uy · sinh khắc ×… · uy áp ×… · hộ thể ×…)”. Khi thấy một đòn yếu bất thường, có thể đọc dòng này để biết hệ số nào đã làm giảm sát thương.</p>
+<h4>Sát thương trừ vào lớp nào trước?</h4>
+ <p class="prose sm">Sau khi tính xong sát thương:</p>
+<ol class="prose sm">
+<li>Trừ hộ thuẫn trước.</li>
+<li>Sau đó trừ thuẫn đan hoặc phù.</li>
+<li>Cuối cùng mới trừ vào khí huyết.</li>
+</ol>
+ <p class="prose sm">Hộ thuẫn và thuẫn đan/phù cộng lại tối đa 60% khí huyết tối đa.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Sát thương cuối cùng là kết quả của nhiều hệ số nhân liên tiếp. Khi đòn đánh yếu, hãy xem nhật ký trận để kiểm tra hệ, uy áp, hàn khí, phá giáp, hộ thể, đặc tính và bộc phát. Sát thương sẽ trừ vào lớp chắn trước khi vào khí huyết.</p>
+<h3>B3. Hệ: Sinh khắc trong trận</h3>
+ <p class="prose sm">Hệ của chiêu được so với từng hệ của mục tiêu. Chiêu khắc hệ nào thì gây sát thương cao hơn; nếu bị khắc thì sát thương giảm. Khi mục tiêu có nhiều hệ, các hệ số được nhân dồn nhưng có giới hạn.</p>
+<ul class="prose sm">
+<li>Chiêu khắc một hệ của mục tiêu: ×1,3.</li>
+<li>Chiêu bị một hệ của mục tiêu khắc: ×0,7.</li>
+<li>Nhân dồn qua mọi hệ của mục tiêu, sau đó giới hạn trong khoảng ×0,5 đến ×1,5.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu chiêu khắc một hệ của mục tiêu, hệ số là ×1,3. Nếu đồng thời bị một hệ khác khắc, tích hai hệ số là 1,3 × 0,7 = 0,91, trước khi xét giới hạn.</p>
+<h4>Trường hợp Lôi đánh hệ Âm</h4>
+ <p class="prose sm">Lôi đánh mục tiêu hệ Âm được thêm ×1,3. Loài ma, quỷ và thi được tính như có thêm hệ Âm.</p>
+ <p class="prose sm">Tổng hệ số hệ trong trường hợp này không vượt quá ×1,6.</p>
+<h4>Chiêu nhiều hệ và hệ của thú</h4>
+<ul class="prose sm">
+<li>Chiêu có nhiều hệ thì lấy hệ có lợi nhất.</li>
+<li>Hệ của người hoặc của thú không tự cộng thêm sát thương.</li>
+<li>Chiêu không hệ của thú sẽ lấy hệ đầu của thú.</li>
+</ul>
+ <p class="prose sm">Người chơi có nhiều linh căn sẽ bị khắc theo mọi hệ của linh căn.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Cần so hệ của chính chiêu với từng hệ của mục tiêu. Chiêu nhiều hệ chỉ lấy hệ có lợi nhất; hệ của người hoặc thú không tự cộng sát thương. Lưu ý trường hợp Lôi đánh ma, quỷ, thi vì các loài này được tính thêm hệ Âm.</p>
+<h3>B4. Phạm vi chiêu</h3>
+ <p class="prose sm">Phạm vi chiêu quyết định uy đòn được phân bổ thế nào giữa mục tiêu chính và các mục tiêu phụ. Chiêu đơn đánh một mục tiêu; chiêu lan và toàn trận chia hệ số theo số mục tiêu.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phạm vi</th>
+<th>Cách tính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Đơn</div></td>
+<td><div>Một mục tiêu, ×1</div></td>
+</tr>
+<tr>
+<td><div>Lan</div></td>
+<td><div>Mục tiêu chính ×1; mỗi mục tiêu phụ nhận mức nhỏ hơn giữa 0,4 và 1,2 ÷ số mục tiêu phụ</div></td>
+</tr>
+<tr>
+<td><div>Toàn trận</div></td>
+<td><div>Mỗi mục tiêu nhận mức nhỏ hơn giữa 0,6 và 2,4 ÷ số mục tiêu</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Ví dụ: Chiêu lan có 2 mục tiêu phụ. Mỗi mục tiêu phụ nhận hệ số nhỏ hơn giữa 0,4 và 1,2 ÷ 2 = 0,6, tức ×0,4. Mục tiêu chính vẫn nhận ×1.</p>
+ <p class="prose sm">Ví dụ khác: Chiêu toàn trận đánh 4 mục tiêu. Mỗi mục tiêu nhận mức nhỏ hơn giữa 0,6 và 2,4 ÷ 4 = 0,6, tức ×0,6.</p>
+<h4>Chiêu Thủ và chiêu Hồi</h4>
+ <p class="prose sm">Chiêu Thủ và chiêu Hồi mặc định tác dụng lên bản thân.</p>
+<ul class="prose sm">
+<li>Nếu chọn “cả phe”, mỗi người nhận hệ số ×0,6.</li>
+<li>Nếu chọn “yếu nhất”, chiêu tác dụng lên người còn ít máu nhất tính theo %.</li>
+</ul>
+ <p class="prose sm"><strong>Thuẫn của chiêu Thủ:</strong></p>
+<div class="note sm"><b>Thuẫn = 1,5 × uy × lực ra chiêu</b></div>
+
+ <p class="prose sm"><strong>Hồi của chiêu Hồi:</strong></p>
+<div class="note sm"><b>Hồi = 0,9 × uy × lực ra chiêu × hệ số hồi máu của người nhận</b></div>
+
+ <p class="prose sm">Ví dụ: Chiêu Thủ có uy 1,1, lực ra chiêu 100 thì lượng thuẫn là 1,5 × 1,1 × 100 = 165.</p>
+ <p class="prose sm">Ví dụ: Chiêu Hồi có uy 1,1, lực ra chiêu 100 và hệ số hồi máu của người nhận là 1 thì lượng hồi là 0,9 × 1,1 × 100 × 1 = 99.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Chiêu có phạm vi càng rộng thì hệ số trên từng mục tiêu có thể thấp hơn. Với chiêu Thủ và chiêu Hồi, cần phân biệt tác dụng lên bản thân, cả phe hoặc người yếu nhất.</p>
+<h3 id="uy-ap">B5. Uy áp: Đánh người ở cảnh giới khác</h3>
+ <p class="prose sm">Uy áp là hệ số sát thương khi hai bên có chênh lệch cảnh giới hoặc tiểu cảnh. Đánh người có bậc thấp hơn có thể được nhân sát thương; đánh người có bậc cao hơn thì sát thương bị chia. Chênh lệch càng lớn và cảnh giới càng cao thì mức ảnh hưởng càng rõ.</p>
+ <p class="prose sm">Mỗi người có một bậc được xác định theo cảnh giới và tiểu cảnh. Một số hệ số cụ thể:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Trúc Cơ</th>
+<th>Kết Đan</th>
+<th>Nguyên Anh</th>
+<th>Hóa Thần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Cùng cảnh, hơn 1 tiểu cảnh</div></td>
+<td><div>×1,05</div></td>
+<td><div>×1,10</div></td>
+<td><div>×1,14</div></td>
+<td><div>×1,18</div></td>
+</tr>
+<tr>
+<td><div>Hơn 1 đại cảnh (cùng tiểu cảnh)</div></td>
+<td><div>×1,14</div></td>
+<td><div>×1,41</div></td>
+<td><div>×1,86</div></td>
+<td><div>×2,20</div></td>
+</tr>
+<tr>
+<td><div>Hơn 2 đại cảnh</div></td>
+<td><div>×1,14</div></td>
+<td><div>×1,61</div></td>
+<td><div>×2,63</div></td>
+<td><div>×4,09</div></td>
+</tr>
+<tr>
+<td><div>Kém 1 đại cảnh (đánh người cảnh trên)</div></td>
+<td><div>×0,88</div></td>
+<td><div>×0,71</div></td>
+<td><div>×0,54</div></td>
+<td><div>×0,46</div></td>
+</tr>
+<tr>
+<td><div>Đại viên mãn đánh sơ kỳ cảnh trên</div></td>
+<td><div>×0,88</div></td>
+<td><div>×0,82</div></td>
+<td><div>×0,71</div></td>
+<td><div>×0,67</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm"><strong>Cách đọc bảng:</strong> Cột là cảnh giới của người mạnh hơn trong cặp. Ví dụ, ở hàng “kém 1 đại cảnh”, cột Nguyên Anh có hệ số ×0,54. Điều đó có nghĩa Kết Đan sơ kỳ đánh Nguyên Anh sơ kỳ chỉ còn ×0,54 sát thương do uy áp.</p>
+ <p class="prose sm">Giữa Phàm Nhân và Luyện Khí không có uy áp, hệ số là ×1.</p>
+ <p class="prose sm">Ví dụ: Kết Đan sơ kỳ đánh Nguyên Anh sơ kỳ, hệ số uy áp là ×0,54. Nếu sát thương trước uy áp là 1.000 thì sau uy áp còn 1.000 × 0,54 = 540, trước các hệ số khác.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Khi đánh đối thủ khác cảnh giới, cần tính uy áp. Đừng chỉ so uy chiêu; cùng một đòn có thể bị giảm mạnh khi đánh người ở cảnh giới cao hơn.</p>
+<h3>B6. Hiệu ứng và khống chế</h3>
+ <p class="prose sm">Hiệu ứng của chiêu như đốt, độc, hàn, xuất huyết và phá giáp có tỷ lệ dính riêng. Chênh lệch cảnh giới giữa nguồn hiệu ứng và mục tiêu có thể làm tỷ lệ này giảm mạnh.</p>
+<h4>Tỷ lệ dính hiệu ứng</h4>
+ <p class="prose sm">Nếu mục tiêu có cảnh giới cao hơn nguồn hiệu ứng:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Mục tiêu cao hơn nguồn hiệu ứng</th>
+<th>Tỷ lệ hiệu ứng còn lại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Hơn 1 đại cảnh</div></td>
+<td><div>×0,5</div></td>
+</tr>
+<tr>
+<td><div>Hơn 2 đại cảnh</div></td>
+<td><div>×0,15</div></td>
+</tr>
+<tr>
+<td><div>Từ 3 đại cảnh</div></td>
+<td><div>Không dính</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Mỗi lượt chỉ có tối đa 3 lần thử hiệu ứng.</p>
+ <p class="prose sm">Ví dụ: Một hiệu ứng có tỷ lệ gốc 80%. Nếu mục tiêu cao hơn nguồn hiệu ứng 1 đại cảnh, tỷ lệ sau điều chỉnh là 80% × 0,5 = 40%.</p>
+<h4>Khống chế</h4>
+ <p class="prose sm">Khống chế gồm trói và choáng.</p>
+<ul class="prose sm">
+<li>Tỷ lệ trúng tối đa 85%.</li>
+<li>Khi dùng lên boss, tỷ lệ nhân ×0,7.</li>
+<li>Thần thức hai bên được so theo công thức:</li>
+</ul>
+<div class="note sm"><b>(100 + hiệu dụng thần thức của mình) ÷ (100 + hiệu dụng thần thức của đối thủ)</b></div>
+
+<ul class="prose sm">
+<li>Đánh kẻ có cảnh giới cao hơn bị trừ tỷ lệ.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu dụng thần thức của cả hai bên đều là 100, tỷ lệ so sánh thần thức là 200 ÷ 200 = 1. Tuy nhiên, tỷ lệ khống chế vẫn chịu giới hạn tối đa 85% và các điều chỉnh khác.</p>
+<h4>Hiệu ứng xuyên hộ thuẫn</h4>
+ <p class="prose sm">Đốt và độc xuyên hộ thuẫn, tức sát thương đi thẳng vào khí huyết.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Hiệu ứng có thể khó dính hơn khi mục tiêu cao cảnh giới. Mỗi lượt chỉ thử hiệu ứng tối đa 3 lần; khống chế có trần 85%, bị giảm khi đánh boss và khi đối thủ có cảnh giới cao hơn. Đốt, độc đi thẳng vào khí huyết, không bị hộ thuẫn chặn.</p>
+<h3>B7. Hộ thuẫn</h3>
+ <p class="prose sm">Hộ thuẫn có hai lớp khác nhau: lớp hộ thuẫn thông thường và lớp thuẫn đan/phù. Hai lớp này bảo vệ khí huyết nhưng có giới hạn cộng dồn và thời gian tồn tại riêng.</p>
+<h4>Hai lớp thuẫn</h4>
+ <p class="prose sm"><strong>Hộ thuẫn</strong> có thể đến từ:</p>
+<ul class="prose sm">
+<li>Chiêu Thủ.</li>
+<li>Văn Kim Chung.</li>
+<li>Hiệu ứng thuẫn của pháp khí.</li>
+<li>Kích phát.</li>
+</ul>
+ <p class="prose sm"><strong>Thuẫn đan/phù</strong> đến từ đan hoặc phù sử dụng trong trận. Chỉ nhân vật người chơi có lớp thuẫn này.</p>
+ <p class="prose sm">Tổng hộ thuẫn và thuẫn đan/phù tối đa bằng 60% khí huyết tối đa. Phần cộng vượt trần sẽ mất.</p>
+ <p class="prose sm">Ví dụ: Nhân vật có khí huyết tối đa 10.000 thì tổng hai lớp thuẫn tối đa là 10.000 × 60% = 6.000. Nếu các nguồn tạo ra tổng 7.000 thuẫn, phần vượt 1.000 bị mất.</p>
+<h4>Thời gian duy trì</h4>
+ <p class="prose sm">Ở đầu lượt của người mang thuẫn, nếu đã hết số lượt giữ thì hộ thuẫn về 0. Thuẫn mất toàn bộ, không giảm dần.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Nguồn thuẫn</th>
+<th>Số lượt giữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>Kim Chung</div></td>
+<td><div>1 lượt</div></td>
+</tr>
+<tr>
+<td><div>Chiêu Thủ thường</div></td>
+<td><div>1 lượt</div></td>
+</tr>
+<tr>
+<td><div>Chiêu Thủ che đồng đội đã hành động trong hiệp</div></td>
+<td><div>Thêm 1 lượt</div></td>
+</tr>
+<tr>
+<td><div>Hiệu ứng thuẫn của pháp khí</div></td>
+<td><div>2 lượt</div></td>
+</tr>
+<tr>
+<td><div>Đan/phù</div></td>
+<td><div>3 lượt</div></td>
+</tr>
+</tbody>
+</table></div>
+ <p class="prose sm">Nếu có nhiều nguồn thuẫn chồng lên nhau, lấy số lượt dài nhất.</p>
+ <p class="prose sm">Ví dụ: Một nhân vật có thuẫn từ hiệu ứng pháp khí giữ 2 lượt và thuẫn từ đan giữ 3 lượt. Khi nhiều nguồn chồng nhau, thời gian giữ được lấy theo nguồn dài nhất là 3 lượt.</p>
+<h4>Phá thuẫn và xé thuẫn</h4>
+<ul class="prose sm">
+<li>Nếu địch có phá thuẫn, lượng thuẫn nhận được bị giảm, tối đa chỉ còn một nửa.</li>
+<li>Hiệu ứng xé thuẫn sẽ xé một phần lượng thuẫn đang có ở cả hai lớp.</li>
+</ul>
+ <p class="prose sm">Ví dụ: Nếu hiệu ứng phá thuẫn làm lượng thuẫn giảm đến mức tối đa, lượng thuẫn nhận được chỉ còn một nửa so với ban đầu.</p>
+ <p class="prose sm"><strong>Tóm lại:</strong> Tổng hộ thuẫn và thuẫn đan/phù không vượt quá 60% khí huyết tối đa. Cần chú ý thời gian giữ vì khi hết lượt, hộ thuẫn về 0 ngay, không giảm từ từ. Phá thuẫn làm giảm lượng thuẫn nhận được; xé thuẫn tác động lên phần thuẫn đang có ở cả hai lớp.</p>
+<h3>Câu hỏi thường gặp</h3>
+<h4>1. Vì sao món đồ có chỉ số cao nhưng đặt lên kinh mạch lại không có tác dụng?</h4>
+ <p class="prose sm">Vì món có thể bị tắc mạch. Công pháp phải nối liền tới đan điền; pháp khí và bảo vật phải chạm đan điền hoặc một công pháp đang thông. Món tắc mạch không có tác dụng gì.</p>
+<h4>2. Đặt món lên ô huyệt khiếu được lợi gì?</h4>
+ <p class="prose sm">Món phủ một huyệt khiếu được hệ số ×2. Mỗi huyệt tiếp theo cộng thêm 0,25, nên phủ 2 huyệt được ×2,25.</p>
+<h4>3. Vì sao tăng khí huyết trên trang bị rất nhiều nhưng máu thực tế tăng ít?</h4>
+ <p class="prose sm">Vì phần % khí huyết chỉ được tính đủ đến +200%, hoặc +300% nếu đang thông một tâm pháp Thể tu. Phần vượt ngưỡng bị nén. Ví dụ Thể tu tăng từ +498% lên +568% nhưng khí huyết chỉ tăng khoảng 5%.</p>
+<h4>4. Vì sao hộ thể ghi rất cao nhưng sát thương nhận vào vẫn đáng kể?</h4>
+ <p class="prose sm">Vì hộ thể có trần mềm. Phần được tính đủ đến 30%, hoặc 40% với Thể tu; sau đó tiến dần tới trần 60% nhưng không bao giờ chạm. Hộ thể ghi 100% tương ứng thực tế 57,1% ở trường hợp thường.</p>
+<h4>5. Vì sao chiêu có uy cao nhưng gây sát thương thấp?</h4>
+ <p class="prose sm">Sát thương còn phụ thuộc hệ, uy áp, hàn khí của người đánh, phá giáp, hộ thể mục tiêu, đặc tính và bộc phát. Ngoài ra, phạm vi chiêu có thể làm giảm hệ số trên từng mục tiêu. Nhật ký trận ghi các hệ số sau mỗi đòn.</p>
+<h4>6. Khi hết linh lực, nhân vật có còn đánh được không?</h4>
+ <p class="prose sm">Có. Nhân vật chuyển sang đánh Quyền cước. Uy bằng 0,4 × sức thân; nếu không có sức thân thì lấy pháp lực nền. Quyền cước không tốn linh lực và không cần chờ hồi chiêu.</p>
+<h4>7. Hộ thuẫn có thể cộng tối đa bao nhiêu và tồn tại bao lâu?</h4>
+ <p class="prose sm">Hộ thuẫn cùng thuẫn đan/phù cộng lại tối đa 60% khí huyết tối đa. Thời gian giữ tùy nguồn: Kim Chung 1 lượt; chiêu Thủ thường 1 lượt, hoặc thêm 1 lượt khi che đồng đội đã hành động trong hiệp; thuẫn pháp khí 2 lượt; đan/phù 3 lượt. Nhiều nguồn chồng nhau thì lấy số lượt dài nhất.</p>
+<h4>8. Vì sao hiệu ứng hoặc khống chế không dính đối thủ?</h4>
+ <p class="prose sm">Hiệu ứng bị giảm tỷ lệ khi mục tiêu cao cảnh giới hơn nguồn hiệu ứng: hơn 1 đại cảnh còn ×0,5; hơn 2 đại cảnh còn ×0,15; từ 3 đại cảnh thì không dính. Mỗi lượt chỉ có tối đa 3 lần thử hiệu ứng. Khống chế còn có trần 85%, lên boss nhân ×0,7 và bị trừ tỷ lệ khi đánh kẻ cao cảnh giới hơn.</p>
+</div></section>
 
 <style>
 .obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
@@ -1148,6 +2011,7 @@ body[data-pg=tc] [data-page=hd],body[data-pg=hd] [data-page=tc]{display:none!imp
  <h2>Nhật ký cập nhật</h2>
  <p class="prose sm mu">Cẩm nang đổi gì qua từng ngày. Thay đổi của game xem ở mục Nhật ký trong game.</p>
  <h3>17 tháng 12, 2026</h3><ul>
+  <li>Viết lại bài <b>Sức mạnh từ đâu</b> cho dễ đọc, theo mã game 16/12: mỗi hệ số có giải thích và ví dụ tính sẵn, thêm phần <b>Vào trận</b> (ai ra tay trước, một đòn tính thế nào, hệ, phạm vi chiêu, bảng uy áp theo cảnh giới, hiệu ứng và khống chế, hộ thuẫn) và mục câu hỏi thường gặp.</li>
   <li>Mục Văn nhóm Thủ thêm bảng <b>Trần hộ thuẫn</b> (hai lớp thuẫn, trần 60%, thứ tự đỡ đòn, giữ bao lâu, bị giảm) và <b>Ngộ Hộ Thể, Kim Chung ở đâu</b> (món nào dạy văn nào, điều kiện nuốt, 33 pháp khí chiêu Thủ kèm nơi tìm).</li>
   <li>Bản mệnh pháp bảo thêm mục <b>Văn nhóm Thủ và bản mệnh chiêu Thủ</b>: Hộ Thể, Kim Chung chạy trên món nào, trần thuẫn chung 60%, ngộ ở đâu; bản mệnh chiêu Thủ chỉ ba văn chạy (Hộ Thể, Kim Chung, Tụ Linh), đủ bộ từ Tầng 3; bảng 27 pháp khí chiêu Thủ làm được bản mệnh. Dữ liệu game 17/12 không đổi so với 16/12.</li></ul>
  <h3>16 tháng 12, 2026</h3><ul>
