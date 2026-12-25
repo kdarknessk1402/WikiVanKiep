@@ -144,7 +144,7 @@ body[data-pg=tc] [data-page=hd],body[data-pg=hd] [data-page=tc]{display:none!imp
 <section class="band" id="ban-do" data-page="tc"><div class="wrap">
  <h2>Bản đồ đại lục</h2>
  <p class="mu sm" style="margin-top:-4px">Kéo để di chuyển, cuộn hoặc bấm + / − để phóng to. Bấm một điểm để xem chi tiết. Bật "Cấp nền" để thấy vùng linh khí dày (đậm) và mỏng.</p>
- <div class="flt" style="position:relative"><input type="search" id="mapQ" placeholder="Tìm địa danh: tên, tông môn, thành, bí cảnh…" aria-label="Tìm địa danh" autocomplete="off" style="flex:1;min-width:220px"></div>
+ <div class="flt" style="position:relative"><input type="search" id="mapQ" placeholder="Tìm địa danh: tên, tông môn, phái, hệ (vd: hệ hỏa), thành, bí cảnh…" aria-label="Tìm địa danh" autocomplete="off" style="flex:1;min-width:220px"></div>
  <div id="mapHits" class="sm" style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px"></div>
  <div class="layers" id="layers"></div>
  <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 1920 1080" role="img" aria-label="Bản đồ đại lục"></svg>
@@ -14129,6 +14129,7 @@ const G=[['thanh_tri','Thành trì','#c8361d',['kinh_do','thanh','tran','thon'],
 const grpOf={};G.forEach(g=>g[3].forEach(l=>grpOf[l]=g[0]));
 const on={};G.forEach(g=>on[g[0]]=!!g[4]);on.cn=false;
 const LTEN=Object.assign({},NOI,{gia_toc:'Gia tộc',lanh_dia_yeu:'Lãnh địa yêu',sao_huyet:'Sào huyệt',song:'Sông',rung:'Rừng',dong:'Động',coc:'Cốc',nui:'Núi',dam:'Đầm',ho:'Hồ',thac:'Thác',loan:'Loan',hoang_mac:'Hoang mạc',dao:'Đảo',bien:'Biển',dai_duong:'Đại dương',khu_ta:'Khu tà',an_si:'Ẩn cư',dinh:'Đỉnh'});
+const PHT={kiem:'Kiếm tu',the:'Thể tu',phat:'Phật tu',nhac:'Nhạc tu',dan:'Đan tu',khi:'Khí tu',phu:'Phù tu',tran:'Trận tu',ngu_thu:'Ngự thú sư',khoi_loi:'Khôi lỗi sư',ma:'Ma tu',thi:'Thi tu',quy:'Quỷ tu',doc:'Độc tu',hop_hoan:'Hợp hoan',hoa:'Hỏa tu',loi:'Lôi tu',bang:'Băng tu',am_sat:'Thích khách',nho:'Nho tu',huyet:'Huyết tu',am:'Ám tu'},CMT={chinh:'Chính đạo',ma:'Ma đạo',ta:'Tà đạo',trung_lap:'Trung lập'},TGT={dai_tong_mon:'Đại tông môn',tong_mon:'Tông môn',mon_phai:'Môn phái',gia_toc:'Gia tộc'};
 const FT={ung:'Đại Ung',thinh:'Thịnh Quốc',luong:'Lương Quốc',viem:'Viêm Quốc',minh:'Bắc Minh',yeu:'Yêu tộc',vo_chu:'Vô chủ',hai:'Hải ngoại'};
 D.qg.forEach(q=>FT[q.id]=q.ten);
 const QC={ung:'#e7c98f',thinh:'#9fd0c0',luong:'#d8b39a',viem:'#e6a58f',minh:'#b9c8e0'};
@@ -14155,20 +14156,21 @@ svg.addEventListener('pointermove',e=>{if(!drag)return;const box=svg.getBounding
 svg.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&moved<6){const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.dataset&&t.dataset.i!=null)showPt(+t.dataset.i);}});
 const evByNoi=l=>{const keys=[l];if(['thon','tran','thanh','kinh_do'].includes(l))keys.push('thanh_tri');if(['nui','dinh','coc','rung','dam','thac','ho','song'].includes(l))keys.push('son_thuy');return D.ev.filter(e=>e.n.some(n=>keys.includes(n))).length;};
 function showPt(i){const p=pts[i];const L=LTEN[p.l]||p.l;let h=`<h3 style="margin:0">${esc(p.t)} <span class="mu" style="font-weight:500">${esc(p.th||'')}</span></h3><p class="meta">${esc(L)} · ${esc(FT[p.f]||p.f||'')} · tọa độ ${Math.round(p.x)}, ${Math.round(p.y)}${p.cn!=null?' · cấp nền '+String(p.cn).replace('.',','):''}</p>`;
-if(p.l==='tong_mon')h+=`<p class="sm">${p.tg==='dai_tong_mon'?'Đại tông môn':p.tg==='gia_toc'?'Gia tộc':'Tông môn'} · phái ${esc(p.ph||'')} · ${p.cm==='ma'?'ma đạo':p.cm==='chinh'?'chính đạo':esc(p.cm||'')} ${he(p.he)}</p>`;
+if(p.l==='tong_mon')h+=`<p class="sm">${esc(TGT[p.tg]||'Tông môn')} · ${esc(PHT[p.ph]||p.ph||'')} · ${esc((CMT[p.cm]||p.cm||'').toLowerCase())} · hệ ${he(p.he)}</p>`;
 if(p.toc)h+=`<p class="sm">Tộc: ${esc(p.toc)}</p>`;
 const n=evByNoi(p.l);h+=`<p class="sm">${n?`<a href="#su-kien" data-noi="${esc(['thon','tran','thanh','kinh_do'].includes(p.l)||['nui','dinh','coc','rung','dam','thac','ho','song'].includes(p.l)?p.l:p.l)}">${nf(n)} sự kiện</a> có thể gặp ở loại nơi này.`:'Chủ yếu là sự kiện hoang dã theo địa hình.'}</p>`;
 $('pinfo').innerHTML=h;const a=$('pinfo').querySelector('a[data-noi]');if(a)a.onclick=()=>{$('evN').value=a.dataset.noi;evRun();};}
 
 /* tìm địa danh */
-pts.forEach(p=>p._s=norm([p.t,p.th,LTEN[p.l]||p.l,FT[p.f]||p.f,p.ph,p.toc].filter(Boolean).join(' ')));
+pts.forEach(p=>p._s=norm([p.t,p.th,LTEN[p.l]||p.l,FT[p.f]||p.f,p.ph,PHT[p.ph],CMT[p.cm],TGT[p.tg],p.toc,...(p.he||[]).flatMap(h=>['he '+(HE[h]||h),'he'+norm(HE[h]||h),HE[h]])].filter(Boolean).join(' ')));
 const focusPt=i=>{const p=pts[i],g=grpOf[p.l]||'khac';if(!on[g]){on[g]=true;const c=document.querySelector(`#layers input[data-g="${g}"]`);if(c)c.checked=true;}
  hlI=i;const w=Math.min(vb[2],420),h=w*1080/1920;vb=[p.x-w/2,p.y-h/2,w,h];clampVb();drawPts();syncCv();showPt(i);
  const mb=$('mapbox').getBoundingClientRect();if(mb.top<0||mb.bottom>innerHeight)$('mapbox').scrollIntoView({block:'center'});};
 const mapFind=()=>{const q=norm($('mapQ').value.trim());if(!q){$('mapHits').innerHTML='';return[];}
- const ws=q.split(/\s+/);const hit=pts.map((p,i)=>[p,i]).filter(([p])=>ws.every(w=>p._s.includes(w)));
+ const HEN=Object.fromEntries(Object.entries(HE).map(([k,v])=>[norm(v),k]));let hq=q,hs=[];hq=hq.replace(/(?:^|\s)he\s*([a-z_]+)/g,(m,x)=>{if(HEN[x]){hs.push(HEN[x]);return ' ';}return m;}).trim();
+ const ws=hq?hq.split(/\s+/):[];const hit=pts.map((p,i)=>[p,i]).filter(([p])=>hs.every(h=>(p.he||[]).includes(h))&&ws.every(w=>p._s.includes(w)));
  hit.sort((a,b)=>{const ta=norm(a[0].t),tb=norm(b[0].t);return (tb.startsWith(q)-ta.startsWith(q))||(tb.includes(q)-ta.includes(q))||a[0].t.localeCompare(b[0].t,'vi');});
- $('mapHits').innerHTML=hit.length?hit.slice(0,12).map(([p,i])=>`<button data-i="${i}" style="padding:4px 10px">${esc(p.t)} <span class="mu">· ${esc(LTEN[p.l]||p.l)}${p.f?' · '+esc(FT[p.f]||p.f):''}</span></button>`).join('')+(hit.length>12?`<span class="mu" style="align-self:center">+${hit.length-12} nơi nữa, gõ thêm để lọc</span>`:''):'<span class="mu">Không thấy địa danh nào.</span>';
+ $('mapHits').innerHTML=hit.length?hit.slice(0,12).map(([p,i])=>`<button data-i="${i}" style="padding:4px 10px">${esc(p.t)} <span class="mu">· ${esc(LTEN[p.l]||p.l)}${p.f?' · '+esc(FT[p.f]||p.f):''}${p.he&&p.he.length?' · '+esc(p.he.map(h=>HE[h]||h).join(', ')):''}</span></button>`).join('')+(hit.length>12?`<span class="mu" style="align-self:center">+${hit.length-12} nơi nữa, gõ thêm để lọc</span>`:''):'<span class="mu">Không thấy địa danh nào.</span>';
  $('mapHits').querySelectorAll('button').forEach(b=>b.onclick=()=>focusPt(+b.dataset.i));return hit;};
 $('mapQ').oninput=()=>{clearTimeout(tm);tm=setTimeout(mapFind,150);};
 $('mapQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const h=mapFind();if(h.length)focusPt(h[0][1]);}else if(e.key==='Escape'){$('mapQ').value='';$('mapHits').innerHTML='';hlI=null;drawPts();}};
@@ -14179,7 +14181,15 @@ $('tLoai').innerHTML='<tr><th>Loại</th><th class="n">Số</th><th>Loại</th><
 const PLT=[['tong_mon','Tông môn · gia tộc'],['kinh_do','Kinh đô'],['bi_canh','Bí cảnh'],['di_tich','Di tích']];let plOn='tong_mon';
 $('plFilter').innerHTML=PLT.map(([v,t])=>`<label><input type="radio" name="pl" value="${v}" ${v===plOn?'checked':''}>${t}</label>`).join('');
 const fitRealm=cn=>{if(cn==null)return'';const ok=R.map((r,i)=>i).filter(i=>{const d=cn-i;return d>-0.5;});return ok.length?rn(ok[ok.length-1])+' trở xuống: dồi dào/trung bình':'';};
-const drawPl=()=>{const rows=pts.map((p,i)=>[p,i]).filter(([p])=>p.l===plOn).sort((a,b)=>(a[0].f||'').localeCompare(b[0].f||'')||a[0].t.localeCompare(b[0].t,'vi'));$('tPlaces').innerHTML='<thead><tr><th>Tên</th><th>Thế lực</th><th>Chi tiết</th><th class="n">Cấp nền</th><th class="n">Tọa độ</th></tr></thead>'+rows.map(([p,i])=>`<tr><td><a href="#ban-do" data-i="${i}">${esc(p.t)}</a> <span class="mu">${esc(p.th||'')}</span></td><td>${esc(FT[p.f]||p.f||'')}</td><td>${p.l==='tong_mon'?esc((p.tg==='dai_tong_mon'?'Đại tông · ':p.tg==='gia_toc'?'Gia tộc · ':'')+(p.ph||''))+' '+he(p.he):''}</td><td class="n">${p.cn!=null?String(p.cn).replace('.',','):''}</td><td class="n">${Math.round(p.x)}, ${Math.round(p.y)}</td></tr>`).join('');$('tPlaces').querySelectorAll('a[data-i]').forEach(a=>a.onclick=()=>focusPt(+a.dataset.i));};
+let plHe='',plTxt='';
+const plHeAll=[...new Set(pts.filter(p=>p.l==='tong_mon').flatMap(p=>p.he||[]))].sort((a,b)=>Object.keys(HE).indexOf(a)-Object.keys(HE).indexOf(b));
+$('plFilter').insertAdjacentHTML('afterend',`<div class="flt" id="plTool" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px"><input type="search" id="plQ" placeholder="Lọc: hệ (hỏa, thủy…), phái, chính / ma, tên…" aria-label="Lọc bảng tông môn" autocomplete="off" style="flex:1;min-width:200px"><span class="sm mu">Hệ:</span><span id="plHe" style="display:flex;flex-wrap:wrap;gap:4px"></span><span id="plN" class="sm mu"></span></div>`);
+const plHeBtns=()=>{$('plHe').innerHTML=['',...plHeAll].map(h=>`<button data-h="${h}" style="padding:2px 9px${h===plHe?';font-weight:700;outline:2px solid var(--seal)':''}">${h?esc(HE[h]||h):'Tất cả'}</button>`).join('');$('plHe').querySelectorAll('button').forEach(b=>b.onclick=()=>{plHe=b.dataset.h;plHeBtns();drawPl();});};
+const drawPl=()=>{const tm=plOn==='tong_mon';$('plTool').style.display=tm?'flex':'none';const HEN=Object.fromEntries(Object.entries(HE).map(([k,v])=>[norm(v),k]));const hs=[];const ws=tm?norm(plTxt.trim()).replace(/(?:^|\s)(?:he\s*)?([a-z_]+)/g,(m,x)=>{if(HEN[x]){hs.push(HEN[x]);return ' ';}return m;}).split(/\s+/).filter(Boolean):[];
+ const rows=pts.map((p,i)=>[p,i]).filter(([p])=>p.l===plOn&&(!tm||((!plHe||(p.he||[]).includes(plHe))&&hs.every(h=>(p.he||[]).includes(h))&&ws.every(w=>p._s.includes(w))))).sort((a,b)=>(a[0].f||'').localeCompare(b[0].f||'')||a[0].t.localeCompare(b[0].t,'vi'));
+ if(tm)$('plN').textContent=`${rows.length} nơi`;
+ $('tPlaces').innerHTML='<thead><tr><th>Tên</th><th>Thế lực</th>'+(tm?'<th>Bậc</th><th>Phái</th><th>Đạo</th><th>Hệ</th>':'<th>Chi tiết</th>')+'<th class="n">Cấp nền</th><th class="n">Tọa độ</th></tr></thead>'+(rows.length?rows.map(([p,i])=>`<tr><td><a href="#ban-do" data-i="${i}">${esc(p.t)}</a> <span class="mu">${esc(p.th||'')}</span></td><td>${esc(FT[p.f]||p.f||'')}</td>${tm?`<td>${esc(TGT[p.tg]||'')}</td><td>${esc(PHT[p.ph]||p.ph||'')}</td><td>${esc(CMT[p.cm]||p.cm||'')}</td><td><span style="display:inline-flex;gap:4px;flex-wrap:wrap">${he(p.he)}</span></td>`:'<td></td>'}<td class="n">${p.cn!=null?String(p.cn).replace('.',','):''}</td><td class="n">${Math.round(p.x)}, ${Math.round(p.y)}</td></tr>`).join(''):`<tr><td colspan="${tm?8:5}" class="mu">Không có nơi nào khớp bộ lọc.</td></tr>`);$('tPlaces').querySelectorAll('a[data-i]').forEach(a=>a.onclick=()=>focusPt(+a.dataset.i));};
+plHeBtns();{let t2;$('plQ').oninput=()=>{clearTimeout(t2);t2=setTimeout(()=>{plTxt=$('plQ').value;drawPl();},150);};$('plQ').addEventListener('keydown',e=>{if(e.key==='Escape'){$('plQ').value='';plTxt='';drawPl();}});}
 document.querySelectorAll('#plFilter input').forEach(r=>r.onchange=()=>{plOn=r.value;drawPl();});drawPl();
 
 /* ── tổng quan ── */
