@@ -14211,7 +14211,12 @@ const focusPt=i=>{const p=pts[i],g=grpOf[p.l]||'khac';if(!on[g]){on[g]=true;cons
 const mapFind=()=>{const q=norm($('mapQ').value.trim());if(!q){$('mapHits').innerHTML='';return[];}
  const HEN=Object.fromEntries(Object.entries(HE).map(([k,v])=>[norm(v),k]));let hq=q,hs=[];hq=hq.replace(/(?:^|\s)he\s*([a-z_]+)/g,(m,x)=>{if(HEN[x]){hs.push(HEN[x]);return ' ';}return m;}).trim();
  const ws=hq?hq.split(/\s+/):[];const hit=pts.map((p,i)=>[p,i]).filter(([p])=>hs.every(h=>(p.he||[]).includes(h))&&ws.every(w=>p._s.includes(w)));
- hit.sort((a,b)=>{const ta=norm(a[0].t),tb=norm(b[0].t);return (tb.startsWith(q)-ta.startsWith(q))||(tb.includes(q)-ta.includes(q))||a[0].t.localeCompare(b[0].t,'vi');});
+ const raw=$('mapQ').value.trim().normalize('NFC').toLowerCase(),rws=raw.split(/\s+/).filter(w=>!(hs.length&&(norm(w)==='he'||HEN[norm(w)]))),fws=rws.map(norm);
+ /* xếp: đúng loại nơi (vd "hồ" = các hồ) cộng thêm; tên khớp nguyên chữ có dấu > nguyên chữ không dấu > đầu chữ > chứa chữ > khớp phần khác */
+ const sc=p=>{const nm=p.t.normalize('NFC').toLowerCase(),nw=nm.split(/[\s\-·]+/),fw=nw.map(norm),fn=norm(p.t),lt=String(LTEN[p.l]||p.l||'').normalize('NFC').toLowerCase();let v=0;
+  if(nm===raw)v+=400;else if(fn===norm(raw))v+=300;if(nm.startsWith(raw))v+=60;else if(fn.startsWith(norm(raw)))v+=40;
+  rws.forEach((w,k)=>{const f=fws[k];if(lt===w)v+=70;else if(norm(lt)===f)v+=45;if(nw.includes(w))v+=100;else if(fw.includes(f))v+=60;else if(nw.some(x=>x.startsWith(w)))v+=25;else if(fw.some(x=>x.startsWith(f)))v+=15;else if(fn.includes(f))v+=8;else v+=1;});return v;};
+ hit.forEach(h=>h.s=sc(h[0]));hit.sort((a,b)=>(b.s-a.s)||(a[0].t.length-b[0].t.length)||a[0].t.localeCompare(b[0].t,'vi'));
  $('mapHits').innerHTML=hit.length?hit.slice(0,12).map(([p,i])=>`<button data-i="${i}" style="padding:4px 10px">${esc(p.t)} <span class="mu">· ${esc(LTEN[p.l]||p.l)}${p.f?' · '+esc(FT[p.f]||p.f):''}${p.he&&p.he.length?' · '+esc(p.he.map(h=>HE[h]||h).join(', ')):''}</span></button>`).join('')+(hit.length>12?`<span class="mu" style="align-self:center">+${hit.length-12} nơi nữa, gõ thêm để lọc</span>`:''):'<span class="mu">Không thấy địa danh nào.</span>';
  $('mapHits').querySelectorAll('button').forEach(b=>b.onclick=()=>focusPt(+b.dataset.i));return hit;};
 $('mapQ').oninput=()=>{clearTimeout(tm);tm=setTimeout(mapFind,150);};
